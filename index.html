@@ -281,8 +281,8 @@
   <!-- 메인 쇼케이스 영역                                                    -->
   <!-- ===================================================================== -->
   <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-24">
-    <!-- 전시관 안내 & 검색/정렬 컨트롤 -->
-    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-12 border-b border-hairline">
+    <!-- 전시관 안내 & 연도별/전체 보기 + 검색/정렬 컨트롤 -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 sm:pb-12 border-b border-hairline">
       <div>
         <p class="text-xs tracking-widest uppercase text-muted mb-1.5">
           Curated Shelf &middot; <span id="totalCdCount">0</span> Discs
@@ -295,9 +295,29 @@
         </p>
       </div>
 
-      <!-- 검색 및 정렬 -->
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full md:w-auto">
-        <div class="relative flex-1 sm:w-64">
+      <!-- 보기 방식(연도별/전체), 검색 및 정렬 -->
+      <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+        <!-- 연도별 구분 / 전체 보기 토글 -->
+        <div class="inline-flex items-center p-0.5 rounded-full bg-white border border-hairline shrink-0" role="group" aria-label="레이아웃 구분 방식">
+          <button
+            id="viewModeYearlyBtn"
+            type="button"
+            onclick="setShelfViewMode('yearly')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition-colors"
+          >
+            연도별
+          </button>
+          <button
+            id="viewModeAllBtn"
+            type="button"
+            onclick="setShelfViewMode('all')"
+            class="px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink transition-colors"
+          >
+            전체
+          </button>
+        </div>
+
+        <div class="relative flex-1 min-w-[180px] sm:w-56">
           <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -326,13 +346,10 @@
       </div>
     </section>
 
-    <!-- CD 쇼케이스 그리드 -->
+    <!-- CD 쇼케이스 영역 (연도별 그룹 또는 전체 그리드) -->
     <section aria-label="CD 컬렉션 목록" class="pt-10 sm:pt-14">
-      <div
-        id="cdGrid"
-        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-16"
-      >
-        <!-- 자바스크립트로 CD 카드 동적 렌더링 -->
+      <div id="cdShowcaseContainer">
+        <!-- 자바스크립트로 연도별 또는 전체 CD 그리드 동적 렌더링 -->
       </div>
 
       <!-- 검색 결과 없음 또는 빈 컬렉션 상태 -->
@@ -1192,6 +1209,7 @@
 
     let cdCollection = [];
     let isAdminUnlocked = false;
+    let shelfViewMode = 'yearly'; // 'yearly' (연도별 구분 레이아웃) | 'all' (전체 그리드)
     let activeDetailCdId = null;
     let detailTrackSortBy = 'number'; // 'number' | 'rating-desc' | 'rating-asc'
     let isDetailSpinning = false;
@@ -1344,7 +1362,6 @@
 
     function parseDiscAndTrack(trackNumberStr) {
       const str = String(trackNumberStr || '').trim();
-      // 1-1, 1-02, 2-3 등 멀티 디스크 표기 감지
       const multiMatch = str.match(/^(\d+)\s*-\s*(\d+)(.*)$/);
       if (multiMatch) {
         return {
@@ -1620,6 +1637,12 @@
       return `${trimmed.replace('-', '.')} 구매`;
     }
 
+    function extractPurchaseYear(cd) {
+      const raw = String((cd && cd.purchaseDate) || '').trim();
+      const match = raw.match(/^(\d{4})/);
+      return match ? match[1] : '연도 미상';
+    }
+
     /* =========================================================================
        6. 데이터 로드, 로컬 저장 및 원격 data.json 초기화
     ========================================================================= */
@@ -1714,6 +1737,7 @@
 
       loadCdsFromStorage();
       updateAdminUI();
+      updateViewModeButtons();
       renderCdGrid();
 
       const cfg = getGithubConfig();
@@ -2197,8 +2221,28 @@
     }
 
     /* =========================================================================
-       9. 메인 쇼케이스 그리드 렌더링, 검색 및 정렬
+       9. 메인 쇼케이스 렌더링 (연도별 구분 레이아웃 & 전체 그리드), 검색 및 정렬
     ========================================================================= */
+    function setShelfViewMode(mode) {
+      shelfViewMode = mode === 'all' ? 'all' : 'yearly';
+      updateViewModeButtons();
+      renderCdGrid();
+    }
+
+    function updateViewModeButtons() {
+      const yearlyBtn = document.getElementById('viewModeYearlyBtn');
+      const allBtn = document.getElementById('viewModeAllBtn');
+      if (!yearlyBtn || !allBtn) return;
+
+      if (shelfViewMode === 'yearly') {
+        yearlyBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition-colors';
+        allBtn.className = 'px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink transition-colors';
+      } else {
+        yearlyBtn.className = 'px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink transition-colors';
+        allBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition-colors';
+      }
+    }
+
     function handleFilterChange() {
       renderCdGrid();
     }
@@ -2209,8 +2253,75 @@
       renderCdGrid();
     }
 
+    function renderCdCardHtml(cd, { showPurchaseTag = false, showReleaseTag = false } = {}) {
+      const safeId = escapeHtml(cd.id);
+      const safeTitle = escapeHtml(cd.title);
+      const safeArtist = escapeHtml(cd.artist);
+      const ratingVal = Number(cd.rating) || 0;
+      const purchaseLabel = formatPurchaseDateLabel(cd.purchaseDate);
+
+      const adminQuickButtons = isAdminUnlocked
+        ? `<div class="absolute top-0 right-0 z-10 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openFormModal('${safeId}')"
+              title="수정"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 border border-hairline text-ink shadow-xs hover:bg-stoneSoft"
+            >
+              수정
+            </button>
+          </div>`
+        : '';
+
+      let subDateBadge = '';
+      if (showPurchaseTag && purchaseLabel) {
+        subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(purchaseLabel)}</p>`;
+      } else if (showReleaseTag && cd.releaseDate) {
+        subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(cd.releaseDate)} 발매</p>`;
+      }
+
+      return `
+        <article
+          onclick="openDetailModal('${safeId}')"
+          class="cd-card group relative flex flex-col items-center text-center cursor-pointer select-none"
+        >
+          ${adminQuickButtons}
+
+          <!-- 네모 박스 없이 투명 배경 CD가 떠 있는 쇼케이스 디스플레이 -->
+          <div class="cd-disc-wrapper w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 flex items-center justify-center p-1">
+            <img
+              src="${escapeHtml(cd.image)}"
+              alt="${safeTitle} — ${safeArtist}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src=createSampleDiscDataUrl({ labelTitle: 'NO IMAGE' });"
+              class="cd-disc-image w-full h-full object-contain"
+            />
+          </div>
+
+          <!-- 앨범명(검은 글자) 먼저 표시 후 다음 줄에 아티스트(회색) 표시 -->
+          <div class="mt-4 w-full px-1">
+            <h3 class="text-xs sm:text-sm font-bold text-ink leading-snug line-clamp-1 group-hover:underline underline-offset-4">
+              ${safeTitle}
+            </h3>
+            <p class="text-[11px] sm:text-xs text-muted mt-0.5 line-clamp-1">
+              ${safeArtist}
+            </p>
+
+            <div class="mt-1.5 flex items-center justify-center gap-1.5">
+              <div class="flex items-center gap-0.5">
+                ${renderStarIconsHtml(ratingVal, 'w-3 h-3')}
+              </div>
+              <span class="text-[11px] font-bold text-muted tabular-nums">${ratingVal.toFixed(1)}</span>
+            </div>
+
+            ${subDateBadge}
+          </div>
+        </article>
+      `;
+    }
+
     function renderCdGrid() {
-      const gridEl = document.getElementById('cdGrid');
+      const containerEl = document.getElementById('cdShowcaseContainer');
       const emptyEl = document.getElementById('emptyState');
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const sortBy = document.getElementById('sortSelect').value;
@@ -2246,7 +2357,7 @@
       }
 
       if (filtered.length === 0) {
-        gridEl.innerHTML = '';
+        containerEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
         return;
       }
@@ -2255,74 +2366,61 @@
       const showPurchaseTag = sortBy === 'purchase-desc' || sortBy === 'purchase-asc';
       const showReleaseTag = sortBy === 'release-desc' || sortBy === 'release-asc';
 
-      gridEl.innerHTML = filtered
-        .map((cd) => {
-          const safeId = escapeHtml(cd.id);
-          const safeTitle = escapeHtml(cd.title);
-          const safeArtist = escapeHtml(cd.artist);
-          const ratingVal = Number(cd.rating) || 0;
-          const purchaseLabel = formatPurchaseDateLabel(cd.purchaseDate);
-
-          const adminQuickButtons = isAdminUnlocked
-            ? `<div class="absolute top-0 right-0 z-10 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); openFormModal('${safeId}')"
-                  title="수정"
-                  class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 border border-hairline text-ink shadow-xs hover:bg-stoneSoft"
-                >
-                  수정
-                </button>
-              </div>`
-            : '';
-
-          let subDateBadge = '';
-          if (showPurchaseTag && purchaseLabel) {
-            subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(purchaseLabel)}</p>`;
-          } else if (showReleaseTag && cd.releaseDate) {
-            subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(cd.releaseDate)} 발매</p>`;
+      if (shelfViewMode === 'yearly') {
+        // 연도별 그룹핑 (구매 연도 기준: 예 2019 3개 / 줄바꿈 후 2020 2개)
+        const yearGroupsMap = new Map();
+        filtered.forEach((cd) => {
+          const yearKey = extractPurchaseYear(cd);
+          if (!yearGroupsMap.has(yearKey)) {
+            yearGroupsMap.set(yearKey, []);
           }
+          yearGroupsMap.get(yearKey).push(cd);
+        });
 
-          return `
-            <article
-              onclick="openDetailModal('${safeId}')"
-              class="cd-card group relative flex flex-col items-center text-center cursor-pointer select-none"
-            >
-              ${adminQuickButtons}
+        const isAscendingYear = sortBy === 'purchase-asc' || sortBy === 'release-asc';
+        const sortedYearKeys = Array.from(yearGroupsMap.keys()).sort((a, b) => {
+          if (a === '연도 미상') return 1;
+          if (b === '연도 미상') return -1;
+          return isAscendingYear ? a.localeCompare(b) : b.localeCompare(a);
+        });
 
-              <!-- 네모 박스 없이 투명 배경 CD가 떠 있는 쇼케이스 디스플레이 -->
-              <div class="cd-disc-wrapper w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 flex items-center justify-center p-1">
-                <img
-                  src="${escapeHtml(cd.image)}"
-                  alt="${safeTitle} — ${safeArtist}"
-                  loading="lazy"
-                  onerror="this.onerror=null; this.src=createSampleDiscDataUrl({ labelTitle: 'NO IMAGE' });"
-                  class="cd-disc-image w-full h-full object-contain"
-                />
-              </div>
+        containerEl.innerHTML = `
+          <div class="space-y-14 sm:space-y-16">
+            ${sortedYearKeys
+              .map((yearKey) => {
+                const items = yearGroupsMap.get(yearKey) || [];
+                const cardsHtml = items
+                  .map((cd) => renderCdCardHtml(cd, { showPurchaseTag, showReleaseTag }))
+                  .join('');
 
-              <!-- 앨범명(검은 글자) 먼저 표시 후 다음 줄에 아티스트(회색) 표시 -->
-              <div class="mt-4 w-full px-1">
-                <h3 class="text-xs sm:text-sm font-bold text-ink leading-snug line-clamp-1 group-hover:underline underline-offset-4">
-                  ${safeTitle}
-                </h3>
-                <p class="text-[11px] sm:text-xs text-muted mt-0.5 line-clamp-1">
-                  ${safeArtist}
-                </p>
+                return `
+                  <section aria-label="${escapeHtml(yearKey)} 구매 음반" class="year-group-section">
+                    <div class="flex items-baseline gap-2 mb-7 sm:mb-9 pb-2.5 border-b border-hairline">
+                      <h3 class="text-lg sm:text-xl font-bold text-ink tracking-tight tabular-nums">
+                        ${escapeHtml(yearKey)}
+                      </h3>
+                      <span class="text-xs text-muted tabular-nums">
+                        ${items.length}개
+                      </span>
+                    </div>
 
-                <div class="mt-1.5 flex items-center justify-center gap-1.5">
-                  <div class="flex items-center gap-0.5">
-                    ${renderStarIconsHtml(ratingVal, 'w-3 h-3')}
-                  </div>
-                  <span class="text-[11px] font-bold text-muted tabular-nums">${ratingVal.toFixed(1)}</span>
-                </div>
-
-                ${subDateBadge}
-              </div>
-            </article>
-          `;
-        })
-        .join('');
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-16">
+                      ${cardsHtml}
+                    </div>
+                  </section>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      } else {
+        // 전체 보기 (연도 구분 없이 단일 그리드)
+        containerEl.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-16">
+            ${filtered.map((cd) => renderCdCardHtml(cd, { showPurchaseTag, showReleaseTag })).join('')}
+          </div>
+        `;
+      }
     }
 
     /* =========================================================================
@@ -2460,7 +2558,6 @@
       const hasMultiDisc = normalized.some((t) => t.parsed.isMultiDisc);
 
       if (hasMultiDisc) {
-        // 1-1, 1-2, 2-1, 2-3 등 멀티 디스크 표기가 있는 경우 DISC 1, DISC 2로 자동 그룹 구분
         const discMap = new Map();
         normalized.forEach((track) => {
           const discNum = track.parsed.isMultiDisc ? track.parsed.disc : 1;
@@ -2489,7 +2586,6 @@
           })
           .join('');
       } else {
-        // 단일 디스크: 트랙번호(예: 3, 7, 11) 그대로 표시
         const sortedTracks = sortTrackArray(normalized, detailTrackSortBy);
         listEl.innerHTML = `
           <div class="divide-y divide-hairline">
@@ -3060,7 +3156,6 @@
         let cleaned = line;
         let parsedNumber = '';
 
-        // 앞쪽 트랙번호(예: "1-1.", "2-3 ", "03.", "5)") 추출
         const numMatch = cleaned.match(/^(\d+(?:\s*-\s*\d+)?)(?:[\.\)\:]|\s+-\s+|\s+)\s*(.+)$/);
         if (numMatch) {
           parsedNumber = numMatch[1].replace(/\s+/g, '');
@@ -3070,7 +3165,6 @@
         }
 
         let duration = '';
-        // 끝쪽 재생 시간(예: "- 3:19", "3:19", "\t3:19") 추출
         const durMatch = cleaned.match(/(?:[\-\–\—\|\t]\s*|\s+)(\d{1,2}:\d{2})$/);
         if (durMatch) {
           duration = durMatch[1];
