@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-29T15:32:59.035Z",
+  "updatedAt": "2026-11-29T15:41:24.537Z",
   "cds": [
     {
       "id": "cd_1795960910286",
@@ -17,7 +17,7 @@
           "number": 1,
           "title": "새벽",
           "duration": "",
-          "rating": 5,
+          "rating": 4,
           "isFavorite": false
         },
         {
