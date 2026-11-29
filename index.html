@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스</title>
+  <title>MY CD ARCHIVE — CD COLLECTION ARCHIVE</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -288,7 +288,7 @@
           Curated Shelf &middot; <span id="totalCdCount">0</span> Discs
         </p>
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-          CD COLLECTION ARCHIVE
+          소장 음반 아카이브
         </h2>
         <p class="text-xs sm:text-sm text-muted mt-1">
           디스크를 클릭하면 별점과 짧은 리뷰, 수록곡별 평점을 확인할 수 있습니다.
@@ -468,7 +468,7 @@
         <div class="pt-2">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div class="flex items-center gap-2">
-              <h4 class="text-sm font-bold text-ink">추천곡</h4>
+              <h4 class="text-sm font-bold text-ink">수록곡</h4>
               <span id="detailTrackCountBadge" class="text-xs text-muted tabular-nums">0곡</span>
             </div>
 
@@ -1603,7 +1603,7 @@
     function applySiteTitleToDom(title) {
       const safeTitle = (title || '').trim() || 'MY CD ARCHIVE';
       localStorage.setItem(STORAGE_KEYS.SITE_TITLE, safeTitle);
-      document.title = `${safeTitle} — 개인 CD 컬렉션 쇼케이스`;
+      document.title = `${safeTitle} — CD COLLECTION ARCHIVE`;
       const headerEl = document.getElementById('siteTitleDisplay');
       const footerEl = document.getElementById('footerArchiveName');
       if (headerEl) headerEl.textContent = safeTitle;
@@ -2148,3 +2148,1111 @@
       } else {
         const errEl = document.getElementById('passwordErrorMsg');
         errEl.classList.remove('hidden');
+        document.getElementById('adminPasswordInput').select();
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      updateAdminUI();
+      renderCdGrid();
+      showToast('관리자 모드가 잠금 처리되었습니다.');
+    }
+
+    /* =========================================================================
+8. 메인 쇼케이스 그리드 렌더링, 검색 및 정렬
+    ========================================================================= */
+    function handleFilterChange() {
+      renderCdGrid();
+    }
+
+    function resetSearchFilter() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'custom';
+      renderCdGrid();
+    }
+
+    function renderCdGrid() {
+      const gridEl = document.getElementById('cdGrid');
+      const emptyEl = document.getElementById('emptyState');
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      document.getElementById('headerCdCount').textContent = cdCollection.length;
+      document.getElementById('totalCdCount').textContent = cdCollection.length;
+
+      // 검색 필터 (앨범명, 아티스트, 수록곡, 리뷰)
+      let filtered = cdCollection.filter((cd) => {
+        if (!query) return true;
+        const matchTrack =
+          Array.isArray(cd.tracks) &&
+          cd.tracks.some((t) => t.title && t.title.toLowerCase().includes(query));
+        const matchReview = cd.review && cd.review.toLowerCase().includes(query);
+        return (
+          (cd.title && cd.title.toLowerCase().includes(query)) ||
+          (cd.artist && cd.artist.toLowerCase().includes(query)) ||
+          matchTrack ||
+          matchReview
+        );
+      });
+
+      // 정렬 기준 적용
+      filtered = [...filtered];
+      if (sortBy === 'purchase-desc') {
+        filtered.sort((a, b) => (b.purchaseDate || '0000-00').localeCompare(a.purchaseDate || '0000-00'));
+      } else if (sortBy === 'purchase-asc') {
+        filtered.sort((a, b) => (a.purchaseDate || '9999-99').localeCompare(b.purchaseDate || '9999-99'));
+      } else if (sortBy === 'release-desc') {
+        filtered.sort((a, b) => (b.releaseDate || '0000-00-00').localeCompare(a.releaseDate || '0000-00-00'));
+      } else if (sortBy === 'release-asc') {
+        filtered.sort((a, b) => (a.releaseDate || '9999-99-99').localeCompare(b.releaseDate || '9999-99-99'));
+      } else if (sortBy === 'rating') {
+        filtered.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+      }
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      const showPurchaseTag = sortBy === 'purchase-desc' || sortBy === 'purchase-asc';
+      const showReleaseTag = sortBy === 'release-desc' || sortBy === 'release-asc';
+
+      gridEl.innerHTML = filtered
+        .map((cd) => {
+          const safeId = escapeHtml(cd.id);
+          const safeTitle = escapeHtml(cd.title);
+          const safeArtist = escapeHtml(cd.artist);
+          const ratingVal = Number(cd.rating) || 0;
+          const purchaseLabel = formatPurchaseDateLabel(cd.purchaseDate);
+
+          const adminQuickButtons = isAdminUnlocked
+            ? `<div class="absolute top-0 right-0 z-10 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openFormModal('${safeId}')"
+                  title="수정"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 border border-hairline text-ink shadow-xs hover:bg-stoneSoft"
+                >
+                  수정
+                </button>
+              </div>`
+            : '';
+
+          let subDateBadge = '';
+          if (showPurchaseTag && purchaseLabel) {
+            subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(purchaseLabel)}</p>`;
+          } else if (showReleaseTag && cd.releaseDate) {
+            subDateBadge = `<p class="text-[11px] text-muted mt-1 tabular-nums">${escapeHtml(cd.releaseDate)} 발매</p>`;
+          }
+
+          return `
+            <article
+              onclick="openDetailModal('${safeId}')"
+              class="cd-card group relative flex flex-col items-center text-center cursor-pointer select-none"
+            >
+              ${adminQuickButtons}
+
+              <!-- 네모 박스 없이 투명 배경 CD가 떠 있는 쇼케이스 디스플레이 -->
+              <div class="cd-disc-wrapper w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 flex items-center justify-center p-1">
+                <img
+                  src="${escapeHtml(cd.image)}"
+                  alt="${safeTitle} — ${safeArtist}"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src=createSampleDiscDataUrl({ labelTitle: 'NO IMAGE' });"
+                  class="cd-disc-image w-full h-full object-contain"
+                />
+              </div>
+
+              <!-- 앨범명 & 아티스트 + 별점 -->
+              <div class="mt-4 w-full px-1">
+                <h3 class="text-xs sm:text-sm font-bold text-ink leading-snug line-clamp-1 group-hover:underline underline-offset-4">
+                  ${safeTitle} — ${safeArtist}
+                </h3>
+
+                <div class="mt-1.5 flex items-center justify-center gap-1.5">
+                  <div class="flex items-center gap-0.5">
+                    ${renderStarIconsHtml(ratingVal, 'w-3 h-3')}
+                  </div>
+                  <span class="text-[11px] font-bold text-muted tabular-nums">${ratingVal.toFixed(1)}</span>
+                </div>
+
+                ${subDateBadge}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /* =========================================================================
+9. CD 상세 미리보기 모달 & Apple Music 스타일 트랙 리스트
+    ========================================================================= */
+    function openDetailModal(cdId) {
+      const cd = cdCollection.find((item) => item.id === cdId);
+      if (!cd) return;
+
+      activeDetailCdId = cd.id;
+      detailTrackSortBy = 'number';
+      document.getElementById('detailTrackSortSelect').value = 'number';
+
+      // 회전 상태 초기화
+      isDetailSpinning = false;
+      const discImg = document.getElementById('detailDiscImg');
+      discImg.classList.remove('disc-spinning');
+      document.getElementById('toggleSpinLabel').textContent = '디스크 회전하기';
+
+      // 메타데이터 채우기
+      discImg.src = cd.image;
+      discImg.alt = `${cd.title} — ${cd.artist}`;
+      document.getElementById('detailArtistName').textContent = cd.artist;
+      document.getElementById('detailReleaseDate').textContent = cd.releaseDate || '발매일 미상';
+
+      const purchaseWrap = document.getElementById('detailPurchaseDateWrap');
+      const purchaseLabel = formatPurchaseDateLabel(cd.purchaseDate);
+      if (purchaseLabel) {
+        document.getElementById('detailPurchaseDate').textContent = purchaseLabel;
+        purchaseWrap.classList.remove('hidden');
+      } else {
+        purchaseWrap.classList.add('hidden');
+      }
+
+      document.getElementById('detailAlbumTitle').textContent = cd.title;
+
+      const ratingVal = Number(cd.rating) || 0;
+      document.getElementById('detailStars').innerHTML = renderStarIconsHtml(ratingVal, 'w-4 h-4');
+      document.getElementById('detailRatingScore').textContent = ratingVal.toFixed(1);
+
+      document.getElementById('detailReview').textContent =
+        cd.review && cd.review.trim() ? cd.review : '작성된 짧은 리뷰가 없습니다.';
+
+      renderDetailTracks(cd);
+      updateAdminUI();
+      document.getElementById('detailModal').classList.add('is-open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('is-open');
+      activeDetailCdId = null;
+      isDetailSpinning = false;
+      document.getElementById('detailDiscImg').classList.remove('disc-spinning');
+    }
+
+    function handleDetailTrackSortChange(sortMode) {
+      detailTrackSortBy = sortMode;
+      const cd = cdCollection.find((item) => item.id === activeDetailCdId);
+      if (cd) {
+        renderDetailTracks(cd);
+      }
+    }
+
+    function renderDetailTracks(cd) {
+      const listEl = document.getElementById('detailTrackList');
+      const countBadge = document.getElementById('detailTrackCountBadge');
+      const rawTracks = Array.isArray(cd.tracks) ? cd.tracks : [];
+
+      countBadge.textContent = `${rawTracks.length}곡`;
+
+      if (rawTracks.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-xs text-muted">
+            등록된 수록곡이 없습니다. 관리자 모드에서 수록곡을 추가할 수 있습니다.
+          </div>`;
+        return;
+      }
+
+      const normalized = rawTracks.map((t, idx) => ({
+        number: Number(t.number) || idx + 1,
+        title: t.title || `Track ${idx + 1}`,
+        duration: t.duration || '',
+        rating: Number(t.rating) || 0,
+        isFavorite: Boolean(t.isFavorite),
+      }));
+
+      if (detailTrackSortBy === 'rating-desc') {
+        normalized.sort((a, b) => b.rating - a.rating || a.number - b.number);
+      } else if (detailTrackSortBy === 'rating-asc') {
+        normalized.sort((a, b) => a.rating - b.rating || a.number - b.number);
+      } else {
+        normalized.sort((a, b) => a.number - b.number);
+      }
+
+      listEl.innerHTML = normalized
+        .map((track) => {
+          const favBadge = track.isFavorite
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200/80 shrink-0">♥ 최애</span>`
+            : '';
+
+          const trackRatingHtml =
+            track.rating > 0
+              ? `<div class="flex items-center gap-1 shrink-0" title="트랙 별점 ${track.rating.toFixed(1)}">
+                  <div class="hidden sm:flex items-center gap-0.5">
+                    ${renderStarIconsHtml(track.rating, 'w-3 h-3')}
+                  </div>
+                  <span class="sm:hidden text-gold text-xs">★</span>
+                  <span class="text-xs font-bold text-ink/80 tabular-nums w-6 text-right">${track.rating.toFixed(1)}</span>
+                </div>`
+              : `<span class="text-[11px] text-muted/60 shrink-0">-</span>`;
+
+          return `
+            <div class="track-row flex items-center justify-between gap-3 py-3 px-2.5">
+              <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <span class="w-5 text-xs text-muted tabular-nums text-right shrink-0">${track.number}</span>
+                <span class="text-xs sm:text-sm text-ink truncate ${track.isFavorite ? 'font-bold' : ''}">
+                  ${escapeHtml(track.title)}
+                </span>
+                ${favBadge}
+              </div>
+
+              <div class="flex items-center gap-4 shrink-0">
+                ${trackRatingHtml}
+                <span class="text-xs text-muted tabular-nums w-10 text-right">${escapeHtml(track.duration)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleDetailDiscSpin() {
+      const discImg = document.getElementById('detailDiscImg');
+      const label = document.getElementById('toggleSpinLabel');
+      isDetailSpinning = !isDetailSpinning;
+      if (isDetailSpinning) {
+        discImg.classList.add('disc-spinning');
+        label.textContent = '디스크 정지하기';
+      } else {
+        discImg.classList.remove('disc-spinning');
+        label.textContent = '디스크 회전하기';
+      }
+    }
+
+    function openEditFromDetail() {
+      if (!isAdminUnlocked || !activeDetailCdId) return;
+      const targetId = activeDetailCdId;
+      closeDetailModal();
+      openFormModal(targetId);
+    }
+
+    function requestDeleteFromDetail() {
+      if (!isAdminUnlocked || !activeDetailCdId) return;
+      const targetCd = cdCollection.find((item) => item.id === activeDetailCdId);
+      if (!targetCd) return;
+
+      openConfirmModal(
+        `"${targetCd.title}" 삭제`,
+        '이 CD와 수록곡 기록을 컬렉션에서 영구적으로 삭제하시겠습니까?',
+        async () => {
+          cdCollection = cdCollection.filter((item) => item.id !== targetCd.id);
+          saveCdsToStorage({ markEdited: true });
+          closeDetailModal();
+          renderCdGrid();
+          showToast('CD가 컬렉션에서 삭제되었습니다.');
+          await pushDataJsonToGithub({ silentIfUnconfigured: true });
+        }
+      );
+    }
+
+    /* =========================================================================
+10. CD 추가 / 수정 모달 & 투명 배경 WebP 자동 압축 / 일괄 압축
+    ========================================================================= */
+    function openFormModal(cdId = null) {
+      if (!isAdminUnlocked) return;
+
+      lastUploadedRawFile = null;
+      document.getElementById('cdFileInput').value = '';
+      document.getElementById('autoCircularMaskCheckbox').checked = false;
+      const compInfoEl = document.getElementById('imageCompressionInfo');
+      compInfoEl.classList.add('hidden');
+      compInfoEl.textContent = '';
+      toggleBulkPasteDrawer(false);
+
+      if (cdId) {
+        const cd = cdCollection.find((item) => item.id === cdId);
+        if (!cd) return;
+
+        document.getElementById('formModalTitle').textContent = 'CD 정보 및 수록곡 수정';
+        document.getElementById('editCdId').value = cd.id;
+        document.getElementById('cdTitleInput').value = cd.title;
+        document.getElementById('cdArtistInput').value = cd.artist;
+        document.getElementById('cdReleaseDateInput').value = cd.releaseDate || '';
+        document.getElementById('cdPurchaseDateInput').value = cd.purchaseDate || '';
+        document.getElementById('cdRatingRange').value = cd.rating;
+        updateFormRatingDisplay(cd.rating);
+        document.getElementById('cdReviewInput').value = cd.review || '';
+        document.getElementById('formImagePreview').src = cd.image;
+        document.getElementById('cdImageUrlInput').value = cd.image.startsWith('data:') ? '' : cd.image;
+
+        const existingBytes = estimateDataUrlBytes(cd.image);
+        if (existingBytes > 0) {
+          compInfoEl.textContent = `현재 저장된 이미지 용량: ${formatByteSize(existingBytes)}`;
+          compInfoEl.classList.remove('hidden');
+        }
+
+        formTracksState = Array.isArray(cd.tracks)
+          ? cd.tracks.map((t, idx) => ({
+              number: Number(t.number) || idx + 1,
+              title: t.title || '',
+              duration: t.duration || '',
+              rating: Number(t.rating) || 4.0,
+              isFavorite: Boolean(t.isFavorite),
+            }))
+          : [];
+      } else {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+
+        document.getElementById('formModalTitle').textContent = '새 CD 등록';
+        document.getElementById('editCdId').value = '';
+        document.getElementById('cdTitleInput').value = '';
+        document.getElementById('cdArtistInput').value = '';
+        document.getElementById('cdReleaseDateInput').value = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('cdPurchaseDateInput').value = `${yyyy}-${mm}`;
+        document.getElementById('cdRatingRange').value = 4.5;
+        updateFormRatingDisplay(4.5);
+        document.getElementById('cdReviewInput').value = '';
+        document.getElementById('cdImageUrlInput').value = '';
+        document.getElementById('formImagePreview').src = createSampleDiscDataUrl({
+          baseColor: '#27272a',
+          accentColor: '#71717a',
+          ringColor: '#d4d4d8',
+          labelTitle: 'NEW DISC',
+          labelSub: 'COMPACT DISC',
+        });
+
+        formTracksState = [
+          { number: 1, title: '', duration: '', rating: 4.5, isFavorite: true },
+        ];
+      }
+
+      renderFormTrackEditor();
+      document.getElementById('formModal').classList.add('is-open');
+    }
+
+    function closeFormModal() {
+      document.getElementById('formModal').classList.remove('is-open');
+    }
+
+    function updateFormRatingDisplay(val) {
+      const num = Number(val) || 0;
+      document.getElementById('formRatingValue').textContent = num.toFixed(1);
+      document.getElementById('formStarPreview').innerHTML = renderStarIconsHtml(num, 'w-3.5 h-3.5');
+    }
+
+    function applyDefaultSampleDiscToForm() {
+      lastUploadedRawFile = null;
+      const title = document.getElementById('cdTitleInput').value.trim() || 'COMPACT DISC';
+      const artist = document.getElementById('cdArtistInput').value.trim() || 'DIGITAL AUDIO';
+      const dataUrl = createSampleDiscDataUrl({
+        baseColor: '#27272a',
+        accentColor: '#71717a',
+        ringColor: '#d4d4d8',
+        labelTitle: title.toUpperCase(),
+        labelSub: artist.toUpperCase(),
+      });
+      document.getElementById('formImagePreview').src = dataUrl;
+      document.getElementById('cdImageUrlInput').value = '';
+      showCompressionSummaryBanner(0, estimateDataUrlBytes(dataUrl), 'WebP');
+      showToast('기본 원형 CD 아트워크가 생성되었습니다.');
+    }
+
+    function handleImageUrlInput(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        lastUploadedRawFile = null;
+        document.getElementById('formImagePreview').src = trimmed;
+        const compInfoEl = document.getElementById('imageCompressionInfo');
+        compInfoEl.classList.add('hidden');
+      }
+    }
+
+    function handleImageFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      lastUploadedRawFile = file;
+      processImageFileWithCanvas(file);
+    }
+
+    function reprocessLastUploadedFile() {
+      if (lastUploadedRawFile) {
+        processImageFileWithCanvas(lastUploadedRawFile);
+      } else if (document.getElementById('autoCircularMaskCheckbox').checked) {
+        applyCircularCutoutToCurrentImage();
+      }
+    }
+
+    /**
+- Canvas 기반 투명 배경 유지 WebP(0.82) / PNG 폴백 인코더 (최대 520x520px)
+     */
+    function renderImageElementToCompressedDataUrl(img, { circularMask = false, maxSize = 520, quality = 0.82 } = {}) {
+      let targetW = img.naturalWidth || img.width || maxSize;
+      let targetH = img.naturalHeight || img.height || maxSize;
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (circularMask) {
+        const size = Math.min(maxSize, Math.max(targetW, targetH));
+        canvas.width = size;
+        canvas.height = size;
+        ctx.clearRect(0, 0, size, size);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        const outerR = size * 0.485;
+        const holeR = size * 0.072;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        const scale = Math.max(size / targetW, size / targetH);
+        const drawW = targetW * scale;
+        const drawH = targetH * scale;
+        ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+
+        // 은은한 디스크 반사광
+        const sheen = ctx.createLinearGradient(0, 0, size, size);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.22)');
+        sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
+        sheen.addColorStop(1, 'rgba(255,255,255,0.16)');
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, size, size);
+
+        // 중앙 허브 링
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.145, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 중앙 스핀들 구멍 투명 컷아웃
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        if (targetW > maxSize || targetH > maxSize) {
+          if (targetW >= targetH) {
+            targetH = Math.round((targetH * maxSize) / targetW);
+            targetW = maxSize;
+          } else {
+            targetW = Math.round((targetW * maxSize) / targetH);
+            targetH = maxSize;
+          }
+        }
+        canvas.width = targetW;
+        canvas.height = targetH;
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+      }
+
+      // 투명 배경(Alpha 채널)이 유지되는 WebP 우선 압축, 미지원 브라우저 시 PNG 폴백
+      let dataUrl = canvas.toDataURL('image/webp', quality);
+      let format = 'WebP';
+      if (!dataUrl.startsWith('data:image/webp')) {
+        dataUrl = canvas.toDataURL('image/png');
+        format = 'PNG';
+      }
+
+      return {
+        dataUrl,
+        format,
+        bytes: estimateDataUrlBytes(dataUrl),
+      };
+    }
+
+    function showCompressionSummaryBanner(beforeBytes, afterBytes, format) {
+      const infoEl = document.getElementById('imageCompressionInfo');
+      if (!infoEl) return;
+      if (beforeBytes > 0 && afterBytes > 0) {
+        const savedPct = Math.max(0, Math.round((1 - afterBytes / beforeBytes) * 100));
+        infoEl.textContent = `원본 ${formatByteSize(beforeBytes)} → ${formatByteSize(afterBytes)} 자동 압축 완료 (${format}${savedPct > 0 ? ` · ${savedPct}% 절감` : ''})`;
+      } else if (afterBytes > 0) {
+        infoEl.textContent = `압축 완료: ${formatByteSize(afterBytes)} (${format})`;
+      }
+      infoEl.classList.remove('hidden');
+    }
+
+    function applyCircularCutoutToCurrentImage() {
+      document.getElementById('autoCircularMaskCheckbox').checked = true;
+      if (lastUploadedRawFile) {
+        processImageFileWithCanvas(lastUploadedRawFile);
+        return;
+      }
+      const previewImg = document.getElementById('formImagePreview');
+      const currentSrc = previewImg.src;
+      if (!currentSrc) return;
+
+      const beforeBytes = estimateDataUrlBytes(currentSrc);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        try {
+          const result = renderImageElementToCompressedDataUrl(img, {
+            circularMask: true,
+            maxSize: 520,
+            quality: 0.82,
+          });
+          previewImg.src = result.dataUrl;
+          document.getElementById('cdImageUrlInput').value = '';
+          showCompressionSummaryBanner(beforeBytes, result.bytes, result.format);
+          showToast('원형 CD 모양으로 자르기 및 투명 압축이 완료되었습니다.');
+        } catch (err) {
+          showToast('외부 URL 이미지는 보안 정책상 직접 자를 수 없습니다. 파일로 업로드해 주세요.', 'error');
+        }
+      };
+      img.src = currentSrc;
+    }
+
+    /**
+- 클라이언트 측 오프스크린 Canvas로 최대 520x520px WebP(0.82) / PNG 자동 압축
+- 투명 배경(Alpha Channel)을 보존하며 원본 대비 압축 용량을 즉시 안내
+     */
+    function processImageFileWithCanvas(file) {
+      const applyCircularMask = document.getElementById('autoCircularMaskCheckbox').checked;
+      const originalBytes = file.size || 0;
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const result = renderImageElementToCompressedDataUrl(img, {
+            circularMask: applyCircularMask,
+            maxSize: 520,
+            quality: 0.82,
+          });
+          document.getElementById('formImagePreview').src = result.dataUrl;
+          document.getElementById('cdImageUrlInput').value = '';
+          showCompressionSummaryBanner(originalBytes, result.bytes, result.format);
+        };
+        img.src = e.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    /**
+- 관리자 툴바: 기존에 저장된 모든 CD 이미지를 최대 520x520 투명 WebP로 일괄 압축 후 GitHub에 동기화
+     */
+    async function batchCompressExistingImages() {
+      if (!isAdminUnlocked) return;
+      if (!Array.isArray(cdCollection) || cdCollection.length === 0) {
+        showToast('압축할 CD 이미지가 없습니다.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('batchCompressBtn');
+      const originalBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>일괄 압축 중...</span>';
+
+      let totalBefore = 0;
+      let totalAfter = 0;
+      let updatedCount = 0;
+
+      try {
+        for (let i = 0; i < cdCollection.length; i++) {
+          const cd = cdCollection[i];
+          if (!cd.image || !cd.image.startsWith('data:image/')) {
+            continue;
+          }
+
+          const beforeBytes = estimateDataUrlBytes(cd.image);
+          totalBefore += beforeBytes;
+
+          const compressed = await new Promise((resolve) => {
+            const img = new Image();
+            img.onload = function () {
+              const res = renderImageElementToCompressedDataUrl(img, {
+                circularMask: false,
+                maxSize: 520,
+                quality: 0.82,
+              });
+              resolve(res);
+            };
+            img.onerror = function () {
+              resolve(null);
+            };
+            img.src = cd.image;
+          });
+
+          if (compressed && compressed.bytes > 0 && compressed.bytes < beforeBytes) {
+            cdCollection[i] = {
+              ...cd,
+              image: compressed.dataUrl,
+            };
+            totalAfter += compressed.bytes;
+            updatedCount++;
+          } else {
+            totalAfter += beforeBytes;
+          }
+        }
+
+        if (updatedCount === 0) {
+          showToast('모든 이미지가 이미 최적화된 상태입니다.');
+          return;
+        }
+
+        saveCdsToStorage({ markEdited: true });
+        renderCdGrid();
+        showToast(
+          `기존 이미지 ${updatedCount}장 일괄 압축 완료! (${formatByteSize(totalBefore)} → ${formatByteSize(totalAfter)})`
+        );
+        await pushDataJsonToGithub({ silentIfUnconfigured: true });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHtml;
+      }
+    }
+
+    /* =========================================================================
+11. 폼 내부 수록곡 편집기 & 일괄 붙여넣기 파서
+    ========================================================================= */
+    function renderFormTrackEditor() {
+      const container = document.getElementById('formTrackListContainer');
+      if (!container) return;
+
+      if (formTracksState.length === 0) {
+        container.innerHTML = `
+          <div class="py-4 text-center text-xs text-muted border border-dashed border-hairline rounded-xl">
+            등록된 트랙이 없습니다. 상단 [+ 트랙 추가] 버튼을 눌러 곡을 추가하세요.
+          </div>`;
+        return;
+      }
+
+      const ratingOptions = [5.0, 4.5, 4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0];
+
+      container.innerHTML = formTracksState
+        .map((track, idx) => {
+          const selectOpts = ratingOptions
+            .map((r) => {
+              const label = r === 0 ? '별점 없음' : `★ ${r.toFixed(1)}`;
+              const selected = Number(track.rating) === r ? 'selected' : '';
+              return `<option value="${r}" ${selected}>${label}</option>`;
+            })
+            .join('');
+
+          return `
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-2 rounded-xl bg-paper border border-hairline">
+              <span class="w-5 text-[11px] font-bold text-muted text-center tabular-nums shrink-0">
+                ${idx + 1}
+              </span>
+
+              <input
+                type="text"
+                value="${escapeHtml(track.title)}"
+                placeholder="곡 제목 입력"
+                oninput="updateFormTrackField(${idx}, 'title', this.value)"
+                class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40"
+              />
+
+              <input
+                type="text"
+                value="${escapeHtml(track.duration)}"
+                placeholder="3:20"
+                oninput="updateFormTrackField(${idx}, 'duration', this.value)"
+                class="w-14 px-2 py-1.5 text-xs text-center bg-white border border-hairline rounded-lg text-ink tabular-nums focus:outline-none focus:border-ink/40"
+              />
+
+              <select
+                onchange="updateFormTrackField(${idx}, 'rating', parseFloat(this.value))"
+                aria-label="트랙 별점"
+                class="px-2 py-1.5 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40 cursor-pointer"
+              >
+                ${selectOpts}
+              </select>
+
+              <button
+                type="button"
+                onclick="updateFormTrackField(${idx}, 'isFavorite', !formTracksState[${idx}].isFavorite); renderFormTrackEditor();"
+                title="최애 트랙 지정"
+                class="px-2 py-1.5 rounded-lg text-xs border transition-colors shrink-0 ${
+                  track.isFavorite
+                    ? 'bg-rose-50 border-rose-200 text-rose-600 font-bold'
+                    : 'bg-white border-hairline text-muted hover:text-ink'
+                }"
+              >
+                ♥
+              </button>
+
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="moveFormTrackRow(${idx}, -1)"
+                  ${idx === 0 ? 'disabled' : ''}
+                  title="위로 이동"
+                  class="w-6 h-6 rounded text-xs text-muted hover:text-ink hover:bg-white disabled:opacity-30"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onclick="moveFormTrackRow(${idx}, 1)"
+                  ${idx === formTracksState.length - 1 ? 'disabled' : ''}
+                  title="아래로 이동"
+                  class="w-6 h-6 rounded text-xs text-muted hover:text-ink hover:bg-white disabled:opacity-30"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  onclick="removeFormTrackRow(${idx})"
+                  title="트랙 삭제"
+                  class="w-6 h-6 rounded text-xs text-red-500 hover:bg-red-50"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function addFormTrackRow() {
+      formTracksState.push({
+        number: formTracksState.length + 1,
+        title: '',
+        duration: '',
+        rating: 4.0,
+        isFavorite: false,
+      });
+      renderFormTrackEditor();
+    }
+
+    function removeFormTrackRow(index) {
+      formTracksState.splice(index, 1);
+      formTracksState.forEach((t, i) => {
+        t.number = i + 1;
+      });
+      renderFormTrackEditor();
+    }
+
+    function moveFormTrackRow(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= formTracksState.length) return;
+      const temp = formTracksState[index];
+      formTracksState[index] = formTracksState[targetIndex];
+      formTracksState[targetIndex] = temp;
+      formTracksState.forEach((t, i) => {
+        t.number = i + 1;
+      });
+      renderFormTrackEditor();
+    }
+
+    function updateFormTrackField(index, field, value) {
+      if (formTracksState[index]) {
+        formTracksState[index][field] = value;
+      }
+    }
+
+    function toggleBulkPasteDrawer(forceState) {
+      const drawer = document.getElementById('bulkPasteDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+      if (!drawer.classList.contains('hidden')) {
+        document.getElementById('bulkPasteTextarea').value = '';
+        document.getElementById('bulkPasteTextarea').focus();
+      }
+    }
+
+    function applyBulkPastedTracks(replaceExisting) {
+      const rawText = document.getElementById('bulkPasteTextarea').value || '';
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('붙여넣을 트랙 내용을 입력해 주세요.', 'error');
+        return;
+      }
+
+      const parsedTracks = lines.map((line, idx) => {
+        // 앞쪽 트랙 번호(예: "1.", "01 ", "1)") 제거
+        let cleaned = line.replace(/^\d+[\.\)\-\s]+\s*/, '').trim();
+        let duration = '';
+
+        // 끝쪽 재생 시간(예: "- 3:19", "3:19", "\t3:19") 추출
+        const durMatch = cleaned.match(/(?:[\-\–\—\|\t]\s*|\s+)(\d{1,2}:\d{2})$/);
+        if (durMatch) {
+          duration = durMatch[1];
+          cleaned = cleaned.slice(0, durMatch.index).trim();
+        }
+
+        return {
+          number: idx + 1,
+          title: cleaned || line,
+          duration,
+          rating: 4.0,
+          isFavorite: false,
+        };
+      });
+
+      if (replaceExisting) {
+        formTracksState = parsedTracks;
+      } else {
+        formTracksState = [...formTracksState, ...parsedTracks];
+      }
+
+      formTracksState.forEach((t, i) => {
+        t.number = i + 1;
+      });
+
+      toggleBulkPasteDrawer(false);
+      renderFormTrackEditor();
+      showToast(`${parsedTracks.length}개의 트랙이 목록에 반영되었습니다.`);
+    }
+
+    async function handleCdFormSubmit(event) {
+      event.preventDefault();
+      if (!isAdminUnlocked) return;
+
+      const editId = document.getElementById('editCdId').value;
+      const title = document.getElementById('cdTitleInput').value.trim();
+      const artist = document.getElementById('cdArtistInput').value.trim();
+      const releaseDate = document.getElementById('cdReleaseDateInput').value.trim();
+      const purchaseDate = document.getElementById('cdPurchaseDateInput').value.trim();
+      const rating = parseFloat(document.getElementById('cdRatingRange').value) || 0;
+      const review = document.getElementById('cdReviewInput').value.trim();
+      const urlInput = document.getElementById('cdImageUrlInput').value.trim();
+      const previewSrc = document.getElementById('formImagePreview').src;
+
+      if (!title || !artist) {
+        showToast('앨범명과 아티스트를 모두 입력해 주세요.', 'error');
+        return;
+      }
+
+      const image = urlInput || previewSrc;
+      const cleanTracks = formTracksState
+        .filter((t) => t.title && t.title.trim())
+        .map((t, idx) => ({
+          number: idx + 1,
+          title: t.title.trim(),
+          duration: (t.duration || '').trim(),
+          rating: Number(t.rating) || 0,
+          isFavorite: Boolean(t.isFavorite),
+        }));
+
+      if (editId) {
+        const index = cdCollection.findIndex((item) => item.id === editId);
+        if (index !== -1) {
+          cdCollection[index] = {
+            ...cdCollection[index],
+            title,
+            artist,
+            releaseDate,
+            purchaseDate,
+            rating,
+            review,
+            image,
+            tracks: cleanTracks,
+          };
+        }
+        showToast('CD 정보가 수정되었습니다.');
+      } else {
+        const newCd = {
+          id: `cd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          artist,
+          releaseDate,
+          purchaseDate,
+          rating,
+          review,
+          image,
+          tracks: cleanTracks,
+        };
+        cdCollection.unshift(newCd);
+        showToast('새 CD가 컬렉션에 추가되었습니다.');
+      }
+
+      saveCdsToStorage({ markEdited: true });
+      closeFormModal();
+      renderCdGrid();
+      await pushDataJsonToGithub({ silentIfUnconfigured: true });
+    }
+
+    /* =========================================================================
+12. 사이트 설정 모달 (타이틀 & 관리자 비밀번호 변경)
+    ========================================================================= */
+    function openSiteSettingsModal() {
+      if (!isAdminUnlocked) return;
+      document.getElementById('siteTitleInput').value =
+        localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE';
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      document.getElementById('changePwError').classList.add('hidden');
+      document.getElementById('siteSettingsModal').classList.add('is-open');
+    }
+
+    function closeSiteSettingsModal() {
+      document.getElementById('siteSettingsModal').classList.remove('is-open');
+    }
+
+    async function handleTitleSubmit(event) {
+      event.preventDefault();
+      if (!isAdminUnlocked) return;
+      const newTitle = document.getElementById('siteTitleInput').value.trim();
+      if (!newTitle) return;
+      applySiteTitleToDom(newTitle);
+      showToast('아카이브 타이틀이 저장되었습니다.');
+      await pushDataJsonToGithub({ silentIfUnconfigured: true });
+    }
+
+    async function handlePasswordChangeSubmit(event) {
+      event.preventDefault();
+      if (!isAdminUnlocked) return;
+
+      const pw1 = document.getElementById('newPasswordInput').value;
+      const pw2 = document.getElementById('confirmPasswordInput').value;
+      const errEl = document.getElementById('changePwError');
+
+      if (pw1.length < 4) {
+        errEl.textContent = '비밀번호는 4자 이상으로 입력해 주세요.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (pw1 !== pw2) {
+        errEl.textContent = '새 비밀번호와 확인 비밀번호가 일치하지 않습니다.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      const newHash = await sha256Hex(pw1);
+      localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, newHash);
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      showToast('관리자 비밀번호가 변경되었습니다.');
+      await pushDataJsonToGithub({ silentIfUnconfigured: true });
+    }
+
+    /* =========================================================================
+13. 커스텀 삭제 확인 모달 (alert/confirm 대체)
+    ========================================================================= */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const confirmBtn = document.getElementById('confirmActionBtn');
+      confirmBtn.onclick = async function () {
+        closeConfirmModal();
+        if (typeof onConfirm === 'function') {
+          await onConfirm();
+        }
+      };
+      document.getElementById('confirmModal').classList.add('is-open');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('is-open');
+    }
+
+    /* =========================================================================
+14. JSON 백업 다운로드 및 복원
+    ========================================================================= */
+    function downloadCollectionJson() {
+      if (!isAdminUnlocked) return;
+      const jsonStr = buildSyncJsonPayload();
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `cd-archive-backup-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('컬렉션 JSON 백업 파일이 다운로드되었습니다.');
+    }
+
+    function importCollectionJsonFile(event) {
+      if (!isAdminUnlocked) return;
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            cdCollection = parsed;
+            saveCdsToStorage({ markEdited: true });
+            renderCdGrid();
+          } else if (parsed && Array.isArray(parsed.cds)) {
+            applyLoadedPayload(parsed, { markEdited: true });
+          } else {
+            throw new Error('올바른 CD 아카이브 JSON 형식이 아닙니다.');
+          }
+          showToast(`백업 파일에서 ${cdCollection.length}장의 CD를 복원했습니다.`);
+          await pushDataJsonToGithub({ silentIfUnconfigured: true });
+        } catch (err) {
+          showToast(`JSON 복원 실패: ${err.message}`, 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    /* =========================================================================
+15. 토스트 알림 & 전역 키보드(ESC) 이벤트
+    ========================================================================= */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg border transition-all duration-300 translate-y-2 opacity-0 ' +
+        (type === 'error'
+          ? 'bg-red-600 text-white border-red-700'
+          : 'bg-ink text-white border-ink/80');
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 300);
+      }, 3400);
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeConfirmModal();
+        closePasswordModal();
+        closeSiteSettingsModal();
+        closeGithubModal();
+        closeFormModal();
+        closeDetailModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initArchive);
+  </script>
+</body>
+</html>
