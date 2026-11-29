@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -181,7 +181,7 @@
 
       <!-- 우측 관리자 잠금/해제 버튼 -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <span id="adminStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
+        <span id="adminStatusBadge" class="hidden items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
           편집 모드
         </span>
@@ -288,10 +288,10 @@
           Curated Shelf &middot; <span id="totalCdCount">0</span> Discs
         </p>
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-          소장 음반 아카이브
+          MY CD COLLECTION ARCHIVE
         </h2>
         <p class="text-xs sm:text-sm text-muted mt-1">
-          디스크를 클릭하면 별점과 짧은 리뷰, 수록곡별 평점을 확인할 수 있습니다.
+          디스크를 클릭하면 별점과 짧은 리뷰, 추천곡별 평점을 확인할 수 있습니다.
         </p>
       </div>
 
@@ -464,11 +464,11 @@
           </div>
         </div>
 
-        <!-- 하단 수록곡 리스트 (Apple Music 미니멀 스타일 + 트랙별 별점 및 트랙 내 별점순 정렬) -->
+        <!-- 하단 추천곡 리스트 (Apple Music 미니멀 스타일 + 트랙별 별점 및 트랙 내 별점순 정렬) -->
         <div class="pt-2">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
             <div class="flex items-center gap-2">
-              <h4 class="text-sm font-bold text-ink">수록곡</h4>
+              <h4 class="text-sm font-bold text-ink">추천곡</h4>
               <span id="detailTrackCountBadge" class="text-xs text-muted tabular-nums">0곡</span>
             </div>
 
@@ -517,7 +517,7 @@
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
           </svg>
-          정보 및 수록곡 수정
+          정보 및 추천곡 수정
         </button>
       </div>
     </div>
@@ -724,11 +724,11 @@
           ></textarea>
         </div>
 
-        <!-- 수록곡 편집기 (Tracklist Editor + 트랙별 별점 + 일괄 붙여넣기) -->
+        <!-- 추천곡 편집기 (Tracklist Editor + 트랙별 별점 + 일괄 붙여넣기) -->
         <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-ink">수록곡 및 트랙별 별점 관리</h4>
+              <h4 class="text-xs font-bold text-ink">추천곡 및 트랙별 별점 관리</h4>
               <p class="text-[11px] text-muted mt-0.5">각 트랙의 별점(0.5~5.0)과 최애 곡(♥)을 설정할 수 있습니다.</p>
             </div>
 
@@ -2096,7 +2096,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
           </svg>`;
         btnText.textContent = '잠금';
-        statusBadge.classList.remove('hidden');
+        statusBadge.classList.add('hidden', 'sm:inline-flex');
         controlBar.classList.remove('hidden');
         if (detailAdminActions) detailAdminActions.classList.remove('hidden');
       } else {
@@ -2105,6 +2105,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>`;
         btnText.textContent = '관리자';
+        statusBadge.classList.remove('sm:inline-flex');
         statusBadge.classList.add('hidden');
         controlBar.classList.add('hidden');
         if (detailAdminActions) detailAdminActions.classList.add('hidden');
@@ -2180,7 +2181,7 @@
       document.getElementById('headerCdCount').textContent = cdCollection.length;
       document.getElementById('totalCdCount').textContent = cdCollection.length;
 
-      // 검색 필터 (앨범명, 아티스트, 수록곡, 리뷰)
+      // 검색 필터 (앨범명, 아티스트, 추천곡, 리뷰)
       let filtered = cdCollection.filter((cd) => {
         if (!query) return true;
         const matchTrack =
@@ -2357,7 +2358,7 @@
       if (rawTracks.length === 0) {
         listEl.innerHTML = `
           <div class="py-8 text-center text-xs text-muted">
-            등록된 수록곡이 없습니다. 관리자 모드에서 수록곡을 추가할 수 있습니다.
+            등록된 추천곡이 없습니다. 관리자 모드에서 추천곡을 추가할 수 있습니다.
           </div>`;
         return;
       }
@@ -2442,7 +2443,7 @@
 
       openConfirmModal(
         `"${targetCd.title}" 삭제`,
-        '이 CD와 수록곡 기록을 컬렉션에서 영구적으로 삭제하시겠습니까?',
+        '이 CD와 추천곡 기록을 컬렉션에서 영구적으로 삭제하시겠습니까?',
         async () => {
           cdCollection = cdCollection.filter((item) => item.id !== targetCd.id);
           saveCdsToStorage({ markEdited: true });
@@ -2472,7 +2473,7 @@
         const cd = cdCollection.find((item) => item.id === cdId);
         if (!cd) return;
 
-        document.getElementById('formModalTitle').textContent = 'CD 정보 및 수록곡 수정';
+        document.getElementById('formModalTitle').textContent = 'CD 정보 및 추천곡 수정';
         document.getElementById('editCdId').value = cd.id;
         document.getElementById('cdTitleInput').value = cd.title;
         document.getElementById('cdArtistInput').value = cd.artist;
@@ -2818,7 +2819,7 @@
     }
 
     /* =========================================================================
-11. 폼 내부 수록곡 편집기 & 일괄 붙여넣기 파서
+11. 폼 내부 추천곡 편집기 & 일괄 붙여넣기 파서
     ========================================================================= */
     function renderFormTrackEditor() {
       const container = document.getElementById('formTrackListContainer');
