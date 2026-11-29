@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['굴림', 'Gulim', '새굴림', 'New Gulim', 'sans-serif'],
+          },
+          colors: {
+            paper: '#f8f8fa',
+            surface: '#ffffff',
+            stoneSoft: '#f2f2f5',
+            ink: '#1d1d1f',
+            muted: '#8e8e93',
+            hairline: '#e5e5ea',
+            gold: '#d99b26',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #f8f8fa;
+      --text-ink: #1d1d1f;
+      --text-muted: #8e8e93;
+      --border-hairline: #e5e5ea;
+    }
+
+    html, body, button, input, textarea, select {
+      font-family: '굴림', 'Gulim', '새굴림', 'New Gulim', sans-serif !important;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+      word-break: keep-all;
+      letter-spacing: -0.01em;
+    }
+
+    /* 투명 PNG CD 이미지가 배경 위에 실제로 떠 있는 듯한 입체 그림자 및 호버 효과 */
+    .cd-disc-wrapper {
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .cd-disc-image {
+      filter: drop-shadow(0 16px 22px rgba(29, 29, 31, 0.15)) drop-shadow(0 4px 8px rgba(29, 29, 31, 0.08));
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      will-change: transform, filter;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .cd-card:hover .cd-disc-wrapper {
+      transform: translateY(-6px);
+    }
+
+    .cd-card:hover .cd-disc-image {
+      transform: rotate(14deg) scale(1.03);
+      filter: drop-shadow(0 24px 30px rgba(29, 29, 31, 0.22)) drop-shadow(0 6px 12px rgba(29, 29, 31, 0.1));
+    }
+
+    /* 상세 모달 내 디스크 회전 애니메이션 */
+    @keyframes spinDisc {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .disc-spinning {
+      animation: spinDisc 9s linear infinite;
+    }
+
+    .detail-disc-shadow {
+      filter: drop-shadow(0 22px 32px rgba(29, 29, 31, 0.2)) drop-shadow(0 6px 12px rgba(29, 29, 31, 0.1));
+    }
+
+    /* Apple Music 스타일 미니멀 트랙리스트 행 */
+    .track-row {
+      border-bottom: 1px solid #e5e5ea;
+      transition: background-color 0.15s ease;
+    }
+
+    .track-row:hover {
+      background-color: #f5f5f7;
+    }
+
+    /* 투명 배경 확인용 체커보드 패턴 (업로드 미리보기) */
+    .transparency-grid {
+      background-color: #f4f4f6;
+      background-image:
+        linear-gradient(45deg, #e5e5ea 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5ea 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5ea 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5ea 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* 모달 등장 애니메이션 */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(12px) scale(0.985);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d1d1d6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #aeaeb2;
+    }
+  </style>
+</head>
+<body class="text-ink selection:bg-ink selection:text-paper">
+
+  <!-- 상단 헤더 (Header) -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- 아카이브 타이틀 영역 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-full border border-ink/20 flex items-center justify-center shrink-0 bg-white shadow-xs" aria-hidden="true">
+          <div class="w-2.5 h-2.5 rounded-full border border-ink/60 bg-paper"></div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="siteTitleDisplay" class="text-base sm:text-lg font-semibold tracking-tight text-ink truncate">
+              MY CD ARCHIVE
+            </h1>
+            <button
+              id="editSiteTitleBtn"
+              type="button"
+              onclick="openTitleModal()"
+              class="hidden text-xs px-2 py-0.5 rounded-md bg-stoneSoft hover:bg-hairline text-muted hover:text-ink transition-colors shrink-0"
+              title="전시관 제목 수정"
+            >
+              제목 수정
+            </button>
+          </div>
+          <p class="text-[11px] sm:text-xs text-muted tracking-wider uppercase truncate">
+            Personal Compact Disc Exhibition &middot; <span id="headerCdCount">0</span> Discs
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측 관리자 잠금/해제 버튼 -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="adminStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
+          편집 모드 활성
+        </span>
+
+        <button
+          id="adminToggleBtn"
+          type="button"
+          onclick="handleAdminHeaderClick()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-hairline bg-white hover:bg-stoneSoft text-ink transition-all shadow-2xs active:scale-[0.98]"
+        >
+          <!-- 잠금 아이콘 (JS에서 상태에 따라 교체) -->
+          <span id="adminBtnIcon"></span>
+          <span id="adminBtnText">관리자</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 관리자 전용 컨트롤 바 (잠금 해제 시에만 노출) -->
+    <div id="adminControlBar" class="hidden border-t border-hairline bg-stoneSoft/90">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs text-muted">
+          <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>컬렉션의 CD를 추가하거나 각 디스크를 눌러 리뷰·별점·이미지를 편집할 수 있습니다.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="openFormModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-ink text-white hover:bg-ink/85 transition-colors shadow-2xs"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            새 CD 추가
+          </button>
+
+          <button
+            type="button"
+            onclick="openPasswordChangeModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-hairline text-ink hover:bg-paper transition-colors"
+          >
+            비밀번호 변경
+          </button>
+
+          <button
+            type="button"
+            onclick="openBackupModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-hairline text-ink hover:bg-paper transition-colors"
+          >
+            데이터 백업/복원
+          </button>
+
+          <button
+            type="button"
+            onclick="lockAdminMode()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-hairline text-muted hover:text-ink transition-colors"
+          >
+            관리자 잠금
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 쇼케이스 영역 -->
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-24">
+    <!-- 전시관 안내 & 검색/정렬 컨트롤 -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 sm:pb-12 border-b border-hairline">
+      <div>
+        <p class="text-xs font-medium tracking-widest uppercase text-muted mb-1.5">
+          Curated Shelf &middot; <span id="totalCdCount">0</span> Discs
+        </p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+          소장 음반 아카이브
+        </h2>
+        <p class="text-sm text-muted mt-1">
+          디스크를 클릭하면 별점과 짧은 감상평, 가장 아끼는 추천 트랙을 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 검색 및 정렬 -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="앨범명, 아티스트, 수록곡 검색..."
+            oninput="handleFilterChange()"
+            class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-full text-ink placeholder:text-muted/80 focus:outline-none focus:border-ink/40 transition-colors"
+          />
+        </div>
+
+        <select
+          id="sortSelect"
+          onchange="handleFilterChange()"
+          aria-label="정렬 기준"
+          class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-full text-ink focus:outline-none focus:border-ink/40 transition-colors cursor-pointer"
+        >
+          <option value="release-desc">발매일 최신순 (내림차순)</option>
+          <option value="release-asc">발매일 오래된순 (오름차순)</option>
+          <option value="purchase-desc">구매일 최신순 (최근 구매순)</option>
+          <option value="purchase-asc">구매일 오래된순 (먼저 구매한순)</option>
+          <option value="rating">앨범 별점 높은순</option>
+          <option value="custom">등록순 (기본)</option>
+          <option value="title">앨범명 가나다순</option>
+          <option value="artist">아티스트순</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- CD 쇼케이스 그리드 -->
+    <section aria-label="CD 컬렉션 목록" class="pt-10 sm:pt-14">
+      <div
+        id="cdGrid"
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-16"
+      >
+        <!-- 자바스크립트로 CD 카드 동적 렌더링 -->
+      </div>
+
+      <!-- 검색 결과 없음 또는 빈 컬렉션 상태 -->
+      <div id="emptyState" class="hidden py-20 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-hairline bg-white flex items-center justify-center text-muted">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+        </div>
+        <h3 id="emptyStateTitle" class="text-base font-medium text-ink">표시할 CD가 없습니다</h3>
+        <p id="emptyStateDesc" class="text-sm text-muted mt-1 max-w-md mx-auto">
+          검색어를 지우거나 관리자 모드에서 새로운 CD를 컬렉션에 추가해 보세요.
+        </p>
+        <button
+          id="emptyResetBtn"
+          type="button"
+          onclick="resetSearchFilter()"
+          class="mt-5 px-4 py-2 rounded-full text-xs font-medium bg-white border border-hairline hover:bg-stoneSoft text-ink transition-colors"
+        >
+          전체 컬렉션 보기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-hairline py-8 text-center text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p id="footerArchiveName">MY CD ARCHIVE &mdash; Personal Physical Media Gallery</p>
+      <p>비상업적 개인 음반 소장 전시 공간</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CD 상세 미리보기 모달 (Detail Preview Modal)                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="detailModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailAlbumTitle"
+    onclick="if(event.target === this) closeDetailModal()"
+  >
+    <div class="modal-panel relative w-full max-w-3xl bg-white border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- 모달 상단 바 -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-paper/80 shrink-0">
+        <span class="text-[11px] font-bold tracking-widest uppercase text-muted">
+          Disc Archive Note
+        </span>
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          aria-label="닫기"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 모달 본문 -->
+      <div class="overflow-y-auto p-6 sm:p-8 space-y-7">
+        <!-- 상단 앨범 아트 & 메타데이터 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <!-- 좌측 CD 아트워크 프리뷰 -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div
+              onclick="toggleDetailDiscSpin()"
+              class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center cursor-pointer group"
+              title="클릭하여 디스크 회전/정지"
+            >
+              <img
+                id="detailDiscImg"
+                src=""
+                alt="CD 아트워크"
+                class="w-full h-full object-contain detail-disc-shadow transition-transform duration-500"
+              />
+            </div>
+
+            <button
+              id="toggleSpinBtn"
+              type="button"
+              onclick="toggleDetailDiscSpin()"
+              class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-muted hover:text-ink transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span id="toggleSpinLabel">디스크 회전하기</span>
+            </button>
+          </div>
+
+          <!-- 우측 메타데이터, 앨범 별점, 짧은 리뷰 -->
+          <div class="md:col-span-7 flex flex-col">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                <span id="detailArtistName" class="font-bold text-ink/80">아티스트</span>
+                <span>&middot;</span>
+                <span id="detailReleaseDate" class="tabular-nums">2024.01.01 발매</span>
+                <span id="detailPurchaseDateWrap" class="inline-flex items-center gap-2">
+                  <span>&middot;</span>
+                  <span id="detailPurchaseDate" class="tabular-nums">2024.01 구매</span>
+                </span>
+              </div>
+              <h3 id="detailAlbumTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-ink mt-1 leading-snug">
+                앨범 제목
+              </h3>
+            </div>
+
+            <!-- 앨범 전체 별점 표시 -->
+            <div class="mt-3 flex items-center gap-2">
+              <div id="detailStars" class="flex items-center gap-0.5 text-gold" aria-label="앨범 별점"></div>
+              <span id="detailRatingScore" class="text-sm font-bold text-ink tabular-nums">5.0</span>
+              <span class="text-xs text-muted">/ 5.0</span>
+            </div>
+
+            <!-- 짧은 리뷰 -->
+            <div class="mt-4">
+              <h4 class="text-xs font-bold text-muted mb-1.5">짧은 리뷰</h4>
+              <div class="p-4 rounded-2xl bg-paper border border-hairline">
+                <p id="detailReview" class="text-xs sm:text-sm text-ink/90 leading-relaxed whitespace-pre-line">
+                  리뷰 내용
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 하단 수록곡 리스트 (Apple Music 미니멀 스타일 + 트랙별 별점 및 트랙 내 별점순 정렬) -->
+        <div class="pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div class="flex items-center gap-2">
+              <h4 class="text-sm font-bold text-ink">수록곡</h4>
+              <span id="detailTrackCountBadge" class="text-xs text-muted tabular-nums">0곡</span>
+            </div>
+
+            <!-- 트랙 내부 정렬 컨트롤 -->
+            <div class="flex items-center gap-1.5">
+              <label for="detailTrackSortSelect" class="text-xs text-muted">트랙 정렬:</label>
+              <select
+                id="detailTrackSortSelect"
+                onchange="handleDetailTrackSortChange(this.value)"
+                class="px-2.5 py-1 text-xs bg-paper border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40 cursor-pointer"
+              >
+                <option value="number">트랙순 (기본)</option>
+                <option value="rating-desc">별점 높은순</option>
+                <option value="rating-asc">별점 낮은순</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Apple Music 스타일 깔끔한 가로 구분선 트랙 리스트 -->
+          <div class="border-t border-hairline">
+            <div id="detailTrackList" class="divide-y divide-hairline">
+              <!-- 자바스크립트로 트랙 행 동적 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관리자 모드일 때만 보이는 편집/삭제 하단 바 -->
+      <div id="detailAdminActions" class="hidden px-6 py-3.5 bg-paper border-t border-hairline flex items-center justify-between gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="requestDeleteFromDetail()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-red-600 hover:bg-red-50 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          컬렉션에서 삭제
+        </button>
+
+        <button
+          type="button"
+          onclick="openEditFromDetail()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          정보 및 수록곡 수정
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CD 추가 / 수정 모달 (Admin Add/Edit Modal)                          -->
+  <!-- ===================================================================== -->
+  <div
+    id="formModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="formModalTitle"
+    onclick="if(event.target === this) closeFormModal()"
+  >
+    <div class="modal-panel relative w-full max-w-2xl bg-paper border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-white shrink-0">
+        <h3 id="formModalTitle" class="text-base font-bold text-ink">새 CD 등록</h3>
+        <button
+          type="button"
+          onclick="closeFormModal()"
+          aria-label="닫기"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="cdForm" onsubmit="handleCdFormSubmit(event)" class="overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="editCdId" value="" />
+
+        <!-- CD PNG 이미지 업로드 및 미리보기 섹션 -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline">
+          <label class="block text-xs font-bold text-ink mb-2.5">
+            CD 이미지 (배경이 투명한 PNG 권장)
+          </label>
+
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <!-- 미리보기 박스 -->
+            <div class="w-28 h-28 rounded-2xl transparency-grid border border-hairline flex items-center justify-center p-2.5 shrink-0">
+              <img
+                id="formImagePreview"
+                src=""
+                alt="CD 미리보기"
+                class="w-full h-full object-contain drop-shadow-md"
+              />
+            </div>
+
+            <div class="flex-1 w-full space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 cursor-pointer transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  PNG/이미지 파일 선택
+                  <input
+                    id="cdFileInput"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                    onchange="handleImageFileUpload(event)"
+                    class="hidden"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onclick="applyDefaultSampleDiscToForm()"
+                  class="px-3 py-2 rounded-full text-xs bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+                >
+                  기본 디스크 생성
+                </button>
+              </div>
+
+              <!-- 사각형 앨범 커버를 원형 CD로 자동 컷아웃하는 옵션 -->
+              <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
+                <input
+                  id="autoCircularMaskCheckbox"
+                  type="checkbox"
+                  onchange="reprocessLastUploadedFile()"
+                  class="rounded border-hairline text-ink focus:ring-0"
+                />
+                <span>원형 CD 디스크로 자동 컷아웃 (중앙 홀 포함)</span>
+              </label>
+
+              <div>
+                <input
+                  id="cdImageUrlInput"
+                  type="text"
+                  placeholder="또는 이미지 URL 직접 붙여넣기 (https://...)"
+                  oninput="handleImageUrlInput(this.value)"
+                  class="w-full px-3 py-1.5 text-xs bg-paper border border-hairline rounded-xl text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink/40"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 앨범 제목 & 아티스트 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cdTitleInput" class="block text-xs font-bold text-ink mb-1.5">
+              앨범 제목 <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="cdTitleInput"
+              type="text"
+              required
+              placeholder="예: 36"
+              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+            />
+          </div>
+
+          <div>
+            <label for="cdArtistInput" class="block text-xs font-bold text-ink mb-1.5">
+              아티스트 <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="cdArtistInput"
+              type="text"
+              required
+              placeholder="예: 기리보이 (Giriboy)"
+              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+            />
+          </div>
+        </div>
+
+        <!-- 발매일 (년/월/일) & 구매일 (년/월) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cdReleaseDateInput" class="block text-xs font-bold text-ink mb-1.5">
+              발매일 (정렬 기준)
+            </label>
+            <input
+              id="cdReleaseDateInput"
+              type="date"
+              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+            />
+          </div>
+
+          <div>
+            <label for="cdPurchaseDateInput" class="block text-xs font-bold text-ink mb-1.5">
+              구매한 날짜 (년 / 월)
+            </label>
+            <input
+              id="cdPurchaseDateInput"
+              type="month"
+              placeholder="YYYY-MM"
+              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+            />
+          </div>
+        </div>
+
+        <!-- 앨범 전체 별점 -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cdRatingRange" class="text-xs font-bold text-ink">
+              앨범 전체 별점
+            </label>
+            <div class="flex items-center gap-1.5">
+              <div id="formStarPreview" class="flex items-center gap-0.5 text-gold"></div>
+              <span id="formRatingValue" class="text-xs sm:text-sm font-bold text-ink tabular-nums">5.0</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-hairline">
+            <input
+              id="cdRatingRange"
+              type="range"
+              min="0.5"
+              max="5"
+              step="0.5"
+              value="5"
+              oninput="updateFormRatingDisplay(this.value)"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- 짧은 리뷰 -->
+        <div>
+          <label for="cdReviewInput" class="block text-xs font-bold text-ink mb-1.5">
+            짧은 리뷰
+          </label>
+          <textarea
+            id="cdReviewInput"
+            rows="2"
+            placeholder="이 음반을 들을 때의 분위기나 개인적인 소장 이유를 짧게 기록해 보세요."
+            class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50 resize-none leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- 수록곡 편집기 (Tracklist Editor + 트랙별 별점 + 일괄 붙여넣기) -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold text-ink">수록곡 및 트랙별 별점 관리</h4>
+              <p class="text-[11px] text-muted mt-0.5">각 트랙의 별점(0.5~5.0)과 최애 곡(♥)을 설정할 수 있습니다.</p>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="toggleBulkPasteDrawer()"
+                class="px-2.5 py-1.5 rounded-full text-[11px] bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+              >
+                여러 트랙 한 번에 붙여넣기
+              </button>
+              <button
+                type="button"
+                onclick="addFormTrackRow()"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
+              >
+                + 트랙 추가
+              </button>
+            </div>
+          </div>
+
+          <!-- 여러 트랙 한 번에 붙여넣기 서랍 -->
+          <div id="bulkPasteDrawer" class="hidden p-3 rounded-xl bg-paper border border-hairline space-y-2">
+            <p class="text-[11px] text-muted leading-relaxed">
+              아래 형식처럼 한 줄에 한 곡씩 붙여넣으면 트랙 번호, 제목, 재생 시간이 자동으로 입력됩니다.<br />
+              <span class="text-ink/80">예시: 1. Tinder (feat. JUSTHIS) - 3:19</span>
+            </p>
+            <textarea
+              id="bulkPasteTextarea"
+              rows="4"
+              placeholder="1. Tinder (feat. JUSTHIS) - 3:19&#10;2. Sociopath - 2:57&#10;3. Nobody - 3:18&#10;4. 36 - 3:08"
+              class="w-full p-2.5 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40 resize-none"
+            ></textarea>
+            <div class="flex justify-end gap-2">
+              <button
+                type="button"
+                onclick="toggleBulkPasteDrawer(false)"
+                class="px-3 py-1 rounded-full text-[11px] bg-white border border-hairline text-muted hover:text-ink"
+              >
+                닫기
+              </button>
+              <button
+                type="button"
+                onclick="applyBulkPastedTracks(false)"
+                class="px-3 py-1 rounded-full text-[11px] bg-stoneSoft hover:bg-hairline text-ink"
+              >
+                기존 목록에 추가
+              </button>
+              <button
+                type="button"
+                onclick="applyBulkPastedTracks(true)"
+                class="px-3 py-1 rounded-full text-[11px] font-bold bg-ink text-white hover:bg-ink/85"
+              >
+                목록 덮어쓰기
+              </button>
+            </div>
+          </div>
+
+          <!-- 트랙 입력 행 컨테이너 -->
+          <div id="formTrackListContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+            <!-- JS에서 동적으로 트랙 행 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 저장/취소 버튼 -->
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-hairline">
+          <button
+            type="button"
+            onclick="closeFormModal()"
+            class="px-4 py-2.5 rounded-full text-xs bg-white border border-hairline text-muted hover:text-ink transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors shadow-xs"
+          >
+            저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. 관리자 비밀번호 인증 모달 (Admin Login Modal)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="passwordModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passwordModalTitle"
+    onclick="if(event.target === this) closePasswordModal()"
+  >
+    <div class="modal-panel w-full max-w-sm bg-paper border border-hairline rounded-3xl shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-white border border-hairline flex items-center justify-center text-ink">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 id="passwordModalTitle" class="text-base font-bold text-ink">관리자 인증</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closePasswordModal()"
+          aria-label="닫기"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed mb-4">
+        컬렉션 편집 모드로 전환하려면 관리자 비밀번호를 입력하세요.<br />
+        <span class="text-muted/80">(초기 기본 비밀번호: <strong class="text-ink font-semibold">1234</strong>)</span>
+      </p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+        <div>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="비밀번호 입력"
+            class="w-full px-4 py-2.5 text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+          />
+          <p id="passwordErrorMsg" class="hidden text-xs text-red-600 mt-1.5">
+            비밀번호가 일치하지 않습니다. 다시 확인해 주세요.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onclick="closePasswordModal()"
+            class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-hairline text-muted hover:text-ink"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-full text-xs font-semibold bg-ink text-white hover:bg-ink/85"
+          >
+            잠금 해제
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. 비밀번호 변경 모달 (Change Password Modal)                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="changePwModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    onclick="if(event.target === this) closePasswordChangeModal()"
+  >
+    <div class="modal-panel w-full max-w-sm bg-paper border border-hairline rounded-3xl shadow-2xl p-6">
+      <h3 class="text-base font-bold text-ink mb-1">관리자 비밀번호 변경</h3>
+      <p class="text-xs text-muted mb-4">새로운 비밀번호를 설정하면 브라우저에 안전하게 저장됩니다.</p>
+
+      <form onsubmit="handlePasswordChangeSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-ink mb-1">새 비밀번호</label>
+          <input
+            id="newPasswordInput"
+            type="password"
+            required
+            minlength="4"
+            placeholder="4자 이상 입력"
+            class="w-full px-3.5 py-2 text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink mb-1">새 비밀번호 확인</label>
+          <input
+            id="confirmPasswordInput"
+            type="password"
+            required
+            minlength="4"
+            placeholder="비밀번호 다시 입력"
+            class="w-full px-3.5 py-2 text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+          />
+        </div>
+        <p id="changePwError" class="hidden text-xs text-red-600"></p>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closePasswordChangeModal()"
+            class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-hairline text-muted hover:text-ink"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white hover:bg-ink/85"
+          >
+            변경 완료
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. 전시관 제목 수정 모달 (Edit Site Title Modal)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="titleModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    onclick="if(event.target === this) closeTitleModal()"
+  >
+    <div class="modal-panel w-full max-w-sm bg-paper border border-hairline rounded-3xl shadow-2xl p-6">
+      <h3 class="text-base font-bold text-ink mb-1">아카이브 타이틀 변경</h3>
+      <p class="text-xs text-muted mb-4">상단 헤더와 푸터에 표시될 나만의 컬렉션 이름을 입력하세요.</p>
+
+      <form onsubmit="handleTitleSubmit(event)" class="space-y-3.5">
+        <input
+          id="siteTitleInput"
+          type="text"
+          required
+          maxlength="40"
+          placeholder="예: MY CD ARCHIVE"
+          class="w-full px-3.5 py-2.5 text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+        />
+        <div class="flex justify-end gap-2">
+          <button
+            type="button"
+            onclick="closeTitleModal()"
+            class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-hairline text-muted hover:text-ink"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white hover:bg-ink/85"
+          >
+            적용하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. JSON 데이터 백업/복원 모달 (Backup / Restore Modal)                -->
+  <!-- ===================================================================== -->
+  <div
+    id="backupModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    onclick="if(event.target === this) closeBackupModal()"
+  >
+    <div class="modal-panel w-full max-w-md bg-paper border border-hairline rounded-3xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-ink">컬렉션 데이터 백업 및 복원</h3>
+        <button
+          type="button"
+          onclick="closeBackupModal()"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        현재 등록된 모든 CD 목록과 리뷰, 이미지를 JSON 파일로 내보내거나 백업 파일에서 다시 불러올 수 있습니다.
+      </p>
+
+      <div class="p-4 rounded-2xl bg-white border border-hairline space-y-2.5">
+        <p class="text-xs font-semibold text-ink">1. 현재 컬렉션 내보내기</p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="downloadCollectionJson()"
+            class="px-3.5 py-2 rounded-full text-xs font-medium bg-ink text-white hover:bg-ink/85 transition-colors"
+          >
+            JSON 파일 다운로드
+          </button>
+          <button
+            type="button"
+            onclick="copyCollectionJson()"
+            class="px-3.5 py-2 rounded-full text-xs font-medium bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+          >
+            JSON 텍스트 복사
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white border border-hairline space-y-2.5">
+        <p class="text-xs font-semibold text-ink">2. 백업 데이터 불러오기</p>
+        <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-stoneSoft hover:bg-hairline text-ink cursor-pointer transition-colors">
+          <span>JSON 백업 파일 선택 (.json)</span>
+          <input
+            type="file"
+            accept=".json,application/json"
+            onchange="importCollectionJsonFile(event)"
+            class="hidden"
+          />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. 커스텀 삭제 확인 모달 (Custom Confirm Modal - alert/confirm 대체)    -->
+  <!-- ===================================================================== -->
+  <div
+    id="confirmModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-panel w-full max-w-sm bg-paper border border-hairline rounded-3xl shadow-2xl p-6">
+      <h3 id="confirmModalTitle" class="text-base font-bold text-ink">정말 삭제하시겠습니까?</h3>
+      <p id="confirmModalMessage" class="text-xs text-muted mt-1.5 leading-relaxed">
+        삭제된 항목은 되돌릴 수 없습니다.
+      </p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-hairline text-muted hover:text-ink"
+        >
+          취소
+        </button>
+        <button
+          id="confirmActionBtn"
+          type="button"
+          class="px-4 py-2 rounded-full text-xs font-semibold bg-red-600 text-white hover:bg-red-700"
+        >
+          삭제하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    /* =========================================================================
+       1. 상태 및 상수 정의 (Storage Keys & Application State)
+    ========================================================================= */
+    const STORAGE_KEYS = {
+      CDS: 'my_cd_archive_items_v2',
+      PASSWORD: 'my_cd_archive_password_v1',
+      SITE_TITLE: 'my_cd_archive_title_v1',
+    };
+
+    let cdCollection = [];
+    let isAdminUnlocked = false;
+    let activeDetailCdId = null;
+    let detailTrackSortBy = 'number'; // 'number' | 'rating-desc' | 'rating-asc'
+    let isDetailSpinning = false;
+    let lastUploadedRawFile = null;
+    let formTracksState = []; // 폼 모달 내 편집 중인 트랙 목록
+
+    /* =========================================================================
+       2. HTML5 <canvas> 기반 투명 배경 원형 CD PNG 생성기
+          - 바깥 여백과 중앙 스핀들 구멍이 완전 투명한 PNG Data URL을 생성
+    ========================================================================= */
+    function createProceduralDiscPng({
+      bg1,
+      bg2,
+      accent,
+      textColor,
+      ringColor,
+      titleText,
+      artistText,
+    }) {
+      const size = 600;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = 290;
+      const holeR = 42;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // 외곽 원 클리핑
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      // 베이스 그라데이션
+      const baseGrad = ctx.createLinearGradient(0, 0, size, size);
+      baseGrad.addColorStop(0, bg1);
+      baseGrad.addColorStop(1, bg2);
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, size, size);
+
+      // 장식 링 패턴
+      ctx.beginPath();
+      ctx.arc(cx, cy, 222, 0, Math.PI * 2);
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 165, 0, Math.PI * 2);
+      ctx.strokeStyle = textColor;
+      ctx.globalAlpha = 0.2;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // CD 빛 반사(Metallic Sheen)
+      const sheen = ctx.createLinearGradient(60, 0, size - 60, size);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
+      sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+      sheen.addColorStop(0.55, 'rgba(0, 0, 0, 0.05)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, size, size);
+
+      // 상단 앨범명 & 아티스트 타이포그래피
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 21px "Gulim", "굴림", sans-serif';
+      ctx.fillText(String(titleText).slice(0, 24), cx, 145);
+
+      ctx.globalAlpha = 0.72;
+      ctx.font = '13px "Gulim", "굴림", sans-serif';
+      ctx.fillText(String(artistText).slice(0, 28), cx, 172);
+      ctx.globalAlpha = 1;
+
+      // 하단 COMPACT DISC 표기
+      ctx.globalAlpha = 0.52;
+      ctx.font = '11px monospace';
+      ctx.fillText('COMPACT DISC DIGITAL AUDIO', cx, 468);
+      ctx.globalAlpha = 1;
+
+      // 중앙 폴리카보네이트 허브 링
+      ctx.beginPath();
+      ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = ringColor;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(229, 229, 234, 0.55)';
+      ctx.fill();
+      ctx.strokeStyle = ringColor;
+      ctx.stroke();
+
+      ctx.restore();
+
+      // 중앙 스핀들 구멍 투명 컷아웃
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function getInitialSampleCds() {
+      return [
+        {
+          id: 'sample-1',
+          title: '36',
+          artist: '기리보이 (Giriboy)',
+          releaseDate: '2019-12-02',
+          purchaseDate: '2023-11',
+          rating: 4.5,
+          review:
+            '담백한 멜로디와 솔직한 가사가 어우러져 계절이 바뀔 때마다 자연스럽게 꺼내 듣게 되는 음반입니다. 트랙 순서대로 흐르는 감정선이 특히 인상적입니다.',
+          image: createProceduralDiscPng({
+            bg1: '#f2f1ed',
+            bg2: '#d8d5cc',
+            accent: '#5c6b73',
+            textColor: '#1d1d1f',
+            ringColor: '#8e8e93',
+            titleText: '36',
+            artistText: 'GIRIBOY',
+          }),
+          tracks: [
+            { number: 1, title: 'Tinder (feat. JUSTHIS)', duration: '3:19', rating: 4.5, isFavorite: true },
+            { number: 2, title: 'Sociopath', duration: '2:57', rating: 4.0, isFavorite: false },
+            { number: 3, title: 'Nobody', duration: '3:18', rating: 5.0, isFavorite: true },
+            { number: 4, title: '36', duration: '3:08', rating: 4.5, isFavorite: false },
+          ],
+          createdAt: 1730000004000,
+        },
+        {
+          id: 'sample-2',
+          title: 'Kind of Blue',
+          artist: 'Miles Davis',
+          releaseDate: '1959-08-17',
+          purchaseDate: '2021-04',
+          rating: 5.0,
+          review:
+            '비 오는 늦은 밤, 불을 끄고 CD 플레이어에 넣었을 때 공간의 공기를 단번에 바꾸는 명반. 피아노 첫 화음과 콘트라베이스 라인이 흘러나오는 순간 시간의 흐름이 느려집니다.',
+          image: createProceduralDiscPng({
+            bg1: '#182b4d',
+            bg2: '#0c1526',
+            accent: '#7fb3d5',
+            textColor: '#f8f8fa',
+            ringColor: '#aed6f1',
+            titleText: 'KIND OF BLUE',
+            artistText: 'MILES DAVIS',
+          }),
+          tracks: [
+            { number: 1, title: 'So What', duration: '9:22', rating: 5.0, isFavorite: true },
+            { number: 2, title: 'Freddie Freeloader', duration: '9:46', rating: 4.5, isFavorite: false },
+            { number: 3, title: 'Blue in Green', duration: '5:37', rating: 5.0, isFavorite: true },
+            { number: 4, title: 'All Blues', duration: '11:33', rating: 4.5, isFavorite: false },
+            { number: 5, title: 'Flamenco Sketches', duration: '9:26', rating: 4.0, isFavorite: false },
+          ],
+          createdAt: 1730000003000,
+        },
+        {
+          id: 'sample-3',
+          title: 'TEAM BABY',
+          artist: '검정치마 (The Black Skirts)',
+          releaseDate: '2017-05-30',
+          purchaseDate: '2022-09',
+          rating: 4.5,
+          review:
+            '낭만적인 멜로디와 서정적인 노랫말이 오래도록 여운을 남기는 음반. 가사집을 넘기며 처음부터 끝까지 정주행할 때 가장 빛납니다.',
+          image: createProceduralDiscPng({
+            bg1: '#f4efe6',
+            bg2: '#ded5c5',
+            accent: '#b03a2e',
+            textColor: '#1d1d1f',
+            ringColor: '#8e8e93',
+            titleText: 'TEAM BABY',
+            artistText: 'THE BLACK SKIRTS',
+          }),
+          tracks: [
+            { number: 1, title: '난 아니에요', duration: '3:51', rating: 4.5, isFavorite: false },
+            { number: 2, title: 'Big Love', duration: '3:42', rating: 4.0, isFavorite: false },
+            { number: 3, title: 'Diamond', duration: '3:28', rating: 4.5, isFavorite: false },
+            { number: 4, title: '나랑 아니면', duration: '4:31', rating: 5.0, isFavorite: true },
+            { number: 5, title: '혜야', duration: '3:56', rating: 4.5, isFavorite: false },
+          ],
+          createdAt: 1730000002000,
+        },
+        {
+          id: 'sample-4',
+          title: 'Imaginal Disk',
+          artist: 'Magdalena Bay',
+          releaseDate: '2024-08-23',
+          purchaseDate: '2024-10',
+          rating: 4.5,
+          review:
+            '몽환적인 신스팝 사운드와 치밀한 콘셉트가 한 편의 SF 영화를 보는 듯한 몰입감을 줍니다. 디스크 프린팅 디자인까지 앨범 세계관과 완벽하게 어우러집니다.',
+          image: createProceduralDiscPng({
+            bg1: '#d5e3f0',
+            bg2: '#9bb6d4',
+            accent: '#2b4c7e',
+            textColor: '#12223b',
+            ringColor: '#5c7fa8',
+            titleText: 'IMAGINAL DISK',
+            artistText: 'MAGDALENA BAY',
+          }),
+          tracks: [
+            { number: 1, title: 'She Looked Like Me!', duration: '3:13', rating: 4.0, isFavorite: false },
+            { number: 2, title: 'Killing Time', duration: '3:53', rating: 4.5, isFavorite: false },
+            { number: 3, title: 'Death & Romance', duration: '5:14', rating: 5.0, isFavorite: true },
+            { number: 4, title: 'Image', duration: '3:32', rating: 5.0, isFavorite: true },
+          ],
+          createdAt: 1730000001000,
+        },
+      ];
+    }
+
+    /* =========================================================================
+       3. 초기화 및 로컬 스토리지 동기화 (Initialization & Persistence)
+    ========================================================================= */
+    function initArchive() {
+      if (!localStorage.getItem(STORAGE_KEYS.PASSWORD)) {
+        localStorage.setItem(STORAGE_KEYS.PASSWORD, '1234');
+      }
+
+      const savedTitle = localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE';
+      updateSiteTitleUI(savedTitle);
+
+      const rawCds = localStorage.getItem(STORAGE_KEYS.CDS);
+      if (rawCds) {
+        try {
+          const parsed = JSON.parse(rawCds);
+          cdCollection = Array.isArray(parsed) ? parsed : getInitialSampleCds();
+        } catch (err) {
+          cdCollection = getInitialSampleCds();
+        }
+      } else {
+        cdCollection = getInitialSampleCds();
+        saveCdsToStorage();
+      }
+
+      syncAdminUI();
+      renderCdGrid();
+    }
+
+    function saveCdsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CDS, JSON.stringify(cdCollection));
+      } catch (e) {
+        showToast('저장 공간이 부족합니다. 이미지 크기를 줄여 다시 시도해 주세요.', 'error');
+      }
+    }
+
+    function updateSiteTitleUI(title) {
+      document.getElementById('siteTitleDisplay').textContent = title;
+      document.getElementById('footerArchiveName').textContent = `${title} — Personal Physical Media Gallery`;
+      document.title = `${title} — 개인 CD 컬렉션 쇼케이스`;
+    }
+
+    /* =========================================================================
+       4. 별점 렌더링 유틸리티 (0.5점 단위 지원)
+    ========================================================================= */
+    function renderStarsHtml(rating, sizeClass = 'w-4 h-4') {
+      const clamped = Math.max(0, Math.min(5, Number(rating) || 0));
+      let html = '';
+
+      for (let i = 1; i <= 5; i++) {
+        if (clamped >= i) {
+          // 꽉 찬 별
+          html += `
+            <svg class="${sizeClass} fill-current" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>`;
+        } else if (clamped >= i - 0.5) {
+          // 반 별 (Half Star)
+          const gradId = `halfStar_${i}_${Math.random().toString(36).slice(2, 7)}`;
+          html += `
+            <svg class="${sizeClass}" viewBox="0 0 20 20" aria-hidden="true">
+              <defs>
+                <linearGradient id="${gradId}">
+                  <stop offset="50%" stop-color="currentColor" />
+                  <stop offset="50%" stop-color="#D8D4CC" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#${gradId})" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>`;
+        } else {
+          // 빈 별
+          html += `
+            <svg class="${sizeClass} text-hairline fill-current" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>`;
+        }
+      }
+      return html;
+    }
+
+    /* =========================================================================
+       5. 쇼케이스 그리드 렌더링 (발매 순 오름차순/내림차순 정렬 포함)
+    ========================================================================= */
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '';
+      return dateStr.replace(/-/g, '.');
+    }
+
+    function compareReleaseDate(aDate, bDate, direction = 'desc') {
+      const aValid = Boolean(aDate && aDate.trim());
+      const bValid = Boolean(bDate && bDate.trim());
+      if (!aValid && !bValid) return 0;
+      if (!aValid) return 1; // 날짜 미입력 항목은 항상 뒤로 배치
+      if (!bValid) return -1;
+
+      const cmp = aDate.localeCompare(bDate);
+      return direction === 'asc' ? cmp : -cmp;
+    }
+
+    function renderCdGrid() {
+      const grid = document.getElementById('cdGrid');
+      const emptyState = document.getElementById('emptyState');
+      const totalCountEl = document.getElementById('totalCdCount');
+      const headerCountEl = document.getElementById('headerCdCount');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      totalCountEl.textContent = cdCollection.length;
+      if (headerCountEl) headerCountEl.textContent = cdCollection.length;
+
+      // 검색 필터 적용 (앨범명, 아티스트, 수록곡 제목)
+      let filtered = cdCollection.filter((cd) => {
+        if (!query) return true;
+        const matchTrack =
+          Array.isArray(cd.tracks) &&
+          cd.tracks.some((t) => t.title && t.title.toLowerCase().includes(query));
+        return (
+          (cd.title && cd.title.toLowerCase().includes(query)) ||
+          (cd.artist && cd.artist.toLowerCase().includes(query)) ||
+          matchTrack
+        );
+      });
+
+      // 정렬 적용
+      if (sortBy === 'release-desc') {
+        filtered = [...filtered].sort((a, b) => compareReleaseDate(a.releaseDate, b.releaseDate, 'desc'));
+      } else if (sortBy === 'release-asc') {
+        filtered = [...filtered].sort((a, b) => compareReleaseDate(a.releaseDate, b.releaseDate, 'asc'));
+      } else if (sortBy === 'purchase-desc') {
+        filtered = [...filtered].sort(
+          (a, b) =>
+            compareReleaseDate(a.purchaseDate, b.purchaseDate, 'desc') ||
+            (b.createdAt || 0) - (a.createdAt || 0)
+        );
+      } else if (sortBy === 'purchase-asc') {
+        filtered = [...filtered].sort(
+          (a, b) =>
+            compareReleaseDate(a.purchaseDate, b.purchaseDate, 'asc') ||
+            (a.createdAt || 0) - (b.createdAt || 0)
+        );
+      } else if (sortBy === 'rating') {
+        filtered = [...filtered].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      } else if (sortBy === 'title') {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+      } else if (sortBy === 'artist') {
+        filtered = [...filtered].sort((a, b) => a.artist.localeCompare(b.artist, 'ko'));
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        document.getElementById('emptyResetBtn').classList.toggle('hidden', !query);
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const isPurchaseSort = sortBy === 'purchase-desc' || sortBy === 'purchase-asc';
+
+      grid.innerHTML = filtered
+        .map((cd) => {
+          const safeTitle = escapeHtml(cd.title);
+          const safeArtist = escapeHtml(cd.artist);
+          const ratingFormatted = (Number(cd.rating) || 0).toFixed(1);
+          const dateFormatted = isPurchaseSort
+            ? cd.purchaseDate
+              ? `${formatDisplayDate(cd.purchaseDate)} 구매`
+              : ''
+            : formatDisplayDate(cd.releaseDate);
+
+          const adminQuickButtons = isAdminUnlocked
+            ? `
+              <div class="absolute top-1 right-1 z-10 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openFormModal('${cd.id}')"
+                  title="수정"
+                  class="w-7 h-7 rounded-full bg-white/95 border border-hairline shadow-xs flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); confirmDeleteCd('${cd.id}')"
+                  title="삭제"
+                  class="w-7 h-7 rounded-full bg-white/95 border border-hairline shadow-xs flex items-center justify-center text-red-600 hover:bg-red-600 hover:text-white transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            `
+            : '';
+
+          return `
+            <article
+              onclick="openDetailModal('${cd.id}')"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); openDetailModal('${cd.id}'); }"
+              class="cd-card group relative flex flex-col items-center text-center cursor-pointer focus:outline-none"
+            >
+              ${adminQuickButtons}
+
+              <!-- 투명 PNG CD 원판 프리뷰 -->
+              <div class="cd-disc-wrapper w-full aspect-square max-w-[215px] flex items-center justify-center p-2 sm:p-3">
+                <img
+                  src="${cd.image}"
+                  alt="${safeTitle} - ${safeArtist} CD"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/400x400/F2F2F5/8E8E93?text=CD+DISC'"
+                  class="cd-disc-image w-full h-full object-contain"
+                />
+              </div>
+
+              <!-- 앨범 이름과 아티스트, 발매일 및 별점 표기 -->
+              <div class="mt-3 w-full px-1">
+                <h3 class="text-xs sm:text-sm font-bold text-ink leading-snug line-clamp-2 group-hover:text-ink/75 transition-colors">
+                  ${safeTitle} <span class="font-normal text-muted">— ${safeArtist}</span>
+                </h3>
+
+                <div class="mt-1.5 inline-flex items-center justify-center gap-1.5 text-[11px] text-muted tabular-nums">
+                  ${dateFormatted ? `<span>${dateFormatted}</span><span>&middot;</span>` : ''}
+                  <span class="inline-flex items-center gap-0.5">
+                    <span class="text-gold leading-none">★</span>
+                    <span class="font-bold text-ink/80">${ratingFormatted}</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function handleFilterChange() {
+      renderCdGrid();
+    }
+
+    function resetSearchFilter() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'release-desc';
+      renderCdGrid();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* =========================================================================
+       6. 상세 미리보기 모달 로직 (Apple Music 스타일 트랙리스트 & 트랙별 별점 정렬)
+    ========================================================================= */
+    function openDetailModal(cdId) {
+      const cd = cdCollection.find((item) => item.id === cdId);
+      if (!cd) return;
+
+      activeDetailCdId = cdId;
+      detailTrackSortBy = 'number';
+      document.getElementById('detailTrackSortSelect').value = 'number';
+      isDetailSpinning = false;
+
+      const discImg = document.getElementById('detailDiscImg');
+      discImg.src = cd.image;
+      discImg.classList.remove('disc-spinning');
+      document.getElementById('toggleSpinLabel').textContent = '디스크 회전하기';
+
+      document.getElementById('detailArtistName').textContent = cd.artist;
+      document.getElementById('detailReleaseDate').textContent = cd.releaseDate
+        ? `${formatDisplayDate(cd.releaseDate)} 발매`
+        : '발매일 미기재';
+
+      const purchaseWrap = document.getElementById('detailPurchaseDateWrap');
+      const purchaseEl = document.getElementById('detailPurchaseDate');
+      if (cd.purchaseDate && cd.purchaseDate.trim()) {
+        purchaseEl.textContent = `${formatDisplayDate(cd.purchaseDate)} 구매`;
+        purchaseWrap.classList.remove('hidden');
+      } else {
+        purchaseWrap.classList.add('hidden');
+      }
+
+      document.getElementById('detailAlbumTitle').textContent = cd.title;
+
+      const ratingNum = Number(cd.rating) || 0;
+      document.getElementById('detailStars').innerHTML = renderStarsHtml(ratingNum, 'w-4 h-4');
+      document.getElementById('detailRatingScore').textContent = ratingNum.toFixed(1);
+
+      document.getElementById('detailReview').textContent =
+        cd.review && cd.review.trim() ? cd.review : '작성된 리뷰가 아직 없습니다.';
+
+      renderDetailTracklist();
+
+      const adminActions = document.getElementById('detailAdminActions');
+      if (isAdminUnlocked) {
+        adminActions.classList.remove('hidden');
+      } else {
+        adminActions.classList.add('hidden');
+      }
+
+      openModalElement('detailModal');
+    }
+
+    function handleDetailTrackSortChange(sortMode) {
+      detailTrackSortBy = sortMode;
+      renderDetailTracklist();
+    }
+
+    function renderDetailTracklist() {
+      const cd = cdCollection.find((item) => item.id === activeDetailCdId);
+      if (!cd) return;
+
+      const listEl = document.getElementById('detailTrackList');
+      const countBadge = document.getElementById('detailTrackCountBadge');
+      const tracks = Array.isArray(cd.tracks) ? [...cd.tracks] : [];
+
+      countBadge.textContent = `${tracks.length}곡`;
+
+      if (tracks.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-xs text-muted">
+            등록된 수록곡 정보가 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      // 모달 내부 트랙 정렬 (트랙순 / 별점 높은순 / 별점 낮은순)
+      if (detailTrackSortBy === 'rating-desc') {
+        tracks.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || a.number - b.number);
+      } else if (detailTrackSortBy === 'rating-asc') {
+        tracks.sort((a, b) => (Number(a.rating) || 0) - (Number(b.rating) || 0) || a.number - b.number);
+      } else {
+        tracks.sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
+      }
+
+      listEl.innerHTML = tracks
+        .map((track) => {
+          const trackRating = Number(track.rating) || 0;
+          const favBadge = track.isFavorite
+            ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200/80 shrink-0">♥ 최애</span>`
+            : '';
+
+          return `
+            <div class="track-row flex items-center justify-between gap-3 px-2 sm:px-3 py-3 text-xs sm:text-sm">
+              <!-- 좌측 트랙 번호 + 트랙 제목 -->
+              <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <span class="w-5 text-left text-xs text-muted tabular-nums shrink-0">
+                  ${escapeHtml(track.number)}
+                </span>
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-ink font-normal truncate">${escapeHtml(track.title)}</span>
+                  ${favBadge}
+                </div>
+              </div>
+
+              <!-- 우측 트랙 개별 별점 + 재생 시간 -->
+              <div class="flex items-center gap-3.5 sm:gap-5 shrink-0">
+                <div class="inline-flex items-center gap-1" title="트랙 별점 ${trackRating.toFixed(1)}점">
+                  <div class="flex items-center text-gold">
+                    ${renderStarsHtml(trackRating, 'w-3 h-3 sm:w-3.5 sm:h-3.5')}
+                  </div>
+                  <span class="text-[11px] font-bold text-ink/80 tabular-nums w-6 text-right">
+                    ${trackRating.toFixed(1)}
+                  </span>
+                </div>
+
+                <span class="text-xs text-muted tabular-nums w-10 text-right">
+                  ${escapeHtml(track.duration || '-')}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function closeDetailModal() {
+      closeModalElement('detailModal');
+      activeDetailCdId = null;
+      isDetailSpinning = false;
+      document.getElementById('detailDiscImg').classList.remove('disc-spinning');
+    }
+
+    function toggleDetailDiscSpin() {
+      const discImg = document.getElementById('detailDiscImg');
+      const label = document.getElementById('toggleSpinLabel');
+      isDetailSpinning = !isDetailSpinning;
+
+      if (isDetailSpinning) {
+        discImg.classList.add('disc-spinning');
+        label.textContent = '회전 멈추기';
+      } else {
+        discImg.classList.remove('disc-spinning');
+        label.textContent = '디스크 회전하기';
+      }
+    }
+
+    function openEditFromDetail() {
+      if (!isAdminUnlocked || !activeDetailCdId) return;
+      const targetId = activeDetailCdId;
+      closeDetailModal();
+      openFormModal(targetId);
+    }
+
+    function requestDeleteFromDetail() {
+      if (!isAdminUnlocked || !activeDetailCdId) return;
+      confirmDeleteCd(activeDetailCdId);
+    }
+
+    /* =========================================================================
+       8. CD 추가 및 수정 모달 + 수록곡 편집기 & 투명 PNG 보존 캔버스 리사이즈
+    ========================================================================= */
+    function openFormModal(cdId = null) {
+      if (!isAdminUnlocked) return;
+
+      lastUploadedRawFile = null;
+      document.getElementById('cdFileInput').value = '';
+      document.getElementById('autoCircularMaskCheckbox').checked = false;
+      toggleBulkPasteDrawer(false);
+
+      if (cdId) {
+        const cd = cdCollection.find((item) => item.id === cdId);
+        if (!cd) return;
+
+        document.getElementById('formModalTitle').textContent = 'CD 정보 및 수록곡 수정';
+        document.getElementById('editCdId').value = cd.id;
+        document.getElementById('cdTitleInput').value = cd.title;
+        document.getElementById('cdArtistInput').value = cd.artist;
+        document.getElementById('cdReleaseDateInput').value = cd.releaseDate || '';
+        document.getElementById('cdPurchaseDateInput').value = cd.purchaseDate || '';
+        document.getElementById('cdRatingRange').value = cd.rating;
+        updateFormRatingDisplay(cd.rating);
+        document.getElementById('cdReviewInput').value = cd.review || '';
+        document.getElementById('formImagePreview').src = cd.image;
+        document.getElementById('cdImageUrlInput').value = cd.image.startsWith('data:') ? '' : cd.image;
+
+        formTracksState = Array.isArray(cd.tracks)
+          ? cd.tracks.map((t, idx) => ({
+              number: t.number || idx + 1,
+              title: t.title || '',
+              duration: t.duration || '',
+              rating: Number(t.rating) || 4.0,
+              isFavorite: Boolean(t.isFavorite),
+            }))
+          : [];
+      } else {
+        const nowIso = new Date().toISOString();
+        document.getElementById('formModalTitle').textContent = '새 CD 컬렉션 등록';
+        document.getElementById('editCdId').value = '';
+        document.getElementById('cdTitleInput').value = '';
+        document.getElementById('cdArtistInput').value = '';
+        document.getElementById('cdReleaseDateInput').value = nowIso.slice(0, 10);
+        document.getElementById('cdPurchaseDateInput').value = nowIso.slice(0, 7);
+        document.getElementById('cdRatingRange').value = '5';
+        updateFormRatingDisplay(5);
+        document.getElementById('cdReviewInput').value = '';
+        document.getElementById('cdImageUrlInput').value = '';
+        applyDefaultSampleDiscToForm();
+
+        formTracksState = [
+          { number: 1, title: '', duration: '3:00', rating: 4.5, isFavorite: false },
+        ];
+      }
+
+      renderFormTrackEditor();
+      openModalElement('formModal');
+    }
+
+    function renderFormTrackEditor() {
+      const container = document.getElementById('formTrackListContainer');
+      if (formTracksState.length === 0) {
+        container.innerHTML = `
+          <div class="py-4 text-center text-xs text-muted bg-paper rounded-xl border border-dashed border-hairline">
+            등록된 트랙이 없습니다. 상단의 [+ 트랙 추가] 버튼을 눌러 수록곡을 추가해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      const ratingOptions = [5.0, 4.5, 4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5];
+
+      container.innerHTML = formTracksState
+        .map((track, idx) => {
+          const optionsHtml = ratingOptions
+            .map(
+              (val) =>
+                `<option value="${val}" ${Number(track.rating) === val ? 'selected' : ''}>★ ${val.toFixed(1)}</option>`
+            )
+            .join('');
+
+          return `
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-2 rounded-xl bg-paper border border-hairline">
+              <!-- 트랙 번호 -->
+              <input
+                type="number"
+                min="1"
+                value="${track.number}"
+                onchange="updateFormTrackField(${idx}, 'number', Number(this.value) || ${idx + 1})"
+                aria-label="트랙 번호"
+                class="w-11 px-1.5 py-1.5 text-xs text-center bg-white border border-hairline rounded-lg text-ink tabular-nums"
+              />
+
+              <!-- 트랙 제목 -->
+              <input
+                type="text"
+                value="${escapeHtml(track.title)}"
+                oninput="updateFormTrackField(${idx}, 'title', this.value)"
+                placeholder="곡 제목 입력"
+                class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40"
+              />
+
+              <!-- 재생 시간 -->
+              <input
+                type="text"
+                value="${escapeHtml(track.duration)}"
+                oninput="updateFormTrackField(${idx}, 'duration', this.value)"
+                placeholder="3:19"
+                aria-label="재생 시간"
+                class="w-14 px-2 py-1.5 text-xs text-center bg-white border border-hairline rounded-lg text-ink tabular-nums"
+              />
+
+              <!-- 트랙 개별 별점 -->
+              <select
+                onchange="updateFormTrackField(${idx}, 'rating', parseFloat(this.value))"
+                aria-label="트랙 별점"
+                class="px-2 py-1.5 text-xs bg-white border border-hairline rounded-lg text-ink cursor-pointer"
+              >
+                ${optionsHtml}
+              </select>
+
+              <!-- 최애 트랙 토글 -->
+              <button
+                type="button"
+                onclick="toggleFormTrackFavorite(${idx})"
+                title="최애 트랙 표시"
+                class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs transition-colors ${
+                  track.isFavorite
+                    ? 'bg-rose-50 border-rose-300 text-rose-600 font-bold'
+                    : 'bg-white border-hairline text-muted hover:text-ink'
+                }"
+              >
+                ♥
+              </button>
+
+              <!-- 트랙 삭제 -->
+              <button
+                type="button"
+                onclick="removeFormTrackRow(${idx})"
+                title="트랙 삭제"
+                class="w-7 h-7 rounded-lg bg-white border border-hairline text-muted hover:text-red-600 flex items-center justify-center text-xs"
+              >
+                ✕
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function addFormTrackRow() {
+      const nextNum = formTracksState.length + 1;
+      formTracksState.push({
+        number: nextNum,
+        title: '',
+        duration: '',
+        rating: 4.5,
+        isFavorite: false,
+      });
+      renderFormTrackEditor();
+    }
+
+    function removeFormTrackRow(index) {
+      formTracksState.splice(index, 1);
+      renderFormTrackEditor();
+    }
+
+    function updateFormTrackField(index, field, value) {
+      if (formTracksState[index]) {
+        formTracksState[index][field] = value;
+      }
+    }
+
+    function toggleFormTrackFavorite(index) {
+      if (formTracksState[index]) {
+        formTracksState[index].isFavorite = !formTracksState[index].isFavorite;
+        renderFormTrackEditor();
+      }
+    }
+
+    function toggleBulkPasteDrawer(forceState) {
+      const drawer = document.getElementById('bulkPasteDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function applyBulkPastedTracks(replaceExisting = false) {
+      const rawText = document.getElementById('bulkPasteTextarea').value.trim();
+      if (!rawText) {
+        showToast('붙여넣을 트랙 목록을 먼저 입력해 주세요.', 'error');
+        return;
+      }
+
+      const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const baseIndex = replaceExisting ? 0 : formTracksState.length;
+
+      const parsedTracks = lines.map((line, idx) => {
+        let rest = line;
+        let trackNum = baseIndex + idx + 1;
+
+        // 앞부분 트랙 번호 파싱 (예: "1.", "01)", "1 ")
+        const numMatch = rest.match(/^(\d+)[\.\)\-\s]+(.+)$/);
+        if (numMatch) {
+          trackNum = parseInt(numMatch[1], 10);
+          rest = numMatch[2].trim();
+        }
+
+        // 뒷부분 재생 시간 파싱 (예: "- 3:19", "(3:19)", "3:19")
+        let duration = '';
+        const durMatch = rest.match(/(?:[\-\–\—\(\[\s]+)(\d{1,2}:\d{2})[\)\]]?\s*$/);
+        if (durMatch) {
+          duration = durMatch[1];
+          rest = rest.slice(0, durMatch.index).trim();
+        }
+
+        return {
+          number: trackNum,
+          title: rest || `Track ${trackNum}`,
+          duration,
+          rating: 4.5,
+          isFavorite: false,
+        };
+      });
+
+      if (replaceExisting) {
+        formTracksState = parsedTracks;
+      } else {
+        formTracksState = [...formTracksState, ...parsedTracks];
+      }
+
+      document.getElementById('bulkPasteTextarea').value = '';
+      toggleBulkPasteDrawer(false);
+      renderFormTrackEditor();
+      showToast(`${parsedTracks.length}곡이 수록곡 목록에 반영되었습니다.`);
+    }
+
+    function closeFormModal() {
+      closeModalElement('formModal');
+    }
+
+    /* =========================================================================
+       7. 관리자 인증 및 잠금/해제 (Admin Authentication)
+    ========================================================================= */
+    function handleAdminHeaderClick() {
+      if (isAdminUnlocked) {
+        lockAdminMode();
+      } else {
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('passwordErrorMsg').classList.add('hidden');
+      openModalElement('passwordModal');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+    }
+
+    function closePasswordModal() {
+      closeModalElement('passwordModal');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('adminPasswordInput').value;
+      const savedPw = localStorage.getItem(STORAGE_KEYS.PASSWORD) || '1234';
+
+      if (inputVal === savedPw) {
+        isAdminUnlocked = true;
+        closePasswordModal();
+        syncAdminUI();
+        renderCdGrid();
+        showToast('관리자 모드가 활성화되었습니다.');
+      } else {
+        document.getElementById('passwordErrorMsg').classList.remove('hidden');
+        document.getElementById('adminPasswordInput').select();
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      syncAdminUI();
+      renderCdGrid();
+      if (activeDetailCdId) {
+        document.getElementById('detailAdminActions').classList.add('hidden');
+      }
+      showToast('관리자 모드가 잠겼습니다.');
+    }
+
+    function syncAdminUI() {
+      const btnText = document.getElementById('adminBtnText');
+      const btnIcon = document.getElementById('adminBtnIcon');
+      const badge = document.getElementById('adminStatusBadge');
+      const controlBar = document.getElementById('adminControlBar');
+      const editTitleBtn = document.getElementById('editSiteTitleBtn');
+
+      if (isAdminUnlocked) {
+        btnText.textContent = '잠금';
+        btnIcon.innerHTML = `
+          <svg class="w-4 h-4 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>`;
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        controlBar.classList.remove('hidden');
+        editTitleBtn.classList.remove('hidden');
+      } else {
+        btnText.textContent = '관리자';
+        btnIcon.innerHTML = `
+          <svg class="w-4 h-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>`;
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        controlBar.classList.add('hidden');
+        editTitleBtn.classList.add('hidden');
+      }
+    }
+
+    function updateFormRatingDisplay(val) {
+      const num = Number(val) || 0;
+      document.getElementById('formRatingValue').textContent = num.toFixed(1);
+      document.getElementById('formStarPreview').innerHTML = renderStarsHtml(num, 'w-4 h-4');
+    }
+
+    function applyDefaultSampleDiscToForm() {
+      const title = document.getElementById('cdTitleInput').value.trim() || 'NEW DISC';
+      const artist = document.getElementById('cdArtistInput').value.trim() || 'ARTIST';
+      const palettes = [
+        { bg1: '#2C3E50', bg2: '#1A252F', accent: '#E67E22', text: '#F8F9FA', ring: '#BDC3C7' },
+        { bg1: '#EAE6DF', bg2: '#CFC8BC', accent: '#2E4053', text: '#1C1B19', ring: '#858077' },
+        { bg1: '#233D38', bg2: '#132421', accent: '#A3C9A8', text: '#F2F6F5', ring: '#84A59D' },
+        { bg1: '#3D2B3D', bg2: '#221622', accent: '#D4A5A5', text: '#FAF5F8', ring: '#B5838D' },
+      ];
+      const pick = palettes[Math.floor(Math.random() * palettes.length)];
+      const generated = createProceduralDiscPng({
+        bg1: pick.bg1,
+        bg2: pick.bg2,
+        accent: pick.accent,
+        textColor: pick.text,
+        ringColor: pick.ring,
+        titleText: title.toUpperCase(),
+        artistText: artist.toUpperCase(),
+      });
+      document.getElementById('formImagePreview').src = generated;
+      document.getElementById('cdImageUrlInput').value = '';
+      lastUploadedRawFile = null;
+    }
+
+    function handleImageUrlInput(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        lastUploadedRawFile = null;
+        document.getElementById('formImagePreview').src = trimmed;
+      }
+    }
+
+    function handleImageFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      lastUploadedRawFile = file;
+      processImageFileWithCanvas(file);
+    }
+
+    function reprocessLastUploadedFile() {
+      if (lastUploadedRawFile) {
+        processImageFileWithCanvas(lastUploadedRawFile);
+      }
+    }
+
+    /**
+     * 오프스크린 HTML5 Canvas를 사용해 최대 600x600px로 리사이즈하고
+     * 'image/png'로 내보내어 투명 배경(Alpha Channel)을 손실 없이 보존합니다.
+     */
+    function processImageFileWithCanvas(file) {
+      const applyCircularMask = document.getElementById('autoCircularMaskCheckbox').checked;
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const MAX_SIZE = 600;
+          let targetW = img.width;
+          let targetH = img.height;
+
+          if (applyCircularMask) {
+            // 원형 마스크 적용 시 1:1 정사각 캔버스 기준 중앙 크롭
+            const size = Math.min(MAX_SIZE, Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const outerR = size * 0.485;
+            const holeR = size * 0.072;
+
+            // 외곽 원 클리핑
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+
+            // 이미지 중앙 맞추기 (Cover)
+            const scale = Math.max(size / img.width, size / img.height);
+            const drawW = img.width * scale;
+            const drawH = img.height * scale;
+            ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+
+            // 은은한 디스크 반사광 오버레이
+            const sheen = ctx.createLinearGradient(0, 0, size, size);
+            sheen.addColorStop(0, 'rgba(255,255,255,0.22)');
+            sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
+            sheen.addColorStop(1, 'rgba(255,255,255,0.16)');
+            ctx.fillStyle = sheen;
+            ctx.fillRect(0, 0, size, size);
+
+            // 중앙 투명 허브 링 디테일
+            ctx.beginPath();
+            ctx.arc(cx, cy, size * 0.145, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.stroke();
+
+            ctx.restore();
+
+            // 중앙 스핀들 구멍을 투명하게 뚫기 (destination-out)
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            const pngDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('formImagePreview').src = pngDataUrl;
+            document.getElementById('cdImageUrlInput').value = '';
+          } else {
+            // 원본 투명 PNG 배경을 그대로 유지하며 비율 맞춤 리사이즈
+            if (targetW > MAX_SIZE || targetH > MAX_SIZE) {
+              if (targetW >= targetH) {
+                targetH = Math.round((targetH * MAX_SIZE) / targetW);
+                targetW = MAX_SIZE;
+              } else {
+                targetW = Math.round((targetW * MAX_SIZE) / targetH);
+                targetH = MAX_SIZE;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            const pngDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('formImagePreview').src = pngDataUrl;
+            document.getElementById('cdImageUrlInput').value = '';
+          }
+        };
+        img.src = e.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function handleCdFormSubmit(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+
+      const editId = document.getElementById('editCdId').value;
+      const title = document.getElementById('cdTitleInput').value.trim();
+      const artist = document.getElementById('cdArtistInput').value.trim();
+      const releaseDate = document.getElementById('cdReleaseDateInput').value.trim();
+      const purchaseDate = document.getElementById('cdPurchaseDateInput').value.trim();
+      const rating = parseFloat(document.getElementById('cdRatingRange').value) || 5.0;
+      const review = document.getElementById('cdReviewInput').value.trim();
+      const image = document.getElementById('formImagePreview').src;
+
+      // 제목이 비어있는 트랙 제외 후 정리
+      const cleanedTracks = formTracksState
+        .filter((t) => t.title && t.title.trim())
+        .map((t, idx) => ({
+          number: Number(t.number) || idx + 1,
+          title: t.title.trim(),
+          duration: (t.duration || '').trim(),
+          rating: Number(t.rating) || 4.0,
+          isFavorite: Boolean(t.isFavorite),
+        }));
+
+      if (!title || !artist) {
+        showToast('앨범 제목과 아티스트를 모두 입력해 주세요.', 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = cdCollection.findIndex((item) => item.id === editId);
+        if (idx !== -1) {
+          cdCollection[idx] = {
+            ...cdCollection[idx],
+            title,
+            artist,
+            releaseDate,
+            purchaseDate,
+            rating,
+            review,
+            image,
+            tracks: cleanedTracks,
+          };
+          saveCdsToStorage();
+          renderCdGrid();
+          closeFormModal();
+          showToast('CD 정보가 수정되었습니다.');
+        }
+      } else {
+        const newCd = {
+          id: 'cd_' + Date.now(),
+          title,
+          artist,
+          releaseDate,
+          purchaseDate,
+          rating,
+          review,
+          image,
+          tracks: cleanedTracks,
+          createdAt: Date.now(),
+        };
+        cdCollection.unshift(newCd);
+        saveCdsToStorage();
+        renderCdGrid();
+        closeFormModal();
+        showToast('새 CD가 컬렉션에 추가되었습니다.');
+      }
+    }
+
+    /* =========================================================================
+       9. 삭제 확인 모달 (Custom Confirmation Dialog)
+    ========================================================================= */
+    function confirmDeleteCd(cdId) {
+      if (!isAdminUnlocked) return;
+      const cd = cdCollection.find((item) => item.id === cdId);
+      if (!cd) return;
+
+      document.getElementById('confirmModalTitle').textContent = `'${cd.title}' 삭제`;
+      document.getElementById('confirmModalMessage').textContent =
+        `${cd.artist}의 음반 기록과 리뷰를 컬렉션에서 영구적으로 삭제하시겠습니까?`;
+
+      const confirmBtn = document.getElementById('confirmActionBtn');
+      confirmBtn.onclick = function () {
+        cdCollection = cdCollection.filter((item) => item.id !== cdId);
+        saveCdsToStorage();
+        closeConfirmModal();
+        if (activeDetailCdId === cdId) {
+          closeDetailModal();
+        }
+        renderCdGrid();
+        showToast('컬렉션에서 CD가 삭제되었습니다.');
+      };
+
+      openModalElement('confirmModal');
+    }
+
+    function closeConfirmModal() {
+      closeModalElement('confirmModal');
+    }
+
+    /* =========================================================================
+       10. 비밀번호 변경 / 타이틀 변경 / JSON 백업 및 복원
+    ========================================================================= */
+    function openPasswordChangeModal() {
+      if (!isAdminUnlocked) return;
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      document.getElementById('changePwError').classList.add('hidden');
+      openModalElement('changePwModal');
+    }
+
+    function closePasswordChangeModal() {
+      closeModalElement('changePwModal');
+    }
+
+    function handlePasswordChangeSubmit(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+
+      const pw1 = document.getElementById('newPasswordInput').value.trim();
+      const pw2 = document.getElementById('confirmPasswordInput').value.trim();
+      const errEl = document.getElementById('changePwError');
+
+      if (pw1.length < 4) {
+        errEl.textContent = '비밀번호는 최소 4자 이상이어야 합니다.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (pw1 !== pw2) {
+        errEl.textContent = '입력한 두 비밀번호가 서로 일치하지 않습니다.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.PASSWORD, pw1);
+      closePasswordChangeModal();
+      showToast('관리자 비밀번호가 성공적으로 변경되었습니다.');
+    }
+
+    function openTitleModal() {
+      if (!isAdminUnlocked) return;
+      const current = localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE';
+      document.getElementById('siteTitleInput').value = current;
+      openModalElement('titleModal');
+    }
+
+    function closeTitleModal() {
+      closeModalElement('titleModal');
+    }
+
+    function handleTitleSubmit(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const nextTitle = document.getElementById('siteTitleInput').value.trim();
+      if (!nextTitle) return;
+
+      localStorage.setItem(STORAGE_KEYS.SITE_TITLE, nextTitle);
+      updateSiteTitleUI(nextTitle);
+      closeTitleModal();
+      showToast('전시관 이름이 변경되었습니다.');
+    }
+
+    function openBackupModal() {
+      if (!isAdminUnlocked) return;
+      openModalElement('backupModal');
+    }
+
+    function closeBackupModal() {
+      closeModalElement('backupModal');
+    }
+
+    function buildExportPayload() {
+      return JSON.stringify(
+        {
+          archiveTitle: localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE',
+          exportedAt: new Date().toISOString(),
+          cds: cdCollection,
+        },
+        null,
+        2
+      );
+    }
+
+    function downloadCollectionJson() {
+      const jsonStr = buildExportPayload();
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my-cd-archive-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.');
+    }
+
+    function copyCollectionJson() {
+      const jsonStr = buildExportPayload();
+      const textarea = document.createElement('textarea');
+      textarea.value = jsonStr;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('컬렉션 JSON 데이터가 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 파일 다운로드를 이용해 주세요.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function importCollectionJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedCds = Array.isArray(parsed) ? parsed : parsed.cds;
+          if (!Array.isArray(importedCds)) {
+            throw new Error('Invalid format');
+          }
+
+          cdCollection = importedCds;
+          if (parsed.archiveTitle && typeof parsed.archiveTitle === 'string') {
+            localStorage.setItem(STORAGE_KEYS.SITE_TITLE, parsed.archiveTitle);
+            updateSiteTitleUI(parsed.archiveTitle);
+          }
+
+          saveCdsToStorage();
+          renderCdGrid();
+          closeBackupModal();
+          showToast(`${cdCollection.length}개의 CD 컬렉션을 복원했습니다.`);
+        } catch (err) {
+          showToast('올바른 형식의 백업 JSON 파일이 아닙니다.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* =========================================================================
+       11. 모달 공통 헬퍼 & 토스트 알림 (Modal & Toast Helpers)
+    ========================================================================= */
+    function openModalElement(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalElement(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-open');
+      // 다른 열린 모달이 없을 때만 스크롤 복구
+      const anyOpen = document.querySelector('.modal-backdrop.is-open');
+      if (!anyOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // ESC 키로 최상단 모달 닫기
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const openModals = Array.from(document.querySelectorAll('.modal-backdrop.is-open'));
+        if (openModals.length > 0) {
+          const topModal = openModals[openModals.length - 1];
+          topModal.classList.remove('is-open');
+          if (topModal.id === 'detailModal') {
+            activeDetailCdId = null;
+            isDetailSpinning = false;
+          }
+          if (openModals.length === 1) {
+            document.body.style.overflow = '';
+          }
+        }
+      }
+    });
+
+    function showToast(message, type = 'default') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-red-700 text-white' : 'bg-ink text-white';
+
+      toast.className = `${bgClass} px-4 py-2.5 rounded-full text-xs font-medium shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 페이지 로드 시 초기화 실행
+    window.addEventListener('DOMContentLoaded', initArchive);
+  </script>
+</body>
+</html>
