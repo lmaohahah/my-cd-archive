@@ -1,11 +1,11 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-29T13:55:40.682Z",
+  "updatedAt": "2026-11-29T13:57:35.817Z",
   "cds": [
     {
       "id": "sample-1",
-      "title": "36",
+      "title": "35",
       "artist": "기리보이 (Giriboy)",
       "releaseDate": "2019-12-02",
       "purchaseDate": "2023-11",
