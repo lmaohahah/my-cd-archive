@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY CD ARCHIVE — CD COLLECTION ARCHIVE</title>
+  <title>MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -181,7 +181,7 @@
 
       <!-- 우측 관리자 잠금/해제 버튼 -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <span id="adminStatusBadge" class="hidden items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
+        <span id="adminStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
           편집 모드
         </span>
@@ -1603,7 +1603,7 @@
     function applySiteTitleToDom(title) {
       const safeTitle = (title || '').trim() || 'MY CD ARCHIVE';
       localStorage.setItem(STORAGE_KEYS.SITE_TITLE, safeTitle);
-      document.title = `${safeTitle} — CD COLLECTION ARCHIVE`;
+      document.title = `${safeTitle} — 개인 CD 컬렉션 쇼케이스`;
       const headerEl = document.getElementById('siteTitleDisplay');
       const footerEl = document.getElementById('footerArchiveName');
       if (headerEl) headerEl.textContent = safeTitle;
@@ -2096,7 +2096,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
           </svg>`;
         btnText.textContent = '잠금';
-        statusBadge.classList.add('hidden', 'sm:inline-flex');
+        statusBadge.classList.remove('hidden');
         controlBar.classList.remove('hidden');
         if (detailAdminActions) detailAdminActions.classList.remove('hidden');
       } else {
@@ -2105,7 +2105,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>`;
         btnText.textContent = '관리자';
-        statusBadge.classList.remove('sm:inline-flex');
         statusBadge.classList.add('hidden');
         controlBar.classList.add('hidden');
         if (detailAdminActions) detailAdminActions.classList.add('hidden');
