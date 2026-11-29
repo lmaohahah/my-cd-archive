@@ -2497,10 +2497,12 @@
             </div>`
           : `<span class="text-[11px] text-muted/60 shrink-0">-</span>`;
 
+      const shownNumber = track.displayNumber !== undefined ? track.displayNumber : track.number;
+
       return `
         <div class="track-row flex items-center justify-between gap-3 py-3 px-2.5">
           <div class="flex items-center gap-3.5 min-w-0 flex-1">
-            <span class="min-w-[2.25rem] text-xs text-muted tabular-nums text-right shrink-0">${escapeHtml(track.number)}</span>
+            <span class="min-w-[1.5rem] text-xs text-muted tabular-nums text-right shrink-0">${escapeHtml(shownNumber)}</span>
             <span class="text-xs sm:text-sm text-ink truncate ${track.isFavorite ? 'font-bold' : ''}">
               ${escapeHtml(track.title)}
             </span>
@@ -2564,7 +2566,15 @@
           if (!discMap.has(discNum)) {
             discMap.set(discNum, []);
           }
-          discMap.get(discNum).push(track);
+          // DISC 1 / DISC 2 헤더가 이미 위에 표시되므로 상세 목록에서는 '1-2' 대신 '2'만 표시
+          const displayNumber = track.parsed.isMultiDisc
+            ? `${track.parsed.track}${track.parsed.suffix}`
+            : track.number;
+
+          discMap.get(discNum).push({
+            ...track,
+            displayNumber,
+          });
         });
 
         const sortedDiscNumbers = Array.from(discMap.keys()).sort((a, b) => a - b);
