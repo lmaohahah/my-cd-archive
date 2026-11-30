@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-30T16:06:26.774Z",
+  "updatedAt": "2026-11-30T16:27:04.691Z",
   "cds": [
     {
       "id": "cd-1795971203913-1zqm",
@@ -423,7 +423,7 @@
       "purchaseDate": "2022-05",
       "rating": 4,
       "review": "",
-      "image": "./images/cd-1795969785266-vqkf-mx2vwy5p.webp",
+      "image": "./images/cd-1795969785266-vqkf-ba188595df26.webp",
       "tracks": [
         {
           "number": "8",
@@ -449,7 +449,7 @@
       "purchaseDate": "2020-03",
       "rating": 4,
       "review": "",
-      "image": "./images/cd-1795968635974-fh8q.webp",
+      "image": "./images/cd-1795968635974-fh8q-a674bba3593c.webp",
       "tracks": [
         {
           "number": "4",
@@ -482,7 +482,7 @@
       "purchaseDate": "2018-07",
       "rating": 3.5,
       "review": "",
-      "image": "./images/cd-1795968452394-7osv.webp",
+      "image": "./images/cd-1795968452394-7osv-167fa74d02aa.webp",
       "tracks": [
         {
           "number": "2",
@@ -501,7 +501,7 @@
       "purchaseDate": "2018-05",
       "rating": 5,
       "review": "",
-      "image": "./images/cd_1795960910286.png",
+      "image": "./images/cd_1795960910286-78d662287ec6.webp",
       "tracks": [
         {
           "number": "1",
@@ -528,7 +528,7 @@
       "purchaseDate": "2018-06",
       "rating": 4,
       "review": "",
-      "image": "./images/sample-1.png",
+      "image": "./images/sample-1-a9d9eadb1b02.webp",
       "tracks": [
         {
           "number": "5",
@@ -555,7 +555,7 @@
       "purchaseDate": "2018-06",
       "rating": 5,
       "review": "",
-      "image": "./images/sample-2.png",
+      "image": "./images/sample-2-4ab2c9148cfd.webp",
       "tracks": [
         {
           "number": "7",
@@ -582,7 +582,7 @@
       "purchaseDate": "2018-06",
       "rating": 4.5,
       "review": "",
-      "image": "./images/sample-3.webp",
+      "image": "./images/sample-3-330017732165.webp",
       "tracks": [
         {
           "number": "1-2",
@@ -609,7 +609,7 @@
       "purchaseDate": "2018-07",
       "rating": 4.5,
       "review": "",
-      "image": "./images/sample-4.webp",
+      "image": "./images/sample-4-eafe7d0df2de.webp",
       "tracks": [
         {
           "number": "1",
