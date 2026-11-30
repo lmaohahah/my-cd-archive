@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-30T06:25:35.237Z",
+  "updatedAt": "2026-11-30T06:25:48.651Z",
   "cds": [
     {
       "id": "cd-1795971203913-1zqm",
@@ -397,7 +397,7 @@
       "purchaseDate": "2024-01",
       "rating": 3.5,
       "review": "",
-      "image": "./images/cd-1795969930435-mcw2.webp",
+      "image": "./images/cd-1795969930435-mcw2-mx2vwin4.png",
       "tracks": [
         {
           "number": "1",
