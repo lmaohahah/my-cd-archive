@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-30T06:18:52.729Z",
+  "updatedAt": "2026-11-30T06:19:21.638Z",
   "cds": [
     {
       "id": "cd-1795971203913-1zqm",
@@ -183,7 +183,7 @@
       "purchaseDate": "2024-09",
       "rating": 4,
       "review": "",
-      "image": "./images/cd-1795970814671-9nub.webp",
+      "image": "./images/cd-1795970814671-9nub-mx2vo81s.png",
       "tracks": [
         {
           "number": "4",
