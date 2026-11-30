@@ -5,24 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard 웹폰트 -->
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['굴림', 'Gulim', '새굴림', 'New Gulim', 'sans-serif'],
-          },
           colors: {
-            paper: '#f8f8fa',
-            surface: '#ffffff',
-            stoneSoft: '#f2f2f5',
-            ink: '#1d1d1f',
-            muted: '#8e8e93',
-            hairline: '#e5e5ea',
-            gold: '#d99b26',
+            paper: '#fbfbfa',
+            ink: '#18181b',
+            muted: '#71717a',
+            hairline: '#e4e4e7',
+            stoneSoft: '#f4f4f5',
+            gold: '#eab308',
+          },
+          fontFamily: {
+            sans: [
+              'Pretendard',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              'system-ui',
+              'Roboto',
+              'Helvetica Neue',
+              'Segoe UI',
+              'Apple SD Gothic Neo',
+              'Noto Sans KR',
+              'Malgun Gothic',
+              'sans-serif',
+            ],
           },
         },
       },
@@ -30,86 +48,52 @@
   </script>
 
   <style>
-    :root {
-      --bg-paper: #f8f8fa;
-      --text-ink: #1d1d1f;
-      --text-muted: #8e8e93;
-      --border-hairline: #e5e5ea;
-    }
-
-    *, *::before, *::after, html, body, button, input, textarea, select, option {
-      font-family: '굴림', 'Gulim', '새굴림', 'New Gulim', sans-serif !important;
-    }
-
-    html {
-      background-color: var(--bg-paper);
-      color: var(--text-ink);
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
-      background-color: var(--bg-paper);
-      min-height: 100vh;
-      overflow-x: hidden;
-      word-break: keep-all;
-      letter-spacing: -0.01em;
+      background-color: #fbfbfa;
+      color: #18181b;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
+    /* 투명 배경 원형 CD 알판 그림자 및 호버 인터랙션 */
     .cd-disc-wrapper {
       position: relative;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
-    .cd-disc-image {
-      filter: drop-shadow(0 16px 22px rgba(29, 29, 31, 0.15)) drop-shadow(0 4px 8px rgba(29, 29, 31, 0.08));
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
-      will-change: transform, filter;
-      user-select: none;
-      -webkit-user-drag: none;
+    .cd-card:hover .cd-disc-wrapper {
+      transform: translateY(-5px) scale(1.03);
     }
 
-    .cd-card:hover .cd-disc-wrapper {
-      transform: translateY(-6px);
+    .cd-disc-image {
+      filter: drop-shadow(0 12px 20px rgba(24, 24, 27, 0.14))
+        drop-shadow(0 3px 6px rgba(24, 24, 27, 0.08));
+      transition: filter 0.35s ease, transform 0.35s ease;
     }
 
     .cd-card:hover .cd-disc-image {
-      transform: rotate(14deg) scale(1.03);
-      filter: drop-shadow(0 24px 30px rgba(29, 29, 31, 0.22)) drop-shadow(0 6px 12px rgba(29, 29, 31, 0.1));
+      filter: drop-shadow(0 18px 28px rgba(24, 24, 27, 0.19))
+        drop-shadow(0 5px 10px rgba(24, 24, 27, 0.1));
     }
 
+    /* 상세 모달 디스크 회전 애니메이션 */
     @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .disc-spinning {
-      animation: spinDisc 9s linear infinite;
+      animation: spinDisc 6.5s linear infinite;
     }
 
-    .detail-disc-shadow {
-      filter: drop-shadow(0 22px 32px rgba(29, 29, 31, 0.2)) drop-shadow(0 6px 12px rgba(29, 29, 31, 0.1));
-    }
-
-    .track-row {
-      transition: background-color 0.15s ease;
-    }
-
-    .track-row:hover {
-      background-color: #f5f5f7;
-    }
-
-    .transparency-grid {
-      background-color: #f4f4f6;
-      background-image:
-        linear-gradient(45deg, #e5e5ea 25%, transparent 25%),
-        linear-gradient(-45deg, #e5e5ea 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #e5e5ea 75%),
-        linear-gradient(-45deg, transparent 75%, #e5e5ea 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
+    /* 모달 백드롭 & 패널 전환 */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -122,512 +106,553 @@
     }
 
     .modal-panel {
-      transform: translateY(12px) scale(0.985);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-backdrop.is-open .modal-panel {
       transform: translateY(0) scale(1);
     }
 
+    /* 트랙 행 호버 */
+    .track-row {
+      transition: background-color 0.15s ease;
+    }
+
+    .track-row:hover {
+      background-color: rgba(244, 244, 245, 0.75);
+    }
+
+    /* 스크롤바 정돈 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
-      background: #d1d1d6;
+      background: #d4d4d8;
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
-      background: #aeaeb2;
+      background: #a1a1aa;
     }
   </style>
 </head>
-<body class="text-ink selection:bg-ink selection:text-paper">
-
-  <!-- 상단 헤더 -->
-  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+<body class="min-h-screen flex flex-col bg-paper text-ink selection:bg-ink selection:text-white">
+  <!-- 상단 미니멀 헤더 -->
+  <header class="sticky top-0 z-30 bg-paper/85 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-full border border-ink/20 flex items-center justify-center shrink-0 bg-white shadow-sm" aria-hidden="true">
-          <div class="w-2.5 h-2.5 rounded-full border border-ink/60 bg-paper"></div>
+        <!-- 미니멀 디스크 심볼 -->
+        <div
+          class="w-7 h-7 rounded-full border border-ink/20 bg-white flex items-center justify-center shrink-0 shadow-2xs"
+          aria-hidden="true"
+        >
+          <div class="w-2 h-2 rounded-full border border-ink/40 bg-paper"></div>
         </div>
-        <div class="min-w-0">
-          <h1 id="siteTitleDisplay" class="text-base sm:text-lg font-bold tracking-tight text-ink truncate">
-            MY CD ARCHIVE
-          </h1>
-          <p class="text-[11px] sm:text-xs text-muted tracking-wider uppercase truncate">
-            Personal Compact Disc Exhibition &middot; <span id="headerCdCount">0</span> Discs
-          </p>
-        </div>
+
+        <h1
+          id="siteTitleDisplay"
+          class="text-sm sm:text-base font-bold tracking-tight text-ink truncate"
+        >
+          MY CD ARCHIVE
+        </h1>
+
+        <span
+          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stoneSoft text-muted border border-hairline tabular-nums shrink-0"
+        >
+          <span id="headerCdCount" class="text-ink mr-1">0</span> DISCS
+        </span>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="adminStatusBadge" class="hidden items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/25">
+        <span
+          id="adminStatusBadge"
+          class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-900 border border-amber-500/25"
+        >
           <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
-          편집 모드
+          편집 모드 활성
         </span>
 
         <button
-          id="adminToggleBtn"
           type="button"
           onclick="handleAdminHeaderClick()"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border border-hairline bg-white hover:bg-stoneSoft text-ink transition-all shadow-sm active:scale-[0.98]"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-ink hover:bg-stoneSoft transition-colors shadow-2xs"
         >
-          <span id="adminBtnIcon"></span>
+          <span id="adminBtnIcon" class="inline-flex items-center">
+            <svg class="w-3.5 h-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </span>
           <span id="adminBtnText">관리자</span>
         </button>
       </div>
     </div>
-
-    <!-- 관리자 전용 컨트롤 툴바 -->
-    <div id="adminControlBar" class="hidden border-t border-hairline bg-stoneSoft/95">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onclick="openFormModal()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors shadow-sm"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            새 CD 추가
-          </button>
-
-          <button
-            id="manualRefreshBtn"
-            type="button"
-            onclick="manualRefreshFromRemote()"
-            title="GitHub에서 최신 컬렉션 다시 불러오기"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-ink hover:bg-paper transition-colors"
-          >
-            <svg id="manualRefreshIcon" class="w-3.5 h-3.5 text-ink/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>새로고침</span>
-          </button>
-
-          <button
-            type="button"
-            id="batchCompressBtn"
-            onclick="batchCompressExistingImages()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-ink hover:bg-paper transition-colors"
-            title="저장된 CD 이미지를 420px 고효율 투명 WebP로 재압축하고 GitHub 연결 시 개별 파일로 분리해 용량을 최적화합니다"
-          >
-            <svg class="w-3.5 h-3.5 text-ink/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-            <span>기존 이미지 일괄 압축</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openGithubModal()"
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-ink hover:bg-paper transition-colors"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-            <span>GitHub 동기화 설정</span>
-            <span id="githubLiveBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-stoneSoft text-muted">
-              <span id="githubLiveDot" class="w-1.5 h-1.5 rounded-full bg-muted"></span>
-              <span id="githubLiveText">미연결</span>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openSiteSettingsModal()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs bg-white border border-hairline text-ink hover:bg-paper transition-colors"
-          >
-            사이트 설정 (제목/비밀번호)
-          </button>
-
-          <button
-            type="button"
-            onclick="downloadCollectionJson()"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-white border border-hairline text-ink hover:bg-paper transition-colors"
-          >
-            JSON 백업
-          </button>
-
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-white border border-hairline text-ink hover:bg-paper transition-colors cursor-pointer">
-            <span>JSON 복원</span>
-            <input
-              type="file"
-              accept=".json,application/json"
-              onchange="importCollectionJsonFile(event)"
-              class="hidden"
-            />
-          </label>
-        </div>
-
-        <div id="storageStatsBadge" class="text-[11px] text-muted tabular-nums px-2.5 py-1 rounded-full bg-white/80 border border-hairline">
-          IndexedDB 저장소 활성
-        </div>
-      </div>
-    </div>
   </header>
 
-  <!-- 메인 쇼케이스 영역 -->
-  <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-24">
-    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 sm:pb-12 border-b border-hairline">
-      <div>
-        <p class="text-xs tracking-widest uppercase text-muted mb-1.5">
-          Curated Shelf &middot; <span id="totalCdCount">0</span> Discs
-        </p>
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-          MY CD COLLECTION ARCHIVE
-        </h2>
-        <p class="text-xs sm:text-sm text-muted mt-1">
-          디스크를 클릭하면 별점과 짧은 리뷰, 추천곡별 평점을 확인할 수 있습니다.
-        </p>
+  <!-- 관리자 전용 컨트롤 바 (잠금 해제 시 노출) -->
+  <section
+    id="adminControlBar"
+    aria-label="관리자 제어 도구"
+    class="hidden bg-white border-b border-hairline"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openFormModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors shadow-2xs"
+        >
+          <span>+ 새 CD 등록</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openGithubModal()"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-paper border border-hairline text-ink hover:bg-stoneSoft transition-colors"
+        >
+          <span>GitHub 동기화 설정</span>
+          <span
+            id="githubLiveBadge"
+            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-stoneSoft text-muted"
+          >
+            <span id="githubLiveDot" class="w-1.5 h-1.5 rounded-full bg-muted"></span>
+            <span id="githubLiveText">미연결</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onclick="manualRefreshFromRemote()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-ink hover:bg-stoneSoft transition-colors"
+          title="원격 저장소에서 최신 데이터를 즉시 다시 불러옵니다"
+        >
+          <svg
+            id="manualRefreshIcon"
+            class="w-3.5 h-3.5 text-muted"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
+          </svg>
+          <span>지금 최신 불러오기</span>
+        </button>
+
+        <button
+          type="button"
+          id="batchCompressBtn"
+          onclick="batchCompressExistingImages()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-ink hover:bg-stoneSoft transition-colors"
+          title="기존에 등록된 모든 CD 이미지를 420px 고효율 WebP로 일괄 압축합니다"
+        >
+          <span>이미지 일괄 최적화</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadCollectionJson()"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
+        >
+          <span>JSON 백업</span>
+        </button>
+
+        <label
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-muted hover:text-ink hover:bg-stoneSoft transition-colors cursor-pointer"
+        >
+          <span>JSON 복원</span>
+          <input
+            type="file"
+            accept=".json,application/json"
+            onchange="importCollectionJsonFile(event)"
+            class="hidden"
+          />
+        </label>
+
+        <button
+          type="button"
+          onclick="openSiteSettingsModal()"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
+        >
+          <span>사이트 설정</span>
+        </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-        <div class="inline-flex items-center p-0.5 rounded-full bg-white border border-hairline shrink-0" role="group" aria-label="레이아웃 구분 방식">
+      <span
+        id="storageStatsBadge"
+        class="text-[11px] text-muted tabular-nums"
+      >
+        data.json: 0 KB · IndexedDB 저장됨
+      </span>
+    </div>
+  </section>
+
+  <!-- 메인 쇼케이스 영역 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12">
+    <!-- 검색, 보기 모드(연도별 / 전체) 및 정렬 컨트롤 바 -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 mb-10 sm:mb-12">
+      <!-- 검색 입력창 -->
+      <div class="relative flex-1 max-w-md">
+        <svg
+          class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"
+          />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          oninput="handleFilterChange()"
+          placeholder="앨범명, 아티스트, 수록곡, 리뷰 검색..."
+          aria-label="CD 컬렉션 검색"
+          class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-full text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink/40 transition-colors"
+        />
+      </div>
+
+      <!-- 보기 전환 & 정렬 옵션 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div
+          class="inline-flex items-center p-0.5 rounded-full bg-white border border-hairline"
+          role="group"
+          aria-label="진열 방식 선택"
+        >
           <button
-            id="viewModeYearlyBtn"
             type="button"
+            id="viewModeYearlyBtn"
             onclick="setShelfViewMode('yearly')"
             class="px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white transition-colors"
           >
-            연도별
+            연도별 선반
           </button>
           <button
-            id="viewModeAllBtn"
             type="button"
+            id="viewModeAllBtn"
             onclick="setShelfViewMode('all')"
             class="px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink transition-colors"
           >
-            전체
+            전체 그리드
           </button>
-        </div>
-
-        <div class="relative flex-1 min-w-[180px] sm:w-56">
-          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="앨범명, 아티스트, 곡명, 리뷰 검색..."
-            oninput="handleFilterChange()"
-            class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-full text-ink placeholder:text-muted/80 focus:outline-none focus:border-ink/40 transition-colors"
-          />
         </div>
 
         <select
           id="sortSelect"
           onchange="handleFilterChange()"
           aria-label="정렬 기준"
-          class="px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-full text-ink focus:outline-none focus:border-ink/40 transition-colors cursor-pointer"
+          class="px-3.5 py-2 text-xs bg-white border border-hairline rounded-full text-ink focus:outline-none focus:border-ink/40 cursor-pointer"
         >
-          <option value="custom">기본 등록순</option>
-          <option value="purchase-desc">구매일 최신순 (최근 구매순)</option>
-          <option value="purchase-asc">구매일 오래된순 (먼저 구매한순)</option>
-          <option value="release-desc">발매일 최신순 (내림차순)</option>
-          <option value="release-asc">발매일 오래된순 (오름차순)</option>
+          <option value="custom">등록순 (기본)</option>
+          <option value="purchase-desc">구매일 최신순</option>
+          <option value="purchase-asc">구매일 오래된순</option>
+          <option value="release-desc">발매일 최신순</option>
+          <option value="release-asc">발매일 오래된순</option>
           <option value="rating">별점 높은순</option>
         </select>
       </div>
-    </section>
+    </div>
 
-    <section aria-label="CD 컬렉션 목록" class="pt-10 sm:pt-14">
-      <div id="cdShowcaseContainer"></div>
+    <!-- CD 디스크 그리드 컨테이너 -->
+    <div id="cdShowcaseContainer"></div>
 
-      <div id="emptyState" class="hidden py-20 text-center">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-hairline bg-white flex items-center justify-center text-muted">
-          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="2.5" />
-          </svg>
-        </div>
-        <h3 class="text-base font-bold text-ink">표시할 CD가 없습니다</h3>
-        <p class="text-xs sm:text-sm text-muted mt-1 max-w-md mx-auto">
-          검색어를 지우거나 관리자 모드에서 새로운 CD를 컬렉션에 추가해 보세요.
-        </p>
-        <button
-          id="emptyResetBtn"
-          type="button"
-          onclick="resetSearchFilter()"
-          class="mt-5 px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline hover:bg-stoneSoft text-ink transition-colors"
-        >
-          전체 컬렉션 보기
-        </button>
-      </div>
-    </section>
+    <!-- 검색 결과 없음 안내 -->
+    <div
+      id="emptyState"
+      class="hidden py-20 text-center border border-dashed border-hairline rounded-3xl bg-white/60"
+    >
+      <p class="text-sm font-bold text-ink">일치하는 CD가 없습니다.</p>
+      <p class="text-xs text-muted mt-1">검색어나 정렬 조건을 초기화하고 전체 컬렉션을 확인해 보세요.</p>
+      <button
+        type="button"
+        onclick="resetSearchFilter()"
+        class="mt-4 px-4 py-2 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
+      >
+        검색 필터 초기화
+      </button>
+    </div>
   </main>
 
-  <footer class="border-t border-hairline py-8 text-center text-xs text-muted">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p id="footerArchiveName">MY CD ARCHIVE &mdash; Personal Physical Media Gallery</p>
-      <p>비상업적 개인 음반 소장 전시 공간</p>
+  <!-- 푸터 -->
+  <footer class="border-t border-hairline bg-paper mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <span id="footerArchiveName">MY CD ARCHIVE — Personal Physical Media Gallery</span>
+      <span class="tabular-nums">
+        총 <strong id="totalCdCount" class="text-ink font-bold">0</strong>장의 피지컬 미디어 기록
+      </span>
     </div>
   </footer>
 
-  <!-- 1. CD 상세 미리보기 모달 -->
+  <!-- =========================================================================
+       1. CD 상세 미리보기 모달
+  ========================================================================= -->
   <div
     id="detailModal"
-    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-sm"
+    class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
     aria-labelledby="detailAlbumTitle"
     onclick="if(event.target === this) closeDetailModal()"
   >
-    <div class="modal-panel relative w-full max-w-3xl bg-white border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-paper/80 shrink-0">
-        <span class="text-[11px] font-bold tracking-widest uppercase text-muted">
-          Disc Archive Note
-        </span>
+    <div class="modal-panel w-full max-w-3xl bg-paper border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- 모달 상단 바 -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-white shrink-0">
+        <span class="text-[11px] font-bold tracking-widest uppercase text-muted">DISC ARCHIVE DETAIL</span>
         <button
           type="button"
           onclick="closeDetailModal()"
-          aria-label="닫기"
+          aria-label="상세 모달 닫기"
           class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
         >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="overflow-y-auto p-6 sm:p-8 space-y-7">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
-          <div class="md:col-span-5 flex flex-col items-center">
-            <div
-              onclick="toggleDetailDiscSpin()"
-              class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center cursor-pointer group"
-              title="클릭하여 디스크 회전/정지"
-            >
+      <!-- 모달 본문 -->
+      <div class="overflow-y-auto p-6 sm:p-8 space-y-8">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-7 sm:gap-9">
+          <!-- 좌측: 투명 배경 원형 디스크 아트워크 & 회전 버튼 -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center p-2">
               <img
                 id="detailDiscImg"
                 src=""
-                alt="CD 아트워크"
-                class="w-full h-full object-contain detail-disc-shadow transition-transform duration-500"
+                alt=""
+                class="cd-disc-image w-full h-full object-contain select-none"
               />
             </div>
 
             <button
-              id="toggleSpinBtn"
               type="button"
               onclick="toggleDetailDiscSpin()"
-              class="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-paper border border-hairline text-muted hover:text-ink transition-colors"
+              class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-ink hover:bg-stoneSoft transition-colors shadow-2xs"
             >
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span id="toggleSpinLabel">디스크 회전하기</span>
             </button>
+
+            <!-- 관리자 전용 수정/삭제 버튼 -->
+            <div id="detailAdminActions" class="hidden mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="openEditFromDetail()"
+                class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
+              >
+                수정하기
+              </button>
+              <button
+                type="button"
+                onclick="requestDeleteFromDetail()"
+                class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-red-200 text-red-600 hover:bg-red-50 transition-colors"
+              >
+                삭제하기
+              </button>
+            </div>
           </div>
 
-          <div class="md:col-span-7 flex flex-col">
-            <div>
-              <h3 id="detailAlbumTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-ink leading-snug">
-                앨범 제목
-              </h3>
-              <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted">
-                <span id="detailArtistName" class="text-muted">아티스트</span>
-                <span>&middot;</span>
-                <span id="detailReleaseDate" class="tabular-nums text-xs">2024-01-01</span>
-                <span id="detailPurchaseDateWrap" class="inline-flex items-center gap-2 text-xs">
-                  <span>&middot;</span>
-                  <span id="detailPurchaseDate" class="tabular-nums">2024.01 구매</span>
-                </span>
-              </div>
+          <!-- 우측: 앨범 정보, 별점 및 개인 리뷰 -->
+          <div class="flex-1 min-w-0 text-center sm:text-left w-full">
+            <h2 id="detailAlbumTitle" class="text-xl sm:text-2xl font-bold text-ink tracking-tight leading-snug"></h2>
+            <p id="detailArtistName" class="text-sm sm:text-base text-muted mt-1"></p>
+
+            <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-muted">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-hairline tabular-nums">
+                발매: <strong id="detailReleaseDate" class="text-ink font-bold ml-1"></strong>
+              </span>
+              <span
+                id="detailPurchaseDateWrap"
+                class="hidden inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-hairline tabular-nums"
+              >
+                <strong id="detailPurchaseDate" class="text-ink font-bold"></strong>
+              </span>
             </div>
 
-            <div class="mt-3 flex items-center gap-2">
-              <div id="detailStars" class="flex items-center gap-0.5 text-gold" aria-label="앨범 별점"></div>
-              <span id="detailRatingScore" class="text-sm font-bold text-ink tabular-nums">5.0</span>
+            <div class="mt-4 flex items-center justify-center sm:justify-start gap-2">
+              <div id="detailStars" class="flex items-center gap-0.5"></div>
+              <span id="detailRatingScore" class="text-sm font-bold text-ink tabular-nums"></span>
               <span class="text-xs text-muted">/ 5.0</span>
             </div>
 
-            <div class="mt-4">
-              <h4 class="text-xs font-bold text-muted mb-1.5">짧은 리뷰</h4>
-              <div class="p-4 rounded-2xl bg-paper border border-hairline">
-                <p id="detailReview" class="text-xs sm:text-sm text-ink/90 leading-relaxed whitespace-pre-line">
-                  리뷰 내용
-                </p>
-              </div>
+            <div class="mt-5 p-4 rounded-2xl bg-white border border-hairline text-left">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">개인 소장 노트</p>
+              <p id="detailReview" class="text-xs sm:text-sm text-ink/90 leading-relaxed whitespace-pre-line"></p>
             </div>
           </div>
         </div>
 
-        <div class="pt-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+        <!-- 하단: 추천곡 / 수록곡 리스트 -->
+        <div class="border-t border-hairline pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
-              <h4 class="text-sm font-bold text-ink">추천곡</h4>
-              <span id="detailTrackCountBadge" class="text-xs text-muted tabular-nums">0곡</span>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <label for="detailTrackSortSelect" class="text-xs text-muted">트랙 정렬:</label>
-              <select
-                id="detailTrackSortSelect"
-                onchange="handleDetailTrackSortChange(this.value)"
-                class="px-2.5 py-1 text-xs bg-paper border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40 cursor-pointer"
+              <h3 class="text-sm font-bold text-ink">추천곡 &amp; 트랙 기록</h3>
+              <span
+                id="detailTrackCountBadge"
+                class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-stoneSoft text-muted tabular-nums"
               >
-                <option value="number">트랙번호순 (기본)</option>
-                <option value="rating-desc">별점 높은순</option>
-                <option value="rating-asc">별점 낮은순</option>
-              </select>
+                0곡
+              </span>
             </div>
+
+            <select
+              id="detailTrackSortSelect"
+              onchange="handleDetailTrackSortChange(this.value)"
+              aria-label="트랙 정렬 기준"
+              class="px-3 py-1.5 text-xs bg-white border border-hairline rounded-full text-ink focus:outline-none focus:border-ink/40 cursor-pointer"
+            >
+              <option value="number">트랙번호순</option>
+              <option value="rating-desc">별점 높은순</option>
+              <option value="rating-asc">별점 낮은순</option>
+            </select>
           </div>
 
-          <div class="border-t border-hairline">
-            <div id="detailTrackList"></div>
-          </div>
+          <div
+            id="detailTrackList"
+            class="bg-white border border-hairline rounded-2xl overflow-hidden"
+          ></div>
         </div>
-      </div>
-
-      <div id="detailAdminActions" class="hidden px-6 py-3.5 bg-paper border-t border-hairline flex items-center justify-between gap-3 shrink-0">
-        <button
-          type="button"
-          onclick="requestDeleteFromDetail()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-red-600 hover:bg-red-50 transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-          </svg>
-          컬렉션에서 삭제
-        </button>
-
-        <button
-          type="button"
-          onclick="openEditFromDetail()"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
-          정보 및 추천곡 수정
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- 2. CD 추가 / 수정 모달 -->
+  <!-- =========================================================================
+       2. CD 추가 / 수정 모달
+  ========================================================================= -->
   <div
     id="formModal"
-    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-sm"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
     aria-labelledby="formModalTitle"
     onclick="if(event.target === this) closeFormModal()"
   >
-    <div class="modal-panel relative w-full max-w-2xl bg-paper border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="modal-panel w-full max-w-2xl bg-paper border border-hairline rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-white shrink-0">
         <h3 id="formModalTitle" class="text-base font-bold text-ink">새 CD 등록</h3>
         <button
           type="button"
           onclick="closeFormModal()"
           aria-label="닫기"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft transition-colors"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-stoneSoft"
         >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <form id="cdForm" onsubmit="handleCdFormSubmit(event)" class="overflow-y-auto p-6 space-y-5">
-        <input type="hidden" id="editCdId" value="" />
+      <form onsubmit="handleCdFormSubmit(event)" class="overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="editCdId" />
 
-        <div class="p-4 rounded-2xl bg-white border border-hairline">
-          <label class="block text-xs font-bold text-ink mb-2.5">
-            CD 이미지 (배경 투명 PNG/WebP 권장 &middot; 420x420 고효율 투명 WebP 자동 압축)
-          </label>
-
-          <div class="flex flex-col sm:flex-row items-center gap-4">
-            <div class="w-28 h-28 rounded-2xl transparency-grid border border-hairline flex items-center justify-center p-2.5 shrink-0">
+        <!-- CD 알판 이미지 업로드 & 편집 영역 -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3.5">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <div class="w-28 h-28 shrink-0 flex items-center justify-center p-1 bg-paper rounded-2xl border border-dashed border-hairline">
               <img
                 id="formImagePreview"
                 src=""
                 alt="CD 미리보기"
-                class="w-full h-full object-contain drop-shadow-md"
+                class="cd-disc-image w-full h-full object-contain"
               />
             </div>
 
             <div class="flex-1 w-full space-y-2.5">
+              <p class="text-xs font-bold text-ink">CD 알판 이미지 (투명 배경 PNG/WebP 권장)</p>
+              <p class="text-[11px] text-muted leading-relaxed">
+                업로드 시 자동으로 420px 고효율 WebP로 압축됩니다. 정사각형 앨범 재킷을 올린 경우 아래 버튼으로 원형 CD 모양으로 자를 수 있습니다.
+              </p>
+
               <div class="flex flex-wrap items-center gap-2">
                 <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-ink text-white hover:bg-ink/85 cursor-pointer transition-colors">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                  </svg>
-                  이미지 파일 선택
+                  <span>이미지 파일 선택</span>
                   <input
                     id="cdFileInput"
                     type="file"
-                    accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                    onclick="this.value = ''"
+                    accept="image/*"
                     onchange="handleImageFileUpload(event)"
                     class="hidden"
                   />
                 </label>
 
                 <button
-                  id="pixelateImageBtn"
                   type="button"
+                  onclick="applyCircularCutoutToCurrentImage()"
+                  class="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+                >
+                  <span>원형 CD로 자르기</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="pixelateImageBtn"
                   onclick="toggleFormImagePixelation()"
-                  title="앨범 커버를 알아볼 수 있는 수준(60×60)으로 픽셀화하거나 원본으로 되돌립니다"
                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold bg-stoneSoft hover:bg-hairline text-ink border border-transparent transition-colors"
                 >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path d="M3 3h4v4H3V3zm5 0h4v4H8V3zm5 0h4v4h-4V3zM3 8h4v4H3V8zm5 0h4v4H8V8zm5 5h4v4h-4v-4zM3 13h4v4H3v-4z" />
-                  </svg>
                   <span id="pixelateBtnLabel">픽셀화</span>
                 </button>
 
                 <button
                   type="button"
-                  onclick="applyCircularCutoutToCurrentImage()"
-                  class="px-3 py-2 rounded-full text-xs font-bold bg-stoneSoft hover:bg-hairline text-ink transition-colors"
-                >
-                  원형 CD로 자르기
-                </button>
-
-                <button
-                  type="button"
                   onclick="applyDefaultSampleDiscToForm()"
-                  class="px-3 py-2 rounded-full text-xs bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+                  class="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs bg-white border border-hairline text-muted hover:text-ink transition-colors"
                 >
-                  기본 디스크 생성
+                  <span>기본 디스크 생성</span>
                 </button>
               </div>
 
-              <div id="imageCompressionInfo" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-1.5"></div>
-
-              <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
+              <label class="inline-flex items-center gap-2 text-[11px] text-muted cursor-pointer select-none pt-0.5">
                 <input
                   id="autoCircularMaskCheckbox"
                   type="checkbox"
                   onchange="reprocessFormImageFromBase()"
                   class="rounded border-hairline text-ink focus:ring-0"
                 />
-                <span>업로드 시 원형 CD 모양으로 자동 자르기 (가운데 구멍 포함)</span>
+                <span>파일 업로드 시 자동으로 원형 CD 마스크 및 가운데 구멍 적용</span>
               </label>
-
-              <div>
-                <input
-                  id="cdImageUrlInput"
-                  type="text"
-                  placeholder="또는 이미지 URL 직접 붙여넣기 (https://...)"
-                  oninput="handleImageUrlInput(this.value)"
-                  class="w-full px-3 py-1.5 text-xs bg-paper border border-hairline rounded-xl text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink/40"
-                />
-              </div>
             </div>
           </div>
+
+          <div>
+            <label for="cdImageUrlInput" class="block text-[11px] text-muted mb-1">
+              또는 외부 투명 PNG/WebP 이미지 URL 직접 입력 (선택)
+            </label>
+            <input
+              id="cdImageUrlInput"
+              type="url"
+              oninput="handleImageUrlInput(this.value)"
+              placeholder="https://example.com/disc.png"
+              class="w-full px-3.5 py-2 text-xs bg-paper border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+            />
+          </div>
+
+          <p
+            id="imageCompressionInfo"
+            class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"
+          ></p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 기본 앨범 메타데이터 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="cdTitleInput" class="block text-xs font-bold text-ink mb-1.5">
+            <label for="cdTitleInput" class="block text-xs font-bold text-ink mb-1">
               앨범명 <span class="text-red-500">*</span>
             </label>
             <input
@@ -635,12 +660,12 @@
               type="text"
               required
               placeholder="예: Imaginal Disk"
-              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
             />
           </div>
 
           <div>
-            <label for="cdArtistInput" class="block text-xs font-bold text-ink mb-1.5">
+            <label for="cdArtistInput" class="block text-xs font-bold text-ink mb-1">
               아티스트 <span class="text-red-500">*</span>
             </label>
             <input
@@ -648,75 +673,77 @@
               type="text"
               required
               placeholder="예: Magdalena Bay"
-              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
             />
           </div>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="cdReleaseDateInput" class="block text-xs font-bold text-ink mb-1.5">
-              발매일 (YYYY-MM-DD)
+            <label for="cdReleaseDateInput" class="block text-xs font-bold text-ink mb-1">
+              발매일
             </label>
             <input
               id="cdReleaseDateInput"
               type="date"
-              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
             />
           </div>
 
           <div>
-            <label for="cdPurchaseDateInput" class="block text-xs font-bold text-ink mb-1.5">
-              구매한 날짜 년/월 (YYYY-MM)
+            <label for="cdPurchaseDateInput" class="block text-xs font-bold text-ink mb-1">
+              구매 시기 (연도별 선반 분류 기준)
             </label>
             <input
               id="cdPurchaseDateInput"
               type="month"
-              placeholder="YYYY-MM"
-              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
+              placeholder="YYYY-MM (예: 2024-10)"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50"
             />
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="cdRatingRange" class="text-xs font-bold text-ink">전체 별점</label>
-            <div class="flex items-center gap-1.5">
-              <div id="formStarPreview" class="flex items-center gap-0.5 text-gold"></div>
-              <span id="formRatingValue" class="text-xs sm:text-sm font-bold text-ink tabular-nums">5.0</span>
+        <!-- 앨범 총평 별점 (0.5점 단위) -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline">
+          <div class="flex items-center justify-between mb-2">
+            <label for="cdRatingRange" class="text-xs font-bold text-ink">
+              앨범 별점 (0.5점 단위)
+            </label>
+            <div class="flex items-center gap-2">
+              <div id="formStarPreview" class="flex items-center gap-0.5"></div>
+              <span id="formRatingValue" class="text-sm font-bold text-ink tabular-nums">4.5</span>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-hairline">
-            <input
-              id="cdRatingRange"
-              type="range"
-              min="0.5"
-              max="5"
-              step="0.5"
-              value="5"
-              oninput="updateFormRatingDisplay(this.value)"
-              class="w-full accent-ink cursor-pointer"
-            />
-          </div>
+          <input
+            id="cdRatingRange"
+            type="range"
+            min="0"
+            max="5"
+            step="0.5"
+            value="4.5"
+            oninput="updateFormRatingDisplay(this.value)"
+            class="w-full accent-ink cursor-pointer"
+          />
         </div>
 
+        <!-- 개인 리뷰 -->
         <div>
-          <label for="cdReviewInput" class="block text-xs font-bold text-ink mb-1.5">짧은 리뷰</label>
+          <label for="cdReviewInput" class="block text-xs font-bold text-ink mb-1">
+            짧은 리뷰 / 소장 메모
+          </label>
           <textarea
             id="cdReviewInput"
-            rows="2"
-            placeholder="이 음반을 들을 때의 분위기나 개인적인 소장 이유를 짧게 기록해 보세요."
-            class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50 resize-none leading-relaxed"
+            rows="3"
+            placeholder="이 음반에 대한 감상이나 패키지, 사운드 특징을 자유롭게 기록해 보세요."
+            class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-hairline rounded-xl text-ink focus:outline-none focus:border-ink/50 leading-relaxed"
           ></textarea>
         </div>
 
+        <!-- 추천곡 / 트랙리스트 편집기 -->
         <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-ink">추천곡 및 트랙번호 / 별점 관리</h4>
-              <p class="text-[11px] text-muted mt-0.5 leading-relaxed">
-                맨 앞 칸에 실제 <strong class="text-ink">트랙번호</strong>(예: 3, 7)를 입력하세요. 2장 이상 멀티 디스크는 <strong class="text-ink">1-1, 1-2, 2-1, 2-3</strong> 형식으로 입력하면 상세 화면에서 DISC 1, DISC 2로 자동 구분됩니다.
+              <h4 class="text-xs font-bold text-ink">추천곡 &amp; 트랙 편집기</h4>
+              <p class="text-[11px] text-muted">
+                트랙번호는 <strong class="text-ink">3, 7</strong> 또는 멀티 디스크(<strong class="text-ink">1-1, 2-3</strong>) 형식으로 자유롭게 입력할 수 있습니다.
               </p>
             </div>
 
@@ -724,36 +751,36 @@
               <button
                 type="button"
                 onclick="toggleBulkPasteDrawer()"
-                class="px-2.5 py-1.5 rounded-full text-[11px] bg-stoneSoft hover:bg-hairline text-ink transition-colors"
+                class="px-3 py-1.5 rounded-full text-[11px] bg-stoneSoft hover:bg-hairline text-ink transition-colors"
               >
-                여러 트랙 한 번에 붙여넣기
+                일괄 붙여넣기
               </button>
               <button
                 type="button"
                 onclick="addFormTrackRow()"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
+                class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-ink text-white hover:bg-ink/85 transition-colors"
               >
                 + 트랙 추가
               </button>
             </div>
           </div>
 
+          <!-- 트랙 일괄 붙여넣기 서랍 -->
           <div id="bulkPasteDrawer" class="hidden p-3 rounded-xl bg-paper border border-hairline space-y-2">
-            <p class="text-[11px] text-muted leading-relaxed">
-              한 줄에 한 곡씩 붙여넣으면 트랙번호(예: 3, 1-1, 2-3), 제목, 재생 시간이 자동으로 입력됩니다.<br />
-              <span class="text-ink/80">예시: 1-1. She Looked Like Me! - 3:13 / 2-3. Cry for Me - 5:07</span>
+            <p class="text-[11px] text-muted">
+              한 줄에 한 곡씩 붙여넣으세요. (예: <code class="text-ink">1. 곡 제목 - 3:42</code> 또는 <code class="text-ink">2-1 곡 제목</code>)
             </p>
             <textarea
               id="bulkPasteTextarea"
               rows="4"
-              placeholder="1-1. She Looked Like Me! - 3:13&#10;1-2. Killing Time - 3:53&#10;2-1. Watching T.V. - 4:04&#10;2-3. Cry for Me - 5:07"
-              class="w-full p-2.5 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/40 resize-none"
+              placeholder="1. She Looked Like Me! - 3:13&#10;4. Image - 3:32&#10;13. Cry for Me - 5:07"
+              class="w-full px-3 py-2 text-xs bg-white border border-hairline rounded-lg text-ink focus:outline-none focus:border-ink/50"
             ></textarea>
-            <div class="flex justify-end gap-2">
+            <div class="flex items-center justify-end gap-1.5">
               <button
                 type="button"
                 onclick="toggleBulkPasteDrawer(false)"
-                class="px-3 py-1 rounded-full text-[11px] bg-white border border-hairline text-muted hover:text-ink"
+                class="px-2.5 py-1 rounded-full text-[11px] text-muted hover:text-ink"
               >
                 닫기
               </button>
@@ -796,7 +823,9 @@
     </div>
   </div>
 
-  <!-- 3. GitHub 동기화 설정 모달 -->
+  <!-- =========================================================================
+       3. GitHub 동기화 설정 모달
+  ========================================================================= -->
   <div
     id="githubModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
@@ -827,7 +856,7 @@
 
       <div class="overflow-y-auto p-6 space-y-4">
         <div class="p-3.5 rounded-2xl bg-white border border-hairline text-xs text-muted leading-relaxed">
-          저장 시 이미지는 <strong class="text-ink">images/</strong> 폴더의 개별 WebP 파일로 자동 분리 업로드되고, <strong class="text-ink">data.json</strong>에는 텍스트 메타데이터만 경량 저장됩니다. 아래 <strong class="text-ink">[저장소 주소가 연결된 HTML 다운로드]</strong>로 받은 파일을 쓰면 다른 기기에서도 즉시 최신 커버를 내려받습니다.
+          저장 시 이미지는 <strong class="text-ink">images/</strong> 폴더의 개별 WebP 파일로 자동 분리 업로드되고, <strong class="text-ink">data.json</strong>에는 텍스트 메타데이터만 경량 저장됩니다. 아래 <strong class="text-ink">[저장소 주소가 연결된 HTML 다운로드]</strong>로 받은 파일을 쓰면 다른 기기·브라우저에서도 즉시 최신 커버를 내려받습니다.
         </div>
 
         <form id="githubSyncForm" onsubmit="handleGithubConnectAndSave(event)" class="space-y-3.5">
@@ -913,7 +942,7 @@
         </form>
 
         <div class="pt-3 border-t border-hairline space-y-2.5">
-          <p class="text-[11px] font-bold text-muted">수동 동기화 및 다른 기기 연동</p>
+          <p class="text-[11px] font-bold text-muted">수동 동기화 및 다른 기기·브라우저 연동</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               type="button"
@@ -936,7 +965,7 @@
               type="button"
               onclick="downloadConfiguredHtmlFile()"
               class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-stoneSoft hover:bg-hairline text-ink transition-colors"
-              title="토큰은 제외하고 저장소 주소만 내장한 index.html을 다운로드합니다. 다른 기기에서 열거나 저장소에 올리면 모든 뷰어가 자동 동기화됩니다."
+              title="토큰은 제외하고 저장소 주소만 내장한 index.html을 다운로드합니다. 다른 브라우저·기기에서 열거나 저장소에 올리면 모든 뷰어가 자동 동기화됩니다."
             >
               저장소 주소가 연결된 HTML 다운로드
             </button>
@@ -954,7 +983,9 @@
     </div>
   </div>
 
-  <!-- 4. 관리자 비밀번호 인증 모달 -->
+  <!-- =========================================================================
+       4. 관리자 비밀번호 인증 모달
+  ========================================================================= -->
   <div
     id="passwordModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
@@ -1024,7 +1055,9 @@
     </div>
   </div>
 
-  <!-- 5. 사이트 설정 모달 -->
+  <!-- =========================================================================
+       5. 사이트 설정 모달
+  ========================================================================= -->
   <div
     id="siteSettingsModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
@@ -1075,7 +1108,7 @@
         <div>
           <h4 class="text-xs font-bold text-ink">관리자 비밀번호 변경</h4>
           <p class="text-[11px] text-muted mt-0.5">
-            비밀번호는 단방향 암호화(SHA-256)되어 동기화되므로 다른 기기에서도 변경된 비밀번호로 로그인할 수 있습니다.
+            비밀번호는 단방향 암호화(SHA-256)되어 동기화되므로 다른 브라우저·기기에서도 변경된 비밀번호로 로그인할 수 있습니다.
           </p>
         </div>
 
@@ -1115,7 +1148,9 @@
     </div>
   </div>
 
-  <!-- 6. 커스텀 삭제 확인 모달 -->
+  <!-- =========================================================================
+       6. 커스텀 삭제 확인 모달
+  ========================================================================= -->
   <div
     id="confirmModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/45 backdrop-blur-sm"
@@ -1155,11 +1190,11 @@
 
   <script>
     /* =========================================================================
-1. 공개 GitHub 저장소 설정, 스토리지 키 및 IndexedDB 대용량 저장소
+       1. 공개 GitHub 저장소 설정, 안전 스토리지 헬퍼 및 IndexedDB 대용량 저장소
     ========================================================================= */
     const DEFAULT_GITHUB_REPO = {
-      owner: '',
-      repo: '',
+      owner: '', // 다른 브라우저에서도 자동 동기화하려면 GitHub 아이디 입력 (예: 'gildong-hong')
+      repo: '',  // 다른 브라우저에서도 자동 동기화하려면 저장소 이름 입력 (예: 'my-cd-archive')
       branch: 'main',
     };
 
@@ -1174,10 +1209,38 @@
 
     const DEFAULT_PASSWORD_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
+    const memoryStorageFallback = new Map();
+
+    function safeStorageGet(key, fallback = null) {
+      try {
+        const val = window.localStorage.getItem(key);
+        if (val !== null) return val;
+      } catch (e) {}
+      return memoryStorageFallback.has(key) ? memoryStorageFallback.get(key) : fallback;
+    }
+
+    function safeStorageSet(key, value) {
+      memoryStorageFallback.set(key, String(value));
+      try {
+        window.localStorage.setItem(key, String(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeStorageRemove(key) {
+      memoryStorageFallback.delete(key);
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
     const ArchiveDB = {
       dbName: 'my_cd_archive_db_v1',
       storeName: 'kv',
       _dbPromise: null,
+      _memFallback: new Map(),
 
       open() {
         if (this._dbPromise) return this._dbPromise;
@@ -1186,15 +1249,19 @@
             reject(new Error('IndexedDB not supported'));
             return;
           }
-          const req = indexedDB.open(this.dbName, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(this.storeName)) {
-              db.createObjectStore(this.storeName);
-            }
-          };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = (e) => reject(e.target.error || new Error('IndexedDB open error'));
+          try {
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(this.storeName)) {
+                db.createObjectStore(this.storeName);
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = (e) => reject(e.target.error || new Error('IndexedDB open error'));
+          } catch (err) {
+            reject(err);
+          }
         });
         return this._dbPromise;
       },
@@ -1202,25 +1269,31 @@
       async get(key) {
         try {
           const db = await this.open();
-          return await new Promise((resolve, reject) => {
+          const result = await new Promise((resolve, reject) => {
             const tx = db.transaction(this.storeName, 'readonly');
             const req = tx.objectStore(this.storeName).get(key);
             req.onsuccess = () => resolve(req.result);
             req.onerror = () => reject(req.error);
           });
+          return result !== undefined ? result : this._memFallback.get(key);
         } catch (err) {
-          return undefined;
+          return this._memFallback.get(key);
         }
       },
 
       async set(key, value) {
-        const db = await this.open();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(this.storeName, 'readwrite');
-          const req = tx.objectStore(this.storeName).put(value, key);
-          req.onsuccess = () => resolve(true);
-          req.onerror = () => reject(req.error);
-        });
+        this._memFallback.set(key, value);
+        try {
+          const db = await this.open();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(this.storeName, 'readwrite');
+            const req = tx.objectStore(this.storeName).put(value, key);
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          return false;
+        }
       },
     };
 
@@ -1264,7 +1337,7 @@
     }
 
     /* =========================================================================
-2. SHA-256 해시 및 UTF-8 안전 Base64 유틸리티
+       2. SHA-256 해시 및 UTF-8 안전 Base64 유틸리티
     ========================================================================= */
     function sha256Fallback(ascii) {
       function rightRotate(value, amount) {
@@ -1395,7 +1468,7 @@
     }
 
     /* =========================================================================
-3. 트랙번호 파싱, 자연 정렬 및 멀티 디스크(1-1, 2-1) 판별 헬퍼
+       3. 트랙번호 파싱, 자연 정렬 및 멀티 디스크(1-1, 2-1) 판별 헬퍼
     ========================================================================= */
     function normalizeTrackNumber(rawNumber, fallbackIndex = 0) {
       if (rawNumber !== undefined && rawNumber !== null && String(rawNumber).trim() !== '') {
@@ -1455,7 +1528,7 @@
     }
 
     /* =========================================================================
-4. HTML5 <canvas> 기반 투명 배경 원형 CD WebP 생성기
+       4. HTML5 <canvas> 기반 투명 배경 원형 CD WebP 생성기
     ========================================================================= */
     function createSampleDiscDataUrl({
       baseColor = '#27272a',
@@ -1518,10 +1591,10 @@
 
       ctx.fillStyle = textColor;
       ctx.textAlign = 'center';
-      ctx.font = 'bold 19px Gulim, sans-serif';
+      ctx.font = 'bold 19px Pretendard, sans-serif';
       ctx.fillText(labelTitle.slice(0, 22), cx, cy - outerR * 0.44);
 
-      ctx.font = '11px Gulim, sans-serif';
+      ctx.font = '11px Pretendard, sans-serif';
       ctx.globalAlpha = 0.75;
       ctx.fillText(labelSub.slice(0, 28), cx, cy + outerR * 0.52);
       ctx.globalAlpha = 1;
@@ -1631,7 +1704,7 @@
     }
 
     /* =========================================================================
-5. UI 렌더링 헬퍼 & 다중 기기 원격 저장소·이미지 해석기
+       5. UI 렌더링 헬퍼 & 전 브라우저 원격 저장소·이미지 해석기
     ========================================================================= */
     function renderStarIconsHtml(rating, sizeClass = 'w-3.5 h-3.5') {
       const val = Math.max(0, Math.min(5, Number(rating) || 0));
@@ -1674,15 +1747,24 @@
         .replace(/'/g, '&#39;');
     }
 
+    function normalizePurchaseMonth(raw) {
+      const str = String(raw || '').trim();
+      if (!str) return '';
+      const match = str.match(/^(\d{4})[\.\-\/](\d{1,2})/);
+      if (match) {
+        return `${match[1]}-${match[2].padStart(2, '0')}`;
+      }
+      return str;
+    }
+
     function formatPurchaseDateLabel(purchaseDate) {
-      if (!purchaseDate || typeof purchaseDate !== 'string') return '';
-      const trimmed = purchaseDate.trim();
-      if (!trimmed) return '';
-      return `${trimmed.replace('-', '.')} 구매`;
+      const normalized = normalizePurchaseMonth(purchaseDate);
+      if (!normalized) return '';
+      return `${normalized.replace('-', '.')} 구매`;
     }
 
     function extractPurchaseYear(cd) {
-      const raw = String((cd && cd.purchaseDate) || '').trim();
+      const raw = normalizePurchaseMonth(cd && cd.purchaseDate);
       const match = raw.match(/^(\d{4})/);
       return match ? match[1] : '연도 미상';
     }
@@ -1696,13 +1778,13 @@
         if (repoParam && repoParam.includes('/')) {
           const [o, r] = repoParam.split('/');
           if (o && r) {
-            localStorage.setItem(
+            safeStorageSet(
               STORAGE_KEYS.PUBLIC_REPO_CACHE,
               JSON.stringify({ owner: o.trim(), repo: r.trim(), branch: branchParam })
             );
           }
         } else if (ownerParam && repoParam) {
-          localStorage.setItem(
+          safeStorageSet(
             STORAGE_KEYS.PUBLIC_REPO_CACHE,
             JSON.stringify({ owner: ownerParam, repo: repoParam, branch: branchParam })
           );
@@ -1724,7 +1806,8 @@
         };
       }
       try {
-        const cachedPub = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUBLIC_REPO_CACHE) || 'null');
+        const rawCache = safeStorageGet(STORAGE_KEYS.PUBLIC_REPO_CACHE, '');
+        const cachedPub = rawCache ? JSON.parse(rawCache) : null;
         if (cachedPub && cachedPub.owner && cachedPub.repo) {
           return {
             owner: String(cachedPub.owner).trim(),
@@ -1765,11 +1848,35 @@
       return `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${cleanPath}`;
     }
 
+    async function blobToImageDataUrl(blob, fallbackMime = 'image/webp') {
+      if (!blob || blob.size === 0) return '';
+      const typedBlob = blob.type && blob.type.startsWith('image/') ? blob : new Blob([blob], { type: fallbackMime });
+      return await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = reader.result;
+          resolve(typeof res === 'string' && res.startsWith('data:image/') ? res : '');
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(typedBlob);
+      });
+    }
+
     async function fetchGithubImageAsDataUrl(relPath, cdId = '') {
       const cleanPath = String(relPath || '').replace(/^\.?\//, '');
+      const fallbackMime = cleanPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/webp';
       const cfg = getGithubConfig();
       const repoInfo = cfg || getEffectiveRepoInfo();
 
+      const saveAndReturn = (dataUrl) => {
+        if (dataUrl && cdId) {
+          setCachedDataUrl(cdId, dataUrl, relPath);
+          ArchiveDB.set('imageCache', localImageCache).catch(() => {});
+        }
+        return dataUrl;
+      };
+
+      // 1) 인증된 GitHub Contents API (비공개 저장소 및 무제한 호출 지원)
       if (cfg && cfg.token && cleanPath.includes('images/')) {
         try {
           const owner = encodeURIComponent(cfg.owner);
@@ -1785,49 +1892,39 @@
           });
           if (res.ok) {
             const buffer = await res.arrayBuffer();
-            const mimeType = cleanPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/webp';
-            const typedBlob = new Blob([buffer], { type: mimeType });
-            const dataUrl = await new Promise((resolve) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(reader.result);
-              reader.onerror = () => resolve('');
-              reader.readAsDataURL(typedBlob);
-            });
-            if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-              if (cdId) {
-                setCachedDataUrl(cdId, dataUrl, relPath);
-                ArchiveDB.set('imageCache', localImageCache).catch(() => {});
-              }
-              return dataUrl;
-            }
+            const dataUrl = await blobToImageDataUrl(new Blob([buffer], { type: fallbackMime }), fallbackMime);
+            if (dataUrl) return saveAndReturn(dataUrl);
           }
         } catch (err) {}
       }
 
+      // 2) 동일 출처(http/https 호스팅 환경) 상대 경로 조회
+      if (window.location.protocol.startsWith('http') && cleanPath.includes('images/')) {
+        try {
+          const sameOriginRes = await fetch(`./${cleanPath}?t=${Date.now()}`, { cache: 'no-store' });
+          if (sameOriginRes.ok) {
+            const blob = await sameOriginRes.blob();
+            const dataUrl = await blobToImageDataUrl(blob, fallbackMime);
+            if (dataUrl) return saveAndReturn(dataUrl);
+          }
+        } catch (err) {}
+      }
+
+      // 3) 공개 raw.githubusercontent.com (커밋 SHA -> 설정 브랜치 -> main -> master 순)
       if (repoInfo && cleanPath.includes('images/')) {
-        const branchesToTry = [resolvedRemoteCommitSha || repoInfo.branch || 'main'];
-        if (branchesToTry[0] !== 'master' && !resolvedRemoteCommitSha) {
-          branchesToTry.push('master');
-        }
-        for (const br of branchesToTry) {
+        const refsToTry = Array.from(
+          new Set(
+            [resolvedRemoteCommitSha, repoInfo.branch || 'main', 'main', 'master', 'gh-pages'].filter(Boolean)
+          )
+        );
+        for (const refName of refsToTry) {
           try {
-            const rawUrl = `${buildRawGithubFileUrl(repoInfo, cleanPath, br)}?t=${Date.now()}`;
+            const rawUrl = `${buildRawGithubFileUrl(repoInfo, cleanPath, refName)}?t=${Date.now()}`;
             const res = await fetch(rawUrl, { mode: 'cors', cache: 'no-store' });
             if (res.ok) {
               const blob = await res.blob();
-              const dataUrl = await new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = () => resolve('');
-                reader.readAsDataURL(blob);
-              });
-              if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-                if (cdId) {
-                  setCachedDataUrl(cdId, dataUrl, relPath);
-                  ArchiveDB.set('imageCache', localImageCache).catch(() => {});
-                }
-                return dataUrl;
-              }
+              const dataUrl = await blobToImageDataUrl(blob, fallbackMime);
+              if (dataUrl) return saveAndReturn(dataUrl);
             }
           } catch (err) {}
         }
@@ -1886,9 +1983,21 @@
       if (step < 3) {
         imgEl.dataset.fallbackStep = '3';
         if (cd && repoInfo && expectedPath.includes('images/')) {
-          const rawUrl = `${buildRawGithubFileUrl(repoInfo, expectedPath)}?t=${Date.now()}`;
+          const fallbackBranch = repoInfo.branch || 'main';
+          const rawUrl = `${buildRawGithubFileUrl(repoInfo, expectedPath, fallbackBranch)}?t=${Date.now()}`;
           if (rawUrl && imgEl.src !== rawUrl) {
             imgEl.src = rawUrl;
+            return;
+          }
+        }
+      }
+
+      if (step < 4) {
+        imgEl.dataset.fallbackStep = '4';
+        if (cd && expectedPath.includes('images/') && window.location.protocol.startsWith('http')) {
+          const cleanRel = `./${expectedPath.replace(/^\.?\//, '')}?t=${Date.now()}`;
+          if (imgEl.src !== cleanRel) {
+            imgEl.src = cleanRel;
             return;
           }
         }
@@ -1899,7 +2008,7 @@
     }
 
     /* =========================================================================
-6. IndexedDB 데이터 로드/저장 및 용량 통계 갱신
+       6. IndexedDB 데이터 로드/저장 및 전 브라우저 다중 소스 동기화
     ========================================================================= */
     function updateStorageStatsBadge() {
       const badge = document.getElementById('storageStatsBadge');
@@ -1929,14 +2038,12 @@
         const storedCds = await ArchiveDB.get('cds');
         if (Array.isArray(storedCds)) {
           cdCollection = storedCds;
-          try {
-            localStorage.removeItem(STORAGE_KEYS.LEGACY_CDS);
-          } catch (e) {}
+          safeStorageRemove(STORAGE_KEYS.LEGACY_CDS);
           updateStorageStatsBadge();
           return;
         }
 
-        const legacyRaw = localStorage.getItem(STORAGE_KEYS.LEGACY_CDS);
+        const legacyRaw = safeStorageGet(STORAGE_KEYS.LEGACY_CDS, '');
         if (legacyRaw) {
           const parsed = JSON.parse(legacyRaw);
           if (Array.isArray(parsed)) {
@@ -1947,7 +2054,7 @@
               }
             });
             await saveCdsToStorage({ markEdited: false });
-            localStorage.removeItem(STORAGE_KEYS.LEGACY_CDS);
+            safeStorageRemove(STORAGE_KEYS.LEGACY_CDS);
             showToast('기존 컬렉션을 대용량 IndexedDB 저장소로 자동 이전했습니다.');
             return;
           }
@@ -1973,17 +2080,13 @@
       try {
         await ArchiveDB.set('cds', cdCollection);
         await ArchiveDB.set('imageCache', localImageCache);
-        try {
-          localStorage.removeItem(STORAGE_KEYS.LEGACY_CDS);
-        } catch (e) {}
+        safeStorageRemove(STORAGE_KEYS.LEGACY_CDS);
       } catch (err) {
         showToast('로컬 데이터베이스 저장 중 오류가 발생했습니다.', 'error');
       }
 
       if (markEdited) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.HAS_USER_EDITED, '1');
-        } catch (e) {}
+        safeStorageSet(STORAGE_KEYS.HAS_USER_EDITED, '1');
       }
 
       updateStorageStatsBadge();
@@ -1991,9 +2094,7 @@
 
     function applySiteTitleToDom(title) {
       const safeTitle = (title || '').trim() || 'MY CD ARCHIVE';
-      try {
-        localStorage.setItem(STORAGE_KEYS.SITE_TITLE, safeTitle);
-      } catch (e) {}
+      safeStorageSet(STORAGE_KEYS.SITE_TITLE, safeTitle);
       document.title = `${safeTitle} — 개인 CD 컬렉션 쇼케이스`;
       const headerEl = document.getElementById('siteTitleDisplay');
       const footerEl = document.getElementById('footerArchiveName');
@@ -2011,11 +2112,15 @@
         applySiteTitleToDom(payload.archiveTitle.trim());
       }
       if (typeof payload.passwordHash === 'string' && /^[a-f0-9]{64}$/i.test(payload.passwordHash)) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, payload.passwordHash.toLowerCase());
-        } catch (e) {}
+        safeStorageSet(STORAGE_KEYS.PASSWORD_HASH, payload.passwordHash.toLowerCase());
       }
       renderCdGrid();
+    }
+
+    function parsePayloadTimestamp(payload) {
+      if (!payload || typeof payload !== 'object' || !payload.updatedAt) return 0;
+      const ms = Date.parse(payload.updatedAt);
+      return Number.isFinite(ms) ? ms : 0;
     }
 
     async function fetchPublicRemoteDataJson(repoInfo) {
@@ -2024,37 +2129,61 @@
       const owner = encodeURIComponent(repoInfo.owner);
       const repo = encodeURIComponent(repoInfo.repo);
       const primaryBranch = repoInfo.branch || 'main';
-      const candidateBranches = primaryBranch === 'main' ? ['main', 'master'] : [primaryBranch, 'main'];
+      const candidateBranches = Array.from(new Set([primaryBranch, 'main', 'master', 'gh-pages']));
 
       for (const branchName of candidateBranches) {
         const branch = encodeURIComponent(branchName);
         let latestSha = '';
+
+        // 1) git/refs/heads 또는 commits API로 최신 커밋 SHA 조회 (CDN 캐시 우회용)
         try {
-          const refUrl = `https://api.github.com/repos/${owner}/${repo}/commits/${branch}?t=${Date.now()}`;
+          const refUrl = `https://api.github.com/repos/${owner}/${repo}/git/refs/heads/${branch}?t=${Date.now()}`;
           const refRes = await fetch(refUrl, {
             cache: 'no-store',
-            headers: { Accept: 'application/vnd.github.sha' },
+            headers: { Accept: 'application/vnd.github+json' },
           });
           if (refRes.ok) {
-            const shaText = (await refRes.text()).trim();
-            if (/^[a-f0-9]{40}$/i.test(shaText)) {
-              latestSha = shaText;
-              resolvedRemoteCommitSha = shaText;
+            const refObj = await refRes.json();
+            const sha = refObj && refObj.object && refObj.object.sha;
+            if (sha && /^[a-f0-9]{40}$/i.test(sha)) {
+              latestSha = sha;
+              resolvedRemoteCommitSha = sha;
             }
           }
         } catch (e) {}
 
-        const rawUrl = `${buildRawGithubFileUrl({ ...repoInfo, branch: branchName }, 'data.json', latestSha)}?t=${Date.now()}`;
-        try {
-          const rawRes = await fetch(rawUrl, { cache: 'no-store' });
-          if (rawRes.ok) {
-            const text = await rawRes.text();
-            if (text && text.trim()) {
-              return JSON.parse(text);
+        if (!latestSha) {
+          try {
+            const commitUrl = `https://api.github.com/repos/${owner}/${repo}/commits/${branch}?t=${Date.now()}`;
+            const commitRes = await fetch(commitUrl, {
+              cache: 'no-store',
+              headers: { Accept: 'application/vnd.github.sha' },
+            });
+            if (commitRes.ok) {
+              const shaText = (await commitRes.text()).trim();
+              if (/^[a-f0-9]{40}$/i.test(shaText)) {
+                latestSha = shaText;
+                resolvedRemoteCommitSha = shaText;
+              }
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }
 
+        // 2) 커밋 SHA가 확보된 경우 불변 raw.githubusercontent.com URL로 즉시 조회 (캐시 지연 0초)
+        if (latestSha) {
+          const shaRawUrl = `${buildRawGithubFileUrl({ ...repoInfo, branch: branchName }, 'data.json', latestSha)}?t=${Date.now()}`;
+          try {
+            const rawRes = await fetch(shaRawUrl, { cache: 'no-store' });
+            if (rawRes.ok) {
+              const text = await rawRes.text();
+              if (text && text.trim()) {
+                return JSON.parse(text);
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 3) GitHub Contents API 직접 조회
         try {
           const apiRef = encodeURIComponent(latestSha || branchName);
           const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json?ref=${apiRef}&t=${Date.now()}`;
@@ -2069,15 +2198,43 @@
             }
           }
         } catch (e) {}
+
+        // 4) 브랜치명 기반 raw.githubusercontent.com 폴백
+        const branchRawUrl = `${buildRawGithubFileUrl({ ...repoInfo, branch: branchName }, 'data.json', branchName)}?t=${Date.now()}`;
+        try {
+          const rawRes = await fetch(branchRawUrl, { cache: 'no-store' });
+          if (rawRes.ok) {
+            const text = await rawRes.text();
+            if (text && text.trim()) {
+              return JSON.parse(text);
+            }
+          }
+        } catch (e) {}
       }
 
       return null;
     }
 
+    async function fetchSameOriginDataJson() {
+      if (!window.location.protocol.startsWith('http')) return null;
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.trim()) {
+            return JSON.parse(text);
+          }
+        }
+      } catch (err) {}
+      return null;
+    }
+
     async function loadInitialRemoteData({ showToastOnResult = false } = {}) {
+      if (isGithubPushing) return false;
       lastRemoteSyncAt = Date.now();
       const ghCfg = getGithubConfig();
 
+      // 1) 인증 토큰이 설정된 브라우저 (관리자 기기)
       if (ghCfg) {
         updateGithubBadge('syncing', ghCfg);
         try {
@@ -2099,32 +2256,43 @@
         }
       }
 
+      // 2) 일반 브라우저 (Chrome, 모바일 등 비인증 뷰어) — 원격 GitHub 저장소와 동일 출처 data.json 동시 비교
       const repoInfo = getEffectiveRepoInfo();
       if (repoInfo) {
-        const publicData = await fetchPublicRemoteDataJson(repoInfo);
-        if (publicData) {
-          await applyLoadedPayload(publicData, { markEdited: false });
-          if (showToastOnResult) {
-            showToast(`최신 컬렉션(${cdCollection.length}장)을 불러왔습니다.`);
-          }
-          return true;
-        }
+        safeStorageSet(
+          STORAGE_KEYS.PUBLIC_REPO_CACHE,
+          JSON.stringify({ owner: repoInfo.owner, repo: repoInfo.repo, branch: repoInfo.branch })
+        );
       }
 
-      try {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) {
-          const parsed = await res.json();
-          await applyLoadedPayload(parsed, { markEdited: false });
-          if (showToastOnResult) {
-            showToast(`최신 컬렉션(${cdCollection.length}장)을 불러왔습니다.`);
-          }
-          return true;
+      const [publicData, localSameOriginData] = await Promise.all([
+        repoInfo ? fetchPublicRemoteDataJson(repoInfo) : Promise.resolve(null),
+        fetchSameOriginDataJson(),
+      ]);
+
+      let chosenData = null;
+      if (publicData && localSameOriginData) {
+        chosenData =
+          parsePayloadTimestamp(publicData) >= parsePayloadTimestamp(localSameOriginData)
+            ? publicData
+            : localSameOriginData;
+      } else {
+        chosenData = publicData || localSameOriginData;
+      }
+
+      if (chosenData && Array.isArray(chosenData.cds)) {
+        await applyLoadedPayload(chosenData, { markEdited: false });
+        if (showToastOnResult) {
+          showToast(`최신 컬렉션(${cdCollection.length}장)을 불러왔습니다.`);
         }
-      } catch (err) {}
+        return true;
+      }
 
       if (showToastOnResult) {
-        showToast('원격 저장소를 찾지 못했습니다. GitHub Pages 주소로 접속하거나 관리자 설정에서 저장소가 연결된 HTML을 다운로드해 주세요.', 'error');
+        showToast(
+          '연결된 원격 저장소를 찾지 못했습니다. GitHub 저장소가 Public인지 확인하고 [저장소 주소가 연결된 HTML 다운로드] 파일로 열어 주세요.',
+          'error'
+        );
       }
       return false;
     }
@@ -2143,13 +2311,11 @@
     async function initArchive() {
       captureRepoFromUrlQuery();
 
-      const savedTitle = localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE';
+      const savedTitle = safeStorageGet(STORAGE_KEYS.SITE_TITLE, 'MY CD ARCHIVE');
       applySiteTitleToDom(savedTitle);
 
-      if (!localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH)) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, DEFAULT_PASSWORD_HASH);
-        } catch (e) {}
+      if (!safeStorageGet(STORAGE_KEYS.PASSWORD_HASH)) {
+        safeStorageSet(STORAGE_KEYS.PASSWORD_HASH, DEFAULT_PASSWORD_HASH);
       }
 
       await loadCdsFromStorage();
@@ -2168,7 +2334,7 @@
     }
 
     /* =========================================================================
-7. GitHub 저장소 직접 동기화 (이미지 개별 WebP 분리 업로드 + 경량 data.json)
+       7. GitHub 저장소 직접 동기화 (이미지 개별 WebP 분리 업로드 + 경량 data.json)
     ========================================================================= */
     function normalizeGithubRepoInputs() {
       const ownerEl = document.getElementById('ghOwnerInput');
@@ -2201,7 +2367,7 @@
 
     function getGithubConfig() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.GITHUB_CONFIG);
+        const raw = safeStorageGet(STORAGE_KEYS.GITHUB_CONFIG, '');
         if (!raw) return null;
         const cfg = JSON.parse(raw);
         if (cfg && cfg.owner && cfg.repo && cfg.token) {
@@ -2217,7 +2383,7 @@
     }
 
     function saveGithubConfig(cfg) {
-      localStorage.setItem(
+      safeStorageSet(
         STORAGE_KEYS.GITHUB_CONFIG,
         JSON.stringify({
           owner: cfg.owner.trim(),
@@ -2226,7 +2392,7 @@
           token: cfg.token.trim(),
         })
       );
-      localStorage.setItem(
+      safeStorageSet(
         STORAGE_KEYS.PUBLIC_REPO_CACHE,
         JSON.stringify({
           owner: cfg.owner.trim(),
@@ -2295,8 +2461,8 @@
 
       return JSON.stringify(
         {
-          archiveTitle: localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE',
-          passwordHash: localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) || DEFAULT_PASSWORD_HASH,
+          archiveTitle: safeStorageGet(STORAGE_KEYS.SITE_TITLE, 'MY CD ARCHIVE') || 'MY CD ARCHIVE',
+          passwordHash: safeStorageGet(STORAGE_KEYS.PASSWORD_HASH, DEFAULT_PASSWORD_HASH) || DEFAULT_PASSWORD_HASH,
           updatedAt: new Date().toISOString(),
           cds: serializedCds,
         },
@@ -2430,6 +2596,20 @@
       };
     }
 
+    async function getLatestRemoteFileSha(owner, repo, filePath, branch, authHeaders) {
+      try {
+        const metaUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+        const metaRes = await fetch(metaUrl, { cache: 'no-store', headers: authHeaders });
+        if (metaRes.ok) {
+          const metaObj = await metaRes.json();
+          if (metaObj && metaObj.sha) {
+            return metaObj.sha;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
     async function pushDataJsonToGithub({ silentIfUnconfigured = true, showSuccessToast = true } = {}) {
       const cfg = getGithubConfig();
       if (!cfg) {
@@ -2544,21 +2724,11 @@
           renderCdGrid();
         }
 
-        let existingSha = null;
-        const dirUrl = `https://api.github.com/repos/${owner}/${repo}/contents/?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
-        const dirRes = await fetch(dirUrl, { cache: 'no-store', headers: authHeaders });
-        if (dirRes.ok) {
-          const dirList = await dirRes.json();
-          if (Array.isArray(dirList)) {
-            const found = dirList.find((item) => item && item.name === 'data.json');
-            if (found && found.sha) {
-              existingSha = found.sha;
-            }
-          }
-        }
-
         const jsonContent = buildSyncJsonPayload({ embedCachedImages: false });
-        const putBody = {
+        const putUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+
+        let existingSha = await getLatestRemoteFileSha(owner, repo, 'data.json', branch, authHeaders);
+        let putBody = {
           message: `Update CD archive (${cdCollection.length} discs)`,
           content: encodeBase64Utf8(jsonContent),
           branch,
@@ -2567,8 +2737,7 @@
           putBody.sha = existingSha;
         }
 
-        const putUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
-        const putRes = await fetch(putUrl, {
+        let putRes = await fetch(putUrl, {
           method: 'PUT',
           headers: {
             ...authHeaders,
@@ -2576,6 +2745,22 @@
           },
           body: JSON.stringify(putBody),
         });
+
+        // SHA 불일치(409/422) 시 최신 SHA 재조회 후 1회 자동 재시도
+        if (putRes.status === 409 || putRes.status === 422) {
+          const refreshedSha = await getLatestRemoteFileSha(owner, repo, 'data.json', branch, authHeaders);
+          if (refreshedSha && refreshedSha !== existingSha) {
+            putBody.sha = refreshedSha;
+            putRes = await fetch(putUrl, {
+              method: 'PUT',
+              headers: {
+                ...authHeaders,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(putBody),
+            });
+          }
+        }
 
         if (!putRes.ok) {
           const errData = await putRes.json().catch(() => ({}));
@@ -2655,6 +2840,10 @@
         clonedBadge.classList.remove('sm:inline-flex');
         clonedBadge.classList.add('hidden');
       }
+      const clonedBtnIcon = clonedRoot.querySelector('#adminBtnIcon');
+      if (clonedBtnIcon) clonedBtnIcon.innerHTML = '';
+      const clonedBtnText = clonedRoot.querySelector('#adminBtnText');
+      if (clonedBtnText) clonedBtnText.textContent = '관리자';
       const clonedShowcase = clonedRoot.querySelector('#cdShowcaseContainer');
       if (clonedShowcase) clonedShowcase.innerHTML = '';
       const clonedToasts = clonedRoot.querySelector('#toastContainer');
@@ -2678,7 +2867,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('저장소 주소가 내장된 깨끗한 index.html 파일이 다운로드되었습니다.');
-      setGithubModalMessage('다운로드 완료! 이 index.html 파일을 다른 기기에서 열거나 GitHub 저장소에 올리면 모든 뷰어와 에디터가 자동으로 최신 컬렉션을 불러옵니다.');
+      setGithubModalMessage('다운로드 완료! 이 index.html 파일을 다른 브라우저·기기에서 열거나 GitHub 저장소에 올리면 모든 뷰어와 에디터가 자동으로 최신 컬렉션을 불러옵니다.');
     }
 
     async function handleGithubConnectAndSave(event) {
@@ -2709,7 +2898,7 @@
         updateGithubBadge('connected', candidateCfg);
 
         if (remote.exists && remote.data) {
-          const hasEditedLocally = localStorage.getItem(STORAGE_KEYS.HAS_USER_EDITED) === '1';
+          const hasEditedLocally = safeStorageGet(STORAGE_KEYS.HAS_USER_EDITED) === '1';
           const isOnlyDefaultSamples =
             cdCollection.length > 0 &&
             cdCollection.every((c) => String(c.id || '').startsWith('sample-cd-'));
@@ -2783,18 +2972,18 @@
     }
 
     function disconnectGithubSync() {
-      localStorage.removeItem(STORAGE_KEYS.GITHUB_CONFIG);
+      safeStorageRemove(STORAGE_KEYS.GITHUB_CONFIG);
       updateGithubBadge('idle');
       document.getElementById('ghOwnerInput').value = '';
       document.getElementById('ghRepoInput').value = '';
       document.getElementById('ghBranchInput').value = 'main';
       document.getElementById('ghTokenInput').value = '';
-      setGithubModalMessage('이 기기에서 GitHub 동기화 연결이 해제되었습니다.');
+      setGithubModalMessage('이 브라우저에서 GitHub 동기화 연결이 해제되었습니다.');
       showToast('GitHub 동기화 연결이 해제되었습니다.');
     }
 
     /* =========================================================================
-8. 관리자 인증 및 잠금/해제 UI 제어
+       8. 관리자 인증 및 잠금/해제 UI 제어
     ========================================================================= */
     function updateAdminUI() {
       const btnIcon = document.getElementById('adminBtnIcon');
@@ -2850,7 +3039,7 @@
       event.preventDefault();
       const inputVal = document.getElementById('adminPasswordInput').value;
       const enteredHash = await sha256Hex(inputVal);
-      const storedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) || DEFAULT_PASSWORD_HASH;
+      const storedHash = safeStorageGet(STORAGE_KEYS.PASSWORD_HASH, DEFAULT_PASSWORD_HASH) || DEFAULT_PASSWORD_HASH;
 
       if (enteredHash === storedHash) {
         isAdminUnlocked = true;
@@ -2874,7 +3063,7 @@
     }
 
     /* =========================================================================
-9. 메인 쇼케이스 렌더링 (연도별 구분 레이아웃 & 전체 그리드), 검색 및 정렬
+       9. 메인 쇼케이스 렌더링 (연도별 구분 레이아웃 & 전체 그리드), 검색 및 정렬
     ========================================================================= */
     function setShelfViewMode(mode) {
       shelfViewMode = mode === 'all' ? 'all' : 'yearly';
@@ -2997,9 +3186,17 @@
 
       filtered = [...filtered];
       if (sortBy === 'purchase-desc') {
-        filtered.sort((a, b) => (b.purchaseDate || '0000-00').localeCompare(a.purchaseDate || '0000-00'));
+        filtered.sort((a, b) =>
+          (normalizePurchaseMonth(b.purchaseDate) || '0000-00').localeCompare(
+            normalizePurchaseMonth(a.purchaseDate) || '0000-00'
+          )
+        );
       } else if (sortBy === 'purchase-asc') {
-        filtered.sort((a, b) => (a.purchaseDate || '9999-99').localeCompare(b.purchaseDate || '9999-99'));
+        filtered.sort((a, b) =>
+          (normalizePurchaseMonth(a.purchaseDate) || '9999-99').localeCompare(
+            normalizePurchaseMonth(b.purchaseDate) || '9999-99'
+          )
+        );
       } else if (sortBy === 'release-desc') {
         filtered.sort((a, b) => (b.releaseDate || '0000-00-00').localeCompare(a.releaseDate || '0000-00-00'));
       } else if (sortBy === 'release-asc') {
@@ -3074,7 +3271,7 @@
     }
 
     /* =========================================================================
-10. CD 상세 미리보기 모달 & 멀티 디스크(DISC 1 / DISC 2) 트랙 리스트
+       10. CD 상세 미리보기 모달 & 멀티 디스크(DISC 1 / DISC 2) 트랙 리스트
     ========================================================================= */
     function openDetailModal(cdId) {
       const cd = cdCollection.find((item) => item.id === cdId);
@@ -3297,7 +3494,7 @@
     }
 
     /* =========================================================================
-11. CD 추가 / 수정 모달 & 420px 고효율 투명 WebP 압축 / 픽셀라이징 / 일괄 최적화
+       11. CD 추가 / 수정 모달 & 420px 고효율 투명 WebP 압축 / 픽셀라이징 / 일괄 최적화
     ========================================================================= */
     function updatePixelateButtonUI() {
       const btn = document.getElementById('pixelateImageBtn');
@@ -3337,7 +3534,7 @@
         document.getElementById('cdTitleInput').value = cd.title;
         document.getElementById('cdArtistInput').value = cd.artist;
         document.getElementById('cdReleaseDateInput').value = cd.releaseDate || '';
-        document.getElementById('cdPurchaseDateInput').value = cd.purchaseDate || '';
+        document.getElementById('cdPurchaseDateInput').value = normalizePurchaseMonth(cd.purchaseDate || '');
         document.getElementById('cdRatingRange').value = cd.rating;
         updateFormRatingDisplay(cd.rating);
         document.getElementById('cdReviewInput').value = cd.review || '';
@@ -3350,7 +3547,6 @@
         previewImg.onerror = () => handleCdImageError(previewImg, cd.id);
         previewImg.src = resolvedSrc;
 
-        // GitHub 저장소 상대경로(./images/...)인 경우 백그라운드에서 DataURL을 확보해 픽셀화/자르기가 즉시 작동하도록 준비
         if (cd.image && String(cd.image).includes('images/') && !formOriginalImageSrc.startsWith('data:')) {
           fetchGithubImageAsDataUrl(cd.image, cd.id).then((dataUrl) => {
             if (dataUrl && document.getElementById('editCdId').value === cd.id) {
@@ -3546,7 +3742,6 @@
         }
       }
 
-      // 일반 외부/원격 이미지도 fetch(mode: 'cors')로 먼저 DataURL 변환 시도 (브라우저 비-CORS 캐시 회피)
       try {
         const sep = baseSrc.includes('?') ? '&' : '?';
         const res = await fetch(`${baseSrc}${sep}_cors=${Date.now()}`, {
@@ -3555,13 +3750,8 @@
         });
         if (res.ok) {
           const blob = await res.blob();
-          const dataUrl = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = () => resolve('');
-            reader.readAsDataURL(blob);
-          });
-          if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+          const dataUrl = await blobToImageDataUrl(blob, 'image/webp');
+          if (dataUrl) {
             formOriginalImageSrc = dataUrl;
             return dataUrl;
           }
@@ -3855,7 +4045,7 @@
     }
 
     /* =========================================================================
-12. 폼 내부 추천곡 편집기 (트랙번호 직접 입력 & 멀티 디스크 지원)
+       12. 폼 내부 추천곡 편집기 (트랙번호 직접 입력 & 멀티 디스크 지원)
     ========================================================================= */
     function renderFormTrackEditor() {
       const container = document.getElementById('formTrackListContainer');
@@ -4070,7 +4260,7 @@
       const title = document.getElementById('cdTitleInput').value.trim();
       const artist = document.getElementById('cdArtistInput').value.trim();
       const releaseDate = document.getElementById('cdReleaseDateInput').value.trim();
-      const purchaseDate = document.getElementById('cdPurchaseDateInput').value.trim();
+      const purchaseDate = normalizePurchaseMonth(document.getElementById('cdPurchaseDateInput').value);
       const rating = parseFloat(document.getElementById('cdRatingRange').value) || 0;
       const review = document.getElementById('cdReviewInput').value.trim();
       const urlInput = document.getElementById('cdImageUrlInput').value.trim();
@@ -4140,12 +4330,12 @@
     }
 
     /* =========================================================================
-13. 사이트 설정 모달 (타이틀 & 관리자 비밀번호 변경)
+       13. 사이트 설정 모달 (타이틀 & 관리자 비밀번호 변경)
     ========================================================================= */
     function openSiteSettingsModal() {
       if (!isAdminUnlocked) return;
       document.getElementById('siteTitleInput').value =
-        localStorage.getItem(STORAGE_KEYS.SITE_TITLE) || 'MY CD ARCHIVE';
+        safeStorageGet(STORAGE_KEYS.SITE_TITLE, 'MY CD ARCHIVE') || 'MY CD ARCHIVE';
       document.getElementById('newPasswordInput').value = '';
       document.getElementById('confirmPasswordInput').value = '';
       document.getElementById('changePwError').classList.add('hidden');
@@ -4188,7 +4378,7 @@
 
       errEl.classList.add('hidden');
       const newHash = await sha256Hex(pw1);
-      localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, newHash);
+      safeStorageSet(STORAGE_KEYS.PASSWORD_HASH, newHash);
       document.getElementById('newPasswordInput').value = '';
       document.getElementById('confirmPasswordInput').value = '';
       showToast('관리자 비밀번호가 변경되었습니다.');
@@ -4196,7 +4386,7 @@
     }
 
     /* =========================================================================
-14. 커스텀 삭제 확인 모달
+       14. 커스텀 삭제 확인 모달
     ========================================================================= */
     function openConfirmModal(title, message, onConfirm) {
       document.getElementById('confirmModalTitle').textContent = title;
@@ -4216,7 +4406,7 @@
     }
 
     /* =========================================================================
-15. JSON 백업 다운로드 및 복원
+       15. JSON 백업 다운로드 및 복원
     ========================================================================= */
     function downloadCollectionJson() {
       if (!isAdminUnlocked) return;
@@ -4263,7 +4453,7 @@
     }
 
     /* =========================================================================
-16. 토스트 알림, 탭/페이지 복귀 자동 동기화 & 전역 키보드(ESC) 이벤트
+       16. 토스트 알림, 탭/페이지 복귀·동일 브라우저 탭 간 자동 동기화 & 전역 키보드(ESC)
     ========================================================================= */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
@@ -4291,6 +4481,15 @@
         }, 300);
       }, 3400);
     }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEYS.SITE_TITLE && event.newValue) {
+        applySiteTitleToDom(event.newValue);
+      } else if (event.key === STORAGE_KEYS.GITHUB_CONFIG) {
+        const cfg = getGithubConfig();
+        updateGithubBadge(cfg ? 'connected' : 'idle', cfg);
+      }
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && Date.now() - lastRemoteSyncAt > 15000) {
