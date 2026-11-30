@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-30T06:21:04.219Z",
+  "updatedAt": "2026-11-30T06:22:28.084Z",
   "cds": [
     {
       "id": "cd-1795971203913-1zqm",
@@ -275,7 +275,7 @@
       "purchaseDate": "2024-07",
       "rating": 5,
       "review": "",
-      "image": "./images/cd-1795970405351-auzo.webp",
+      "image": "./images/cd-1795970405351-auzo-mx2vs7wm.png",
       "tracks": []
     },
     {
