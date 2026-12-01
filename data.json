@@ -2,8 +2,22 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:52:02.606Z",
+  "updatedAt": "2026-12-01T10:53:38.102Z",
   "cds": [
+    {
+      "id": "cd-1796122415425-psk4",
+      "title": "Nowhere",
+      "artist": "Ride",
+      "releaseDate": "1990-10-15",
+      "purchaseDate": "2026-11",
+      "rating": 4.5,
+      "review": "",
+      "tags": [
+        "shoegazing"
+      ],
+      "tracks": [],
+      "image": "./images/cd-1796122415425-psk4-fd63a163d3b7.webp"
+    },
     {
       "id": "cd-1796122254486-03x2",
       "title": "Beatopia",
