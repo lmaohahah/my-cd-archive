@@ -274,7 +274,7 @@ function renderImg(img,{circ=false,pix=false,blocks=60,max=420,q=.78}={}){
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();if(!src.startsWith('data:'))i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
 const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
 
-/* 첨부된 CD 사진 자동 크롭 & 바깥 흰 여백 + 가운데 구멍 투명화 */
+/* 첨부된 CD 사진 자동 크롭 & 바깥 흰 여백 + 가운데 구멍 투명화 + 안쪽 허브 링 반투명 처리 */
 async function cutoutCdImage(src){
   const img=await loadImg(src);
   const nw=img.naturalWidth||img.width,nh=img.naturalHeight||img.height;
@@ -304,29 +304,44 @@ async function cutoutCdImage(src){
   ctx.drawImage(img,cx-side/2,cy-side/2,side,side,0,0,S,S);
   ctx.restore();
 
-  // 가운데 흰색 구멍 반지름 자동 감지 후 부드럽게 펀칭
-  let holeR=M*0.285;
+  // 가운데 흰색 구멍 반지름 감지 & 점선 끝나는 지점(r = 0.40*M)까지의 안쪽 허브 링을 반투명 폴리카보네이트 질감으로 변환
+  let holeR=M*0.20;
   try{
-    const id=ctx.getImageData(0,0,S,S).data;
+    const imgData=ctx.getImageData(0,0,S,S),id=imgData.data;
     const isHolePx=(px,py)=>{
       const idx=(Math.round(py)*S+Math.round(px))*4;
-      return id[idx+3]<30||(id[idx]>241&&id[idx+1]>241&&id[idx+2]>241);
+      return id[idx+3]<30||(id[idx]>243&&id[idx+1]>243&&id[idx+2]>243);
     };
     if(isHolePx(M,M)){
       let sumR=0,cnt=0;
       for(let k=0;k<16;k++){
         const ang=k*Math.PI/8;
-        for(let r=10;r<M*0.45;r++){
+        for(let r=10;r<M*0.36;r++){
           if(!isHolePx(M+r*Math.cos(ang),M+r*Math.sin(ang))){sumR+=r;cnt++;break}
         }
       }
-      if(cnt>=8){const avg=sumR/cnt;if(avg>=M*0.16&&avg<=M*0.38)holeR=avg}
+      if(cnt>=8){const avg=sumR/cnt;if(avg>=M*0.14&&avg<=M*0.30)holeR=avg}
     }
+    const hubOuterR=M*0.40;
+    for(let y=0;y<S;y++){
+      for(let x=0;x<S;x++){
+        const dist=Math.hypot(x-M,y-M);
+        if(dist>holeR&&dist<=hubOuterR){
+          const idx=(y*S+x)*4;
+          const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
+          // 흰 배경 위에 합성된 반투명 회색 링을 실제 반투명 알파 채널로 복원
+          const a=Math.max(0.38,Math.min(0.68,(255-lum)/72));
+          id[idx]=198;id[idx+1]=202;id[idx+2]=210;
+          id[idx+3]=Math.round(a*255);
+        }
+      }
+    }
+    ctx.putImageData(imgData,0,0);
   }catch{}
 
   ctx.save();
   ctx.globalCompositeOperation='destination-out';
-  const g=ctx.createRadialGradient(M,M,Math.max(1,holeR-1.8),M,M,holeR+0.8);
+  const g=ctx.createRadialGradient(M,M,Math.max(1,holeR-1.5),M,M,holeR+0.8);
   g.addColorStop(0,'rgba(0,0,0,1)');
   g.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=g;
@@ -347,7 +362,7 @@ async function uploadWheelImage(e){
       wheelDataUrl=cut;wheelImg=cut;
       await save({edited:true});
       renderWheel();
-      toast('메인 CD 이미지가 적용되었습니다! (흰 배경/구멍 자동 제거 완료)');
+      toast('메인 CD 이미지가 적용되었습니다! (흰 배경/구멍 및 반투명 링 처리 완료)');
       await push({silent:true});
     }catch{toast('이미지 처리 중 오류가 발생했습니다.','err')}
   };
@@ -430,39 +445,56 @@ function renderWheel(){
   const g={};cds.forEach(c=>{const y=yearOf(c);g[y]=(g[y]||0)+1});const ys=sortYears(Object.keys(g)),svg=$('wheel');
   if(!ys.length){svg.innerHTML='<text x="200" y="205" text-anchor="middle" fill="#8e8e93" font-size="14">등록된 CD가 없습니다</text>';return}
   let an=ys.map(y=>Math.max(22,g[y]/cds.length*360));const sum=an.reduce((a,b)=>a+b,0);an=an.map(a=>a/sum*360);
-  const R=190,r=76,rMid=54,rHole=34;
+  const R=190,r=76,rMid=55,rHole=38;
 
   const fallbackDefs=`<defs>
-    <mask id="cdHoleMask"><rect width="400" height="400" fill="#fff"/><circle cx="200" cy="200" r="${rHole}" fill="#000"/></mask>
-    <linearGradient id="cdBase" x1="12%" y1="8%" x2="88%" y2="92%"><stop offset="0%" stop-color="#eceef2"/><stop offset="35%" stop-color="#cfd3da"/><stop offset="70%" stop-color="#b4b9c3"/><stop offset="100%" stop-color="#9ca1ac"/></linearGradient>
+    <clipPath id="cdDataClip"><path d="${wedge(R,r,0,359.99)}"/></clipPath>
+    <linearGradient id="cdBase" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#eceef2"/><stop offset="32%" stop-color="#cfd3da"/><stop offset="65%" stop-color="#b4b9c3"/><stop offset="100%" stop-color="#9ca1ac"/>
+    </linearGradient>
+    <radialGradient id="cdSheen" cx="50%" cy="50%" r="50%">
+      <stop offset="38%" stop-color="#ffffff" stop-opacity=".18"/><stop offset="66%" stop-color="#8e94a0" stop-opacity=".08"/><stop offset="92%" stop-color="#ffffff" stop-opacity=".15"/><stop offset="100%" stop-color="#6b707b" stop-opacity=".24"/>
+    </radialGradient>
+    <radialGradient id="hubFrost" cx="50%" cy="50%" r="20%" fx="46%" fy="44%">
+      <stop offset="50%" stop-color="#d7dbe3" stop-opacity=".46"/><stop offset="76%" stop-color="#e3e6ed" stop-opacity=".62"/><stop offset="100%" stop-color="#c9ced8" stop-opacity=".52"/>
+    </radialGradient>
     <linearGradient id="prismTop" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/><stop offset="22%" stop-color="#60a5fa" stop-opacity=".55"/><stop offset="45%" stop-color="#34d399" stop-opacity=".5"/><stop offset="68%" stop-color="#fde047" stop-opacity=".48"/><stop offset="88%" stop-color="#fb7185" stop-opacity=".44"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
     <linearGradient id="prismBot" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/><stop offset="22%" stop-color="#60a5fa" stop-opacity=".52"/><stop offset="45%" stop-color="#34d399" stop-opacity=".48"/><stop offset="68%" stop-color="#fde047" stop-opacity=".46"/><stop offset="88%" stop-color="#fb7185" stop-opacity=".42"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
     <filter id="prismBlur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="8.5"/></filter>
   </defs>`;
 
+  const innerHubRing=`<g pointer-events="none">
+    <path d="${wedge(r,rHole,0,359.99)}" fill="${wheelDataUrl?'rgba(218,222,230,.22)':'url(#hubFrost)'}"/>
+    <circle cx="200" cy="200" r="${r}" fill="none" stroke="#8b909b" stroke-opacity=".58" stroke-width="1.2"/>
+    <circle cx="200" cy="200" r="${rMid}" fill="none" stroke="#8b909b" stroke-opacity=".42" stroke-width="1.1"/>
+    <circle cx="200" cy="200" r="${rHole}" fill="none" stroke="#7c828d" stroke-opacity=".68" stroke-width="1.5"/>
+  </g>`;
+
   const discLayer=wheelDataUrl
-    ? `<image href="${esc(wheelDataUrl)}" x="${200-R}" y="${200-R}" width="${R*2}" height="${R*2}" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`
-    : `<g mask="url(#cdHoleMask)" pointer-events="none">
-        <circle cx="200" cy="200" r="${R}" fill="url(#cdBase)"/>
-        <g filter="url(#prismBlur)"><path d="${wedge(R+6,r-4,312,354)}" fill="url(#prismTop)"/><path d="${wedge(R+6,r-4,132,174)}" fill="url(#prismBot)"/></g>
-        <path d="${wedge(r,rHole,0,359.99)}" fill="#e5e7ec" fill-opacity=".68"/>
-        <circle cx="200" cy="200" r="${r}" fill="none" stroke="#8e939e" stroke-opacity=".55" stroke-width="1.4"/>
-        <circle cx="200" cy="200" r="${rMid}" fill="none" stroke="#7c828d" stroke-opacity=".42" stroke-width="1.2"/>
-        <circle cx="200" cy="200" r="${rHole}" fill="none" stroke="#7c828d" stroke-opacity=".75" stroke-width="1.6"/>
-        <circle cx="200" cy="200" r="${R-1}" fill="none" stroke="#8b909b" stroke-width="2.2"/>
+    ? `<g pointer-events="none"><image href="${esc(wheelDataUrl)}" x="${200-R}" y="${200-R}" width="${R*2}" height="${R*2}" preserveAspectRatio="xMidYMid meet"/>${innerHubRing}</g>`
+    : `<g pointer-events="none">
+        <g clip-path="url(#cdDataClip)">
+          <circle cx="200" cy="200" r="${R}" fill="url(#cdBase)"/>
+          <circle cx="200" cy="200" r="${R}" fill="url(#cdSheen)"/>
+          <g filter="url(#prismBlur)"><path d="${wedge(R+6,r-4,312,354)}" fill="url(#prismTop)"/><path d="${wedge(R+6,r-4,132,174)}" fill="url(#prismBot)"/></g>
+          <circle cx="200" cy="200" r="142" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+          <circle cx="200" cy="200" r="108" fill="none" stroke="#1d1d1f" stroke-opacity=".06" stroke-width="1"/>
+        </g>
+        ${innerHubRing}
+        <circle cx="200" cy="200" r="${R-1}" fill="none" stroke="#8b909b" stroke-width="2"/>
       </g>`;
 
   let cur=0,sectors='',dividers='';
   ys.forEach((y,i)=>{
     const a0=cur,a1=cur+Math.min(an[i],359.99);cur+=an[i];
-    const[x0,y0]=pt(R-2,a0),[x3,y3]=pt(r,a0),[lx,ly]=pt((R+r)/2+3,(a0+a1)/2),sm=(a1-a0)<30;
+    const[x0,y0]=pt(R-1.5,a0),[x3,y3]=pt(r,a0),[lx,ly]=pt((R+r)/2+3,(a0+a1)/2),sm=(a1-a0)<30;
     sectors+=`<g class="sector" onclick="goYear('${esc(y)}',this)">
-      <path class="sector-hit" d="${wedge(R-2,r,a0,a1)}"/>
+      <path class="sector-hit" d="${wedge(R-1.5,r,a0,a1)}"/>
       <text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" font-size="${sm?10:13.5}" fill="#1d1d1f" font-weight="bold" class="cd-label" pointer-events="none">${esc(y)}</text>
       <text x="${lx.toFixed(2)}" y="${(ly+(sm?11:15)).toFixed(2)}" text-anchor="middle" font-size="8.5" fill="#1d1d1f" font-weight="bold" opacity=".82" class="cd-label" pointer-events="none">${g[y]}장</text>
     </g>`;
     if(ys.length>1){
-      dividers+=`<line x1="${x3.toFixed(2)}" y1="${y3.toFixed(2)}" x2="${x0.toFixed(2)}" y2="${y0.toFixed(2)}" stroke="#1d1d1f" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round" pointer-events="none"/>`;
+      dividers+=`<line x1="${x3.toFixed(2)}" y1="${y3.toFixed(2)}" x2="${x0.toFixed(2)}" y2="${y0.toFixed(2)}" stroke="#1d1d1f" stroke-opacity=".72" stroke-width="1.35" stroke-dasharray="4 4" stroke-linecap="round" pointer-events="none"/>`;
     }
   });
 
