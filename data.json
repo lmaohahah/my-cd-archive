@@ -2,8 +2,20 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:44:20.861Z",
+  "updatedAt": "2026-12-01T10:45:36.212Z",
   "cds": [
+    {
+      "id": "cd-1796121932619-a1fo",
+      "title": "다시 꿈꾸고 싶다",
+      "artist": "성시경",
+      "releaseDate": "2005-04-07",
+      "purchaseDate": "2026-02",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796121932619-a1fo-4b9cc9b56eb0.webp"
+    },
     {
       "id": "cd-1796121858348-86qk",
       "title": "젊은이의 벗 송골매 신곡모음",
