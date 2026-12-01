@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-12-01T05:49:03.289Z",
+  "updatedAt": "2026-12-01T06:46:23.705Z",
   "cds": [
     {
       "id": "cd-1796104054192-yaxf",
@@ -12,7 +12,8 @@
       "rating": 2.5,
       "review": "",
       "image": "./images/cd-1796104054192-yaxf-f50e70bd258b.webp",
-      "tracks": []
+      "tracks": [],
+      "tags": []
     },
     {
       "id": "cd-1796103848448-y8ck",
