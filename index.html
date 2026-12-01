@@ -16,11 +16,12 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{animation:spin 40s linear infinite;transform-origin:200px 200px}
 .wheel-wrap:hover .spin{animation-play-state:paused}
-#wheel{filter:drop-shadow(0 20px 30px rgba(0,0,0,.22)) drop-shadow(0 4px 10px rgba(0,0,0,.12))}
-.sector{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wheel{overflow:visible;filter:drop-shadow(0 20px 30px rgba(0,0,0,.22)) drop-shadow(0 4px 10px rgba(0,0,0,.12))}
+.sector{cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:200px 200px;transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s ease}
 .sector .sector-hit{fill:rgba(29,29,31,0);transition:fill .15s ease}
 .sector:hover .sector-hit{fill:rgba(29,29,31,.12)}
-.sector:active .sector-hit,.sector.is-pressed .sector-hit{fill:rgba(29,29,31,.36)}
+.sector:active,.sector.is-pressed{transform:scale(1.065);filter:drop-shadow(0 6px 12px rgba(0,0,0,.22))}
+.sector:active .sector-hit,.sector.is-pressed .sector-hit{fill:rgba(29,29,31,.28)}
 .cd-label{paint-order:stroke fill;stroke:rgba(255,255,255,.78);stroke-width:2.6px;stroke-linejoin:round}
 .year-sec{scroll-margin-top:90px}
 .hl{animation:hl 1.6s ease}@keyframes hl{0%{background:#fff3c4}100%{background:transparent}}
@@ -329,7 +330,6 @@ async function cutoutCdImage(src){
         if(dist>holeR&&dist<=hubOuterR){
           const idx=(y*S+x)*4;
           const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
-          // 흰 배경 위에 합성된 반투명 회색 링을 실제 반투명 알파 채널로 복원
           const a=Math.max(0.38,Math.min(0.68,(255-lum)/72));
           id[idx]=198;id[idx+1]=202;id[idx+2]=210;
           id[idx+3]=Math.round(a*255);
@@ -507,12 +507,15 @@ function showHome(){view='home';$('homeView').classList.remove('hidden');$('list
 function showList(){view='list';$('homeView').classList.add('hidden');$('listView').classList.remove('hidden');setNav();renderList();scrollTo(0,0)}
 function setShelfMode(m){shelfMode=m==='all'?'all':'yearly';renderList()}
 function goYear(y,el){
-  if(el)el.classList.add('is-pressed');
+  if(el){
+    if(el.parentNode)el.parentNode.appendChild(el);
+    el.classList.add('is-pressed');
+  }
   setTimeout(()=>{
     if(el)el.classList.remove('is-pressed');
     shelfMode='yearly';$('q').value='';showList();
     setTimeout(()=>{const sec=document.getElementById('year-'+y);if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});sec.classList.remove('hl');void sec.offsetWidth;sec.classList.add('hl')}},60);
-  },140);
+  },240);
 }
 function setQuery(v){$('q').value=v;if(view!=='list')showList();else{renderList();scrollTo(0,0)}}
 function matches(cd,q){const tk=q.toLowerCase().split(/\s+/).filter(Boolean),tg=tagsOf(cd).map(t=>t.toLowerCase());
