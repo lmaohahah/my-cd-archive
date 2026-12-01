@@ -2,19 +2,19 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:50:57.222Z",
+  "updatedAt": "2026-12-01T10:51:48.344Z",
   "cds": [
     {
       "id": "cd-1796122254486-03x2",
       "title": "Beatopia",
-      "artist": "Beabadoobee",
-      "releaseDate": "2026-12-01",
-      "purchaseDate": "2026-12",
+      "artist": "beabadoobee",
+      "releaseDate": "2022-07-15",
+      "purchaseDate": "2026-09",
       "rating": 4.5,
       "review": "",
       "tags": [],
       "tracks": [],
-      "image": "./images/cd-1796122254486-03x2-5705b6d6ac51.webp"
+      "image": "./images/cd-1796122254486-03x2-e448f6259a80.webp"
     },
     {
       "id": "cd-1796122166615-dwm4",
