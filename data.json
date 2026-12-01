@@ -1,8 +1,19 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-12-01T05:37:43.671Z",
+  "updatedAt": "2026-12-01T05:40:50.514Z",
   "cds": [
+    {
+      "id": "cd-1796103647283-17as",
+      "title": "Souvlaki",
+      "artist": "Slowdive",
+      "releaseDate": "1993-06-01",
+      "purchaseDate": "2025-07",
+      "rating": 5,
+      "review": "",
+      "image": "./images/cd-1796103647283-17as-45400cad1120.webp",
+      "tracks": []
+    },
     {
       "id": "cd-1796103460334-cr1n",
       "title": "This Is How Tomorrow Moves",
