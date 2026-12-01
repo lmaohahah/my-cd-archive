@@ -24,9 +24,8 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
 .sector.is-pressed .sector-hit{fill:rgba(29,29,31,.12)}
 .sector-zoom,.sector-label{transform-box:view-box;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s ease}
 .sector-zoom{opacity:0;pointer-events:none}
-.sector.is-pressed .sector-zoom{opacity:1;transform:scale(1.09);filter:drop-shadow(0 4px 9px rgba(0,0,0,.38))}
-.sector.is-pressed .sector-label{transform:scale(1.09)}
-.wheel-wrap:has(.sector.is-pressed) .spin{animation-play-state:paused}
+.sector:hover .sector-zoom,.sector.is-pressed .sector-zoom{opacity:1;transform:scale(1.09);filter:drop-shadow(0 4px 9px rgba(0,0,0,.38))}
+.sector:hover .sector-label,.sector.is-pressed .sector-label{transform:scale(1.09)}
 .cd-label{paint-order:stroke fill;stroke:rgba(255,255,255,.78);stroke-width:2.6px;stroke-linejoin:round}
 .year-sec{scroll-margin-top:90px}
 .hl{animation:hl 1.6s ease}@keyframes hl{0%{background:#fff3c4}100%{background:transparent}}
