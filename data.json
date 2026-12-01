@@ -2,7 +2,7 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:51:48.344Z",
+  "updatedAt": "2026-12-01T10:52:02.606Z",
   "cds": [
     {
       "id": "cd-1796122254486-03x2",
@@ -199,7 +199,7 @@
     {
       "id": "cd-1796103460334-cr1n",
       "title": "This Is How Tomorrow Moves",
-      "artist": "Beabadoobee",
+      "artist": "beabadoobee",
       "releaseDate": "2024-08-09",
       "purchaseDate": "2025-05",
       "rating": 4.5,
@@ -234,7 +234,8 @@
           "rating": 4,
           "isFavorite": false
         }
-      ]
+      ],
+      "tags": []
     },
     {
       "id": "cd-1796103300086-edoo",
