@@ -1,8 +1,34 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-11-30T16:46:14.956Z",
+  "updatedAt": "2026-12-01T05:35:03.277Z",
   "cds": [
+    {
+      "id": "cd-1796103300086-edoo",
+      "title": "Love Child of the Century (Special Edition)",
+      "artist": "클래지콰이",
+      "releaseDate": "2007-06-07",
+      "purchaseDate": "2025-05",
+      "rating": 4,
+      "review": "",
+      "image": "./images/cd-1796103300086-edoo-13d7366c025b.webp",
+      "tracks": [
+        {
+          "number": "9",
+          "title": "Romeo n Juliet",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "12",
+          "title": "금요일의 Blues",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        }
+      ]
+    },
     {
       "id": "cd-1796057025630-h7kn",
       "title": "Selected Ambient Works, Vol. II",
