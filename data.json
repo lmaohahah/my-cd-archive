@@ -1,8 +1,69 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-12-01T05:40:50.514Z",
+  "updatedAt": "2026-12-01T05:44:11.319Z",
   "cds": [
+    {
+      "id": "cd-1796103848448-y8ck",
+      "title": "Brat and it's the same but there's three more songs so it's not",
+      "artist": "Charli xcx",
+      "releaseDate": "2024-02-01",
+      "purchaseDate": "2025-09",
+      "rating": 4.5,
+      "review": "",
+      "image": "./images/cd-1796103848448-y8ck-36d185917a23.webp",
+      "tracks": [
+        {
+          "number": "2",
+          "title": "Club Classics",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "5",
+          "title": "Talk talk",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "11",
+          "title": "Apple",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "12",
+          "title": "B2b",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "15",
+          "title": "365",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "18",
+          "title": "Spring breakers",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "7",
+          "title": "​",
+          "duration": "",
+          "rating": 4,
+          "isFavorite": false
+        }
+      ]
+    },
     {
       "id": "cd-1796103647283-17as",
       "title": "Souvlaki",
