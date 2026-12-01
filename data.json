@@ -2,8 +2,20 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T11:29:30.493Z",
+  "updatedAt": "2026-12-01T11:30:22.582Z",
   "cds": [
+    {
+      "id": "cd-1796124619628-89vx",
+      "title": "Negro Swan",
+      "artist": "Blood Orange",
+      "releaseDate": "2018-08-24",
+      "purchaseDate": "2026-12",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796124619628-89vx-1e0056d2f4da.webp"
+    },
     {
       "id": "cd-1796124567837-i9ig",
       "title": "Selected Ambient Works 85–92",
