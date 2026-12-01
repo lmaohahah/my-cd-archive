@@ -1,8 +1,19 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-12-01T05:44:11.319Z",
+  "updatedAt": "2026-12-01T05:47:37.271Z",
   "cds": [
+    {
+      "id": "cd-1796104054192-yaxf",
+      "title": "From Shores of Sleep",
+      "artist": "Musée Mécanique",
+      "releaseDate": "2014-08-25",
+      "purchaseDate": "2025-10",
+      "rating": 2.5,
+      "review": "",
+      "image": "./images/cd-1796104054192-yaxf-f50e70bd258b.webp",
+      "tracks": []
+    },
     {
       "id": "cd-1796103848448-y8ck",
       "title": "Brat and it's the same but there's three more songs so it's not",
