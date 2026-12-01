@@ -1,7 +1,7 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "updatedAt": "2026-12-01T05:47:37.271Z",
+  "updatedAt": "2026-12-01T05:49:03.289Z",
   "cds": [
     {
       "id": "cd-1796104054192-yaxf",
@@ -18,7 +18,7 @@
       "id": "cd-1796103848448-y8ck",
       "title": "Brat and it's the same but there's three more songs so it's not",
       "artist": "Charli xcx",
-      "releaseDate": "2024-02-01",
+      "releaseDate": "2024-06-10",
       "purchaseDate": "2025-09",
       "rating": 4.5,
       "review": "",
@@ -62,13 +62,6 @@
         {
           "number": "18",
           "title": "Spring breakers",
-          "duration": "",
-          "rating": 4,
-          "isFavorite": false
-        },
-        {
-          "number": "7",
-          "title": "​",
           "duration": "",
           "rating": 4,
           "isFavorite": false
