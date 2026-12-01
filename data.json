@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-01T16:43:11.629Z",
+  "updatedAt": "2026-12-01T16:43:41.154Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -40,7 +40,9 @@
       "purchaseDate": "2026-11",
       "rating": 4.5,
       "review": "",
-      "tags": [],
+      "tags": [
+        "uk"
+      ],
       "tracks": [],
       "image": "./images/cd-1796124567837-i9ig-b0f5cb1ac15a.webp"
     },
