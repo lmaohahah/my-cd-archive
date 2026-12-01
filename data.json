@@ -2,8 +2,20 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:47:28.411Z",
+  "updatedAt": "2026-12-01T10:49:29.196Z",
   "cds": [
+    {
+      "id": "cd-1796122166615-dwm4",
+      "title": "Loveless",
+      "artist": "my bloody valentine",
+      "releaseDate": "1991-11-04",
+      "purchaseDate": "2026-08",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796122166615-dwm4-10bf6350843f.webp"
+    },
     {
       "id": "cd-1796122045849-eker",
       "title": "Apollo: Atmospheres and Soundtracks",
