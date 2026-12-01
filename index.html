@@ -139,8 +139,12 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
       <label class="text-xs text-muted">발매일<input id="fRelease" type="date" class="inp text-ink"></label>
       <label class="text-xs text-muted">구매 년/월 *<input id="fPurchase" type="month" required class="inp text-ink"></label>
     </div>
-    <label class="block text-xs text-muted">전체 별점 <b id="fRatingVal" class="text-ink">4.5</b>
-      <input id="fRating" type="range" min="0.5" max="5" step="0.5" value="4.5" oninput="fRatingVal.textContent=(+this.value).toFixed(1)" class="w-full accent-ink"></label>
+    <label class="block text-xs text-muted">
+      <span class="flex items-center justify-between">
+        <span>전체 별점 <b id="fRatingVal" class="text-ink">4.5</b></span>
+        <span id="fRatingStars"></span>
+      </span>
+      <input id="fRating" type="range" min="0.5" max="5" step="0.5" value="4.5" oninput="updateRatingUI()" class="w-full accent-ink"></label>
     <textarea id="fReview" rows="2" placeholder="짧은 리뷰" class="inp"></textarea>
     <input id="fTags" class="inp" placeholder="태그 (예: #재즈 #드림팝 #겨울)">
     <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
@@ -325,7 +329,6 @@ async function cutoutCdImage(src){
       const i=(Math.round(py)*S+Math.round(px))*4;
       return id[i+3]<30||(id[i]>225&&id[i+1]>225&&id[i+2]>225);
     };
-    // 중심에서 바깥으로 32방향 스캔 → 처음 밝지 않은 지점의 반지름 중앙값 = 구멍 반지름
     const rs=[];
     for(let k=0;k<32;k++){
       const ang=k*Math.PI/16;
@@ -338,15 +341,14 @@ async function cutoutCdImage(src){
       const med=rs[rs.length>>1];
       if(med>=M*0.10&&med<=M*0.32)holeR=med;
     }
-    const hubOuterR=M*(66/190);          // 점선 끝 반지름과 동일하게 (1번의 r 값과 맞출 것)
-    const HUB_MIN=0.50, HUB_MAX=0.88;    // 반투명 범위 (밝은 부분은 투명하게, 어두운 부분은 진하게)
+    const hubOuterR=M*(66/190);
+    const HUB_MIN=0.50, HUB_MAX=0.88;
     for(let y=0;y<S;y++){
       for(let x=0;x<S;x++){
         const dist=Math.hypot(x-M,y-M);
         if(dist>holeR&&dist<=hubOuterR){
           const idx=(y*S+x)*4;
           const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
-          // 색(RGB)은 원본 사진 그대로 유지, 알파만 낮춤 → 사진이 반투명하게 비쳐 보이는 효과
           const a=HUB_MIN+(HUB_MAX-HUB_MIN)*((255-lum)/255);
           id[idx+3]=Math.round(a*255);
         }
@@ -543,6 +545,11 @@ function goYear(y,el){
   },420);
 }
 function setQuery(v){$('q').value=v;if(view!=='list')showList();else{renderList();scrollTo(0,0)}}
+function toggleTag(t){
+  const cur=$('q').value.trim().toLowerCase();
+  setQuery(cur==='#'+String(t).toLowerCase()?'':'#'+t);
+}
+const isTagActive=t=>$('q').value.trim().toLowerCase()==='#'+String(t).toLowerCase();
 function matches(cd,q){const tk=q.toLowerCase().split(/\s+/).filter(Boolean),tg=tagsOf(cd).map(t=>t.toLowerCase());
   const tx=[cd.title,cd.artist,cd.review,...(cd.tracks||[]).map(t=>t.title),...tg].join(' ').toLowerCase();
   return tk.every(t=>t.startsWith('#')?(t.length>1&&tg.some(x=>x.includes(t.slice(1)))):tx.includes(t))}
@@ -556,7 +563,7 @@ function cardHtml(cd,tagSort){
    <div class="w-40 h-40 sm:w-48 sm:h-48 p-1"><img class="cd-img w-full h-full object-contain" loading="lazy" src="${esc(imgSrc(cd))}" onerror="imgErr(this,'${id}')" alt="${esc(cd.title)}"></div>
    <h3 class="mt-3 text-sm font-bold line-clamp-1 group-hover:underline underline-offset-4">${esc(cd.title)}</h3><p class="text-xs text-muted line-clamp-1">${esc(cd.artist)}</p>
    <p class="text-xs mt-1">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></p>${pl}${tpl}
-   <div class="mt-1.5 flex flex-wrap justify-center gap-1">${tagsOf(cd).map(t=>`<button onclick="event.stopPropagation();setQuery('#${esc(t)}')" class="text-[10px] px-1.5 py-0.5 rounded-full bg-stoneSoft text-muted hover:text-ink">#${esc(t)}</button>`).join('')}</div></article>`;
+   <div class="mt-1.5 flex flex-wrap justify-center gap-1">${tagsOf(cd).map(t=>`<button onclick="event.stopPropagation();toggleTag('${esc(t)}')" class="text-[10px] px-1.5 py-0.5 rounded-full ${isTagActive(t)?'bg-gray-300 text-ink font-bold':'bg-stoneSoft text-muted hover:text-ink'}">#${esc(t)}</button>`).join('')}</div></article>`;
 }
 function rowHtml(cd,idx,tagSort){
   const id=esc(cd.id);
@@ -581,7 +588,7 @@ function itemsHtml(arr,ts){
 function renderList(){
   $('cnt').textContent=`(${cds.length})`;$('homeCnt').textContent=cds.length;
   const q=$('q').value.trim(),sort=$('sort').value,at={};cds.forEach(c=>tagsOf(c).forEach(t=>at[t]=(at[t]||0)+1));
-  $('tagBar').innerHTML=Object.keys(at).sort().map(t=>`<button onclick="setQuery('#${esc(t)}')" class="text-xs px-2.5 py-1 rounded-full border border-hairline bg-white hover:bg-stoneSoft">#${esc(t)} <span class="text-muted">${at[t]}</span></button>`).join('')||'<span class="text-xs text-muted">등록된 태그가 없습니다. 관리자 모드에서 CD 수정 시 #태그를 입력해 보세요.</span>';
+  $('tagBar').innerHTML=Object.keys(at).sort().map(t=>`<button onclick="toggleTag('${esc(t)}')" class="text-xs px-2.5 py-1 rounded-full border ${isTagActive(t)?'bg-gray-300 border-gray-400 text-ink font-bold':'border-hairline bg-white hover:bg-stoneSoft'}">#${esc(t)} <span class="${isTagActive(t)?'text-ink/70':'text-muted'}">${at[t]}</span></button>`).join('')||'<span class="text-xs text-muted">등록된 태그가 없습니다. 관리자 모드에서 CD 수정 시 #태그를 입력해 보세요.</span>';
   let l=cds.filter(c=>!q||matches(c,q));
   const byPurchaseDesc=(a,b)=>(b.purchaseDate||'0').localeCompare(a.purchaseDate||'0');
   const f={'custom':byPurchaseDesc,'purchase-desc':byPurchaseDesc,'purchase-asc':(a,b)=>(a.purchaseDate||'9').localeCompare(b.purchaseDate||'9'),'release-desc':(a,b)=>(b.releaseDate||'0').localeCompare(a.releaseDate||'0'),'release-asc':(a,b)=>(a.releaseDate||'9').localeCompare(b.releaseDate||'9'),'rating':(a,b)=>(+b.rating||0)-(+a.rating||0),'track-rating':(a,b)=>trackAvg(b)-trackAvg(a)||(+b.rating||0)-(+a.rating||0)}[sort];
@@ -618,7 +625,7 @@ function renderDetail(){
    <div class="md:col-span-7"><h3 class="text-xl sm:text-2xl font-bold leading-snug">${esc(cd.title)}</h3>
     <p class="text-sm text-muted mt-1">${esc(cd.artist)} · ${esc(cd.releaseDate||'발매일 미상')}${cd.purchaseDate?' · '+esc(cd.purchaseDate.replace('-','.'))+' 구매':''}</p>
     <p class="mt-2">${stars(cd.rating)} <b>${(+cd.rating||0).toFixed(1)}</b> <span class="text-xs text-muted">/ 5.0</span></p>
-    <div class="mt-2 flex flex-wrap gap-1">${tagsOf(cd).map(t=>`<button onclick="closeDetail();setQuery('#${esc(t)}')" class="text-xs px-2 py-0.5 rounded-full bg-stoneSoft text-muted hover:text-ink">#${esc(t)}</button>`).join('')}</div>
+    <div class="mt-2 flex flex-wrap gap-1">${tagsOf(cd).map(t=>`<button onclick="closeDetail();toggleTag('${esc(t)}')" class="text-xs px-2 py-0.5 rounded-full ${isTagActive(t)?'bg-gray-300 text-ink font-bold':'bg-stoneSoft text-muted hover:text-ink'}">#${esc(t)}</button>`).join('')}</div>
     <h4 class="text-xs font-bold text-muted mt-4 mb-1.5">짧은 리뷰</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.review&&cd.review.trim()?cd.review:'작성된 짧은 리뷰가 없습니다.')}</p></div></div>
    <div class="flex items-center justify-between mt-7 pb-3"><div><b class="text-sm">추천곡</b> <span class="text-xs text-muted">${tr.length}곡</span></div>
     <label class="text-xs text-muted">트랙 정렬: <select onchange="setDetailSort(this.value)" class="px-2 py-1 text-xs bg-paper border border-hairline rounded-lg text-ink">${[['number','트랙번호순 (기본)'],['rating-desc','별점 높은순'],['rating-asc','별점 낮은순']].map(([v,l])=>`<option value="${v}" ${detailSort===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
@@ -645,11 +652,16 @@ function restore(e){const f=e.target.files[0];e.target.value='';if(!f)return;con
 /* ===== 폼 ===== */
 function compBanner(before,after,fmt){const el=$('compInfo');if(after<=0)return;el.textContent=before>0?`원본 ${bytesFmt(before)} → ${bytesFmt(after)} 자동 압축 완료 (${fmt}${before>after?` · ${Math.round((1-after/before)*100)}% 절감`:''}${pixel?' · 픽셀화 적용':''})`:`변환 완료: ${bytesFmt(after)} (${fmt}${pixel?' · 픽셀화 적용':''})`;el.classList.remove('hidden')}
 function pixUI(){const b=$('pixBtn');b.className='btn'+(pixel?' btn-dark':'');b.textContent=pixel?'픽셀화 ON':'픽셀화'}
+function updateRatingUI(){
+  const v=+$('fRating').value||0;
+  $('fRatingVal').textContent=v.toFixed(1);
+  $('fRatingStars').innerHTML=stars(v);
+}
 function openForm(id){
   if(!admin)return;const cd=id&&cds.find(c=>c.id===id);rawBytes=0;pixel=false;pixUI();$('fCircle').checked=false;$('compInfo').classList.add('hidden');$('bulkBox').classList.add('hidden');
   $('formTitle').textContent=cd?'CD 정보 및 추천곡 수정':'새 CD 등록';$('fId').value=cd?cd.id:'';
   $('fTitle').value=cd?cd.title:'';$('fArtist').value=cd?cd.artist:'';$('fRelease').value=cd?cd.releaseDate||'':new Date().toISOString().slice(0,10);
-  $('fPurchase').value=cd?cd.purchaseDate||'':new Date().toISOString().slice(0,7);$('fRating').value=cd?cd.rating:4.5;$('fRatingVal').textContent=(+$('fRating').value).toFixed(1);
+  $('fPurchase').value=cd?cd.purchaseDate||'':new Date().toISOString().slice(0,7);$('fRating').value=cd?cd.rating:4.5;updateRatingUI();
   $('fReview').value=cd?cd.review||'':'';$('fTags').value=cd?tagsOf(cd).map(t=>'#'+t).join(' '):'';
   const fi=$('fImg');fi.dataset.tried='[]';
   if(cd){baseImg=cached(cd.id,cd.image)||imgSrc(cd);fi.onerror=()=>imgErr(fi,cd.id);fi.src=imgSrc(cd);
