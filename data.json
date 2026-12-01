@@ -1,9 +1,21 @@
 {
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
-  "wheelImage": "./images/wheel-cd-ee776cf0e670.png",
-  "updatedAt": "2026-12-01T11:14:48.509Z",
+  "wheelImage": "./images/wheel-cd-351e48994e1e.png",
+  "updatedAt": "2026-12-01T11:29:30.493Z",
   "cds": [
+    {
+      "id": "cd-1796124567837-i9ig",
+      "title": "Selected Ambient Works 85–92",
+      "artist": "Aphex Twin",
+      "releaseDate": "1992-11-09",
+      "purchaseDate": "2026-11",
+      "rating": 4.5,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796124567837-i9ig-b0f5cb1ac15a.webp"
+    },
     {
       "id": "cd-1796122415425-psk4",
       "title": "Nowhere",
