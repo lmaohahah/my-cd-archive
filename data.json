@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-01T16:38:08.799Z",
+  "updatedAt": "2026-12-01T16:38:35.387Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -51,6 +51,7 @@
       "rating": 4.5,
       "review": "",
       "tags": [
+        "uk",
         "shoegazing"
       ],
       "tracks": [],
