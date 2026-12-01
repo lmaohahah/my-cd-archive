@@ -2,7 +2,7 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:42:31.666Z",
+  "updatedAt": "2026-12-01T10:43:01.144Z",
   "cds": [
     {
       "id": "cd-1796121749071-bry5",
@@ -10,7 +10,7 @@
       "artist": "Mort Garson",
       "releaseDate": "1976-09-03",
       "purchaseDate": "2026-01",
-      "rating": 4.5,
+      "rating": 4,
       "review": "",
       "tags": [],
       "tracks": [],
