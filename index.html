@@ -319,32 +319,34 @@ async function cutoutCdImage(src){
   ctx.restore();
 
   let holeR=M*0.20;
+  const HUB_ALPHA=0.28;            // 허브 링 반투명도 (0.2 더 투명 ~ 0.4 더 진함)
   try{
     const imgData=ctx.getImageData(0,0,S,S),id=imgData.data;
-    const isHolePx=(px,py)=>{
-      const idx=(Math.round(py)*S+Math.round(px))*4;
-      return id[idx+3]<30||(id[idx]>243&&id[idx+1]>243&&id[idx+2]>243);
+    const isLight=(px,py)=>{
+      const i=(Math.round(py)*S+Math.round(px))*4;
+      return id[i+3]<30||(id[i]>225&&id[i+1]>225&&id[i+2]>225);
     };
-    if(isHolePx(M,M)){
-      let sumR=0,cnt=0;
-      for(let k=0;k<16;k++){
-        const ang=k*Math.PI/8;
-        for(let r=10;r<M*0.36;r++){
-          if(!isHolePx(M+r*Math.cos(ang),M+r*Math.sin(ang))){sumR+=r;cnt++;break}
-        }
+    // 중심에서 바깥으로 32방향 스캔 → 처음 밝지 않은 지점의 반지름 중앙값 = 구멍 반지름
+    const rs=[];
+    for(let k=0;k<32;k++){
+      const ang=k*Math.PI/16;
+      for(let r=6;r<M*0.36;r++){
+        if(!isLight(M+r*Math.cos(ang),M+r*Math.sin(ang))){rs.push(r);break}
       }
-      if(cnt>=8){const avg=sumR/cnt;if(avg>=M*0.14&&avg<=M*0.30)holeR=avg}
+    }
+    if(rs.length>=16){
+      rs.sort((a,b)=>a-b);
+      const med=rs[rs.length>>1];
+      if(med>=M*0.10&&med<=M*0.32)holeR=med;
     }
     const hubOuterR=M*0.40;
     for(let y=0;y<S;y++){
       for(let x=0;x<S;x++){
         const dist=Math.hypot(x-M,y-M);
-        if(dist>holeR&&dist<=hubOuterR){
+        if(dist<=hubOuterR){
           const idx=(y*S+x)*4;
-          const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
-          const a=Math.max(0.38,Math.min(0.68,(255-lum)/72));
-          id[idx]=198;id[idx+1]=202;id[idx+2]=210;
-          id[idx+3]=Math.round(a*255);
+          id[idx]=205;id[idx+1]=209;id[idx+2]=217;       // 원본 무늬/고리선 무시, 균일한 색
+          id[idx+3]=Math.round(HUB_ALPHA*255);           // 밝기와 무관한 일정한 투명도
         }
       }
     }
@@ -461,7 +463,7 @@ function renderWheel(){
   const g={};cds.forEach(c=>{const y=yearOf(c);g[y]=(g[y]||0)+1});const ys=sortYears(Object.keys(g)),svg=$('wheel');
   if(!ys.length){svg.innerHTML='<text x="200" y="205" text-anchor="middle" fill="#8e8e93" font-size="14">등록된 CD가 없습니다</text>';return}
   let an=ys.map(y=>Math.max(22,g[y]/cds.length*360));const sum=an.reduce((a,b)=>a+b,0);an=an.map(a=>a/sum*360);
-  const R=190,r=76,rMid=55,rHole=38;
+  const R=190,r=76,rHole=38;
 
   const fallbackDefs=`<defs>
     <clipPath id="cdDataClip"><path d="${wedge(R,r,0,359.99)}"/></clipPath>
@@ -480,9 +482,8 @@ function renderWheel(){
   </defs>`;
 
   const innerHubRing=`<g pointer-events="none">
-    <path d="${wedge(r,rHole,0,359.99)}" fill="${wheelDataUrl?'rgba(218,222,230,.22)':'url(#hubFrost)'}"/>
+    <path d="${wedge(r,rHole,0,359.99)}" fill="${wheelDataUrl?'none':'url(#hubFrost)'}"/>
     <circle cx="200" cy="200" r="${r}" fill="none" stroke="#8b909b" stroke-opacity=".58" stroke-width="1.2"/>
-    <circle cx="200" cy="200" r="${rMid}" fill="none" stroke="#8b909b" stroke-opacity=".42" stroke-width="1.1"/>
   </g>`;
 
   const discLayer=wheelDataUrl
