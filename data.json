@@ -2,8 +2,44 @@
   "archiveTitle": "MY CD ARCHIVE",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-351e48994e1e.png",
-  "updatedAt": "2026-12-01T10:14:02.876Z",
+  "updatedAt": "2026-12-01T10:31:07.941Z",
   "cds": [
+    {
+      "id": "cd-1796121021152-6xss",
+      "title": "Harry Styles (LP)",
+      "artist": "Harry Styles",
+      "releaseDate": "2017-05-12",
+      "purchaseDate": "2025-11",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796121021152-6xss-35f3bf824715.webp"
+    },
+    {
+      "id": "cd-1796120954557-n9qf",
+      "title": "Once Again",
+      "artist": "John Legend",
+      "releaseDate": "2006-10-24",
+      "purchaseDate": "2025-12",
+      "rating": 3,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796120954557-n9qf-562fd23c5960.webp"
+    },
+    {
+      "id": "cd-1796120849408-amor",
+      "title": "Pygmalion",
+      "artist": "Slowdive",
+      "releaseDate": "1995-02-06",
+      "purchaseDate": "2025-12",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "tracks": [],
+      "image": "./images/cd-1796120849408-amor-3fece6dac5a2.webp"
+    },
     {
       "id": "cd-1796104054192-yaxf",
       "title": "From Shores of Sleep",
