@@ -83,10 +83,19 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
       <button id="vmYearly" onclick="setShelfMode('yearly')" class="px-3 py-1.5 rounded-full text-xs">연도별</button>
       <button id="vmAll" onclick="setShelfMode('all')" class="px-3 py-1.5 rounded-full text-xs">전체</button>
     </div>
+    <div class="inline-flex p-0.5 rounded-full bg-white border border-hairline shrink-0">
+      <button id="lmGrid" onclick="setLayout('grid')" class="px-3 py-1.5 rounded-full text-xs">그림형</button>
+      <button id="lmList" onclick="setLayout('list')" class="px-3 py-1.5 rounded-full text-xs">리스트형</button>
+    </div>
     <input id="q" type="search" placeholder="앨범명, 아티스트, 곡명, 리뷰, #태그 검색..." oninput="renderList()" class="inp flex-1 min-w-[220px] !rounded-full !text-sm !px-4">
     <select id="sort" onchange="renderList()" class="inp !w-auto !rounded-full">
-      <option value="custom">기본 등록순</option><option value="purchase-desc">구매일 최신순</option><option value="purchase-asc">구매일 오래된순</option>
-      <option value="release-desc">발매일 최신순</option><option value="release-asc">발매일 오래된순</option><option value="rating">별점 높은순</option>
+      <option value="custom">기본 등록순 (구매일 최신순)</option>
+      <option value="purchase-desc">구매일 최신순</option>
+      <option value="purchase-asc">구매일 오래된순</option>
+      <option value="release-desc">발매일 최신순</option>
+      <option value="release-asc">발매일 오래된순</option>
+      <option value="rating">별점 높은순</option>
+      <option value="track-rating">추천곡 평점 높은순</option>
     </select>
   </div>
   <div id="tagBar" class="flex flex-wrap gap-1.5 pb-6 border-b border-hairline"></div>
@@ -128,7 +137,7 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <input id="fTitle" required placeholder="앨범명 *" class="inp"><input id="fArtist" required placeholder="아티스트 *" class="inp">
       <label class="text-xs text-muted">발매일<input id="fRelease" type="date" class="inp text-ink"></label>
-      <label class="text-xs text-muted">구매 년/월<input id="fPurchase" type="month" class="inp text-ink"></label>
+      <label class="text-xs text-muted">구매 년/월 *<input id="fPurchase" type="month" required class="inp text-ink"></label>
     </div>
     <label class="block text-xs text-muted">전체 별점 <b id="fRatingVal" class="text-ink">4.5</b>
       <input id="fRating" type="range" min="0.5" max="5" step="0.5" value="4.5" oninput="fRatingVal.textContent=(+this.value).toFixed(1)" class="w-full accent-ink"></label>
@@ -217,7 +226,7 @@ const DEFAULT_HASH='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c8
 const DB={open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('my_cd_archive_db_v1',1);r.onupgradeneeded=e=>e.target.result.createObjectStore('kv');r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error)}))},
  async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res()})}catch{return}},
  async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
-let shelfMode='yearly',cds=[],imgCache={},wheelImg='',wheelDataUrl='',admin=false,view='home',tracksState=[],baseImg='',pixel=false,rawBytes=0,detailId=null,detailSort='number',pushing=false,commitSha='';
+let shelfMode='yearly',layoutMode='grid',cds=[],imgCache={},wheelImg='',wheelDataUrl='',admin=false,view='home',tracksState=[],baseImg='',pixel=false,rawBytes=0,detailId=null,detailSort='number',pushing=false,commitSha='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -309,7 +318,6 @@ async function cutoutCdImage(src){
   ctx.drawImage(img,cx-side/2,cy-side/2,side,side,0,0,S,S);
   ctx.restore();
 
-  // 가운데 흰색 구멍 반지름 감지 & 점선 끝나는 지점(r = 0.40*M)까지의 안쪽 허브 링을 반투명 폴리카보네이트 질감으로 변환
   let holeR=M*0.20;
   try{
     const imgData=ctx.getImageData(0,0,S,S),id=imgData.data;
@@ -334,7 +342,6 @@ async function cutoutCdImage(src){
         if(dist>holeR&&dist<=hubOuterR){
           const idx=(y*S+x)*4;
           const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
-          // 흰 배경 위에 합성된 반투명 회색 링을 실제 반투명 알파 채널로 복원
           const a=Math.max(0.38,Math.min(0.68,(255-lum)/72));
           id[idx]=198;id[idx+1]=202;id[idx+2]=210;
           id[idx+3]=Math.round(a*255);
@@ -419,6 +426,10 @@ function samples(){return[
 const yearOf=cd=>(String(cd.purchaseDate||'').match(/^(\d{4})/)||[])[1]||'연도 미상';
 const tagsOf=cd=>Array.isArray(cd.tags)?cd.tags:[];
 const parseTags=s=>[...new Set(String(s||'').split(/[\s,]+/).map(t=>t.replace(/^#+/,'').trim()).filter(Boolean))];
+function trackAvg(cd){
+  const r=(cd.tracks||[]).map(t=>+t.rating||0).filter(v=>v>0);
+  return r.length?r.reduce((a,b)=>a+b,0)/r.length:0;
+}
 function stars(r,cls=''){r=Math.max(0,Math.min(5,+r||0));let h='';
   for(let i=1;i<=5;i++){const f=r>=i?100:r>=i-.5?50:0;
     h+=`<span class="star"><span class="star-bg">★</span><span class="star-fg" style="width:${f}%">★</span></span>`}
@@ -519,6 +530,7 @@ function setNav(){const on='bg-ink text-white font-bold';$('navHome').className=
 function showHome(){view='home';$('homeView').classList.remove('hidden');$('listView').classList.add('hidden');setNav();scrollTo(0,0)}
 function showList(){view='list';$('homeView').classList.add('hidden');$('listView').classList.remove('hidden');setNav();renderList();scrollTo(0,0)}
 function setShelfMode(m){shelfMode=m==='all'?'all':'yearly';renderList()}
+function setLayout(m){layoutMode=m==='list'?'list':'grid';renderList()}
 function goYear(y,el){
   if(el)el.classList.add('is-pressed');
   setTimeout(()=>{
@@ -532,28 +544,54 @@ function matches(cd,q){const tk=q.toLowerCase().split(/\s+/).filter(Boolean),tg=
   const tx=[cd.title,cd.artist,cd.review,...(cd.tracks||[]).map(t=>t.title),...tg].join(' ').toLowerCase();
   return tk.every(t=>t.startsWith('#')?(t.length>1&&tg.some(x=>x.includes(t.slice(1)))):tx.includes(t))}
 function cardHtml(cd,tagSort){
-  const id=esc(cd.id),pl=(tagSort==='p')&&cd.purchaseDate?`<p class="text-[11px] text-muted mt-1">${esc(cd.purchaseDate.replace('-','.'))} 구매</p>`:(tagSort==='r'&&cd.releaseDate?`<p class="text-[11px] text-muted mt-1">${esc(cd.releaseDate)} 발매</p>`:'');
+  const id=esc(cd.id);
+  const pl=(cd.purchaseDate?`<p class="text-[11px] text-muted mt-1">${esc(cd.purchaseDate.replace('-','.'))} 구매</p>`:'')
+    +(tagSort==='r'&&cd.releaseDate?`<p class="text-[11px] text-muted">${esc(cd.releaseDate)} 발매</p>`:'');
+  const tpl=(tagSort==='t')?`<p class="text-[11px] text-muted mt-1">추천곡 평균 ★ ${trackAvg(cd).toFixed(2)}</p>`:'';
   return`<article onclick="openDetail('${id}')" class="cd-card relative flex flex-col items-center text-center cursor-pointer select-none group">
    ${admin?`<button onclick="event.stopPropagation();openForm('${id}')" class="absolute top-0 right-0 z-10 btn !py-1 shadow-sm">수정</button>`:''}
    <div class="w-40 h-40 sm:w-48 sm:h-48 p-1"><img class="cd-img w-full h-full object-contain" loading="lazy" src="${esc(imgSrc(cd))}" onerror="imgErr(this,'${id}')" alt="${esc(cd.title)}"></div>
    <h3 class="mt-3 text-sm font-bold line-clamp-1 group-hover:underline underline-offset-4">${esc(cd.title)}</h3><p class="text-xs text-muted line-clamp-1">${esc(cd.artist)}</p>
-   <p class="text-xs mt-1">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></p>${pl}
+   <p class="text-xs mt-1">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></p>${pl}${tpl}
    <div class="mt-1.5 flex flex-wrap justify-center gap-1">${tagsOf(cd).map(t=>`<button onclick="event.stopPropagation();setQuery('#${esc(t)}')" class="text-[10px] px-1.5 py-0.5 rounded-full bg-stoneSoft text-muted hover:text-ink">#${esc(t)}</button>`).join('')}</div></article>`;
+}
+function rowHtml(cd,idx,tagSort){
+  const id=esc(cd.id);
+  const tpl=(tagSort==='t')?`<span class="text-[11px] text-muted shrink-0">추천곡 ★ ${trackAvg(cd).toFixed(2)}</span>`:'';
+  const rel=(tagSort==='r'&&cd.releaseDate)?`<span class="hidden md:block text-[11px] text-muted shrink-0">${esc(cd.releaseDate)} 발매</span>`:'';
+  return `<article onclick="openDetail('${id}')" class="flex items-center gap-3 py-2.5 px-2 border-b border-hairline cursor-pointer hover:bg-stoneSoft text-sm">
+    <span class="w-8 text-right text-xs text-muted tabular-nums shrink-0">${idx}</span>
+    <div class="min-w-0 flex-1">
+      <b class="block truncate">${esc(cd.title)}</b>
+      <span class="block text-xs text-muted truncate">${esc(cd.artist)}</span>
+    </div>
+    ${rel}${tpl}
+    <span class="text-xs text-muted shrink-0 tabular-nums">${esc((cd.purchaseDate||'').replace('-','.'))}</span>
+    <span class="shrink-0 text-xs">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></span>
+    ${admin?`<button onclick="event.stopPropagation();openForm('${id}')" class="btn !py-1 shrink-0">수정</button>`:''}
+  </article>`;
+}
+function itemsHtml(arr,ts){
+  if(layoutMode==='list')return `<div class="border-t border-hairline">${arr.map((c,i)=>rowHtml(c,i+1,ts)).join('')}</div>`;
+  return `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">${arr.map(c=>cardHtml(c,ts)).join('')}</div>`;
 }
 function renderList(){
   $('cnt').textContent=`(${cds.length})`;$('homeCnt').textContent=cds.length;
   const q=$('q').value.trim(),sort=$('sort').value,at={};cds.forEach(c=>tagsOf(c).forEach(t=>at[t]=(at[t]||0)+1));
   $('tagBar').innerHTML=Object.keys(at).sort().map(t=>`<button onclick="setQuery('#${esc(t)}')" class="text-xs px-2.5 py-1 rounded-full border border-hairline bg-white hover:bg-stoneSoft">#${esc(t)} <span class="text-muted">${at[t]}</span></button>`).join('')||'<span class="text-xs text-muted">등록된 태그가 없습니다. 관리자 모드에서 CD 수정 시 #태그를 입력해 보세요.</span>';
   let l=cds.filter(c=>!q||matches(c,q));
-  const f={'purchase-desc':(a,b)=>(b.purchaseDate||'0').localeCompare(a.purchaseDate||'0'),'purchase-asc':(a,b)=>(a.purchaseDate||'9').localeCompare(b.purchaseDate||'9'),'release-desc':(a,b)=>(b.releaseDate||'0').localeCompare(a.releaseDate||'0'),'release-asc':(a,b)=>(a.releaseDate||'9').localeCompare(b.releaseDate||'9'),'rating':(a,b)=>(+b.rating||0)-(+a.rating||0)}[sort];
+  const byPurchaseDesc=(a,b)=>(b.purchaseDate||'0').localeCompare(a.purchaseDate||'0');
+  const f={'custom':byPurchaseDesc,'purchase-desc':byPurchaseDesc,'purchase-asc':(a,b)=>(a.purchaseDate||'9').localeCompare(b.purchaseDate||'9'),'release-desc':(a,b)=>(b.releaseDate||'0').localeCompare(a.releaseDate||'0'),'release-asc':(a,b)=>(a.releaseDate||'9').localeCompare(b.releaseDate||'9'),'rating':(a,b)=>(+b.rating||0)-(+a.rating||0),'track-rating':(a,b)=>trackAvg(b)-trackAvg(a)||(+b.rating||0)-(+a.rating||0)}[sort];
   l=[...l];if(f)l.sort(f);$('empty').classList.toggle('hidden',l.length>0);
   const vy=$('vmYearly'),va=$('vmAll'),on='px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white',off='px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink';
   vy.className=shelfMode==='yearly'?on:off;va.className=shelfMode==='all'?on:off;
-  const ts=sort.startsWith('purchase')?'p':sort.startsWith('release')?'r':'',m=new Map();l.forEach(c=>{const y=yearOf(c);if(!m.has(y))m.set(y,[]);m.get(y).push(c)});
+  $('lmGrid').className=layoutMode==='grid'?on:off;$('lmList').className=layoutMode==='list'?on:off;
+  const ts=sort.startsWith('release')?'r':sort==='track-rating'?'t':'';
+  const m=new Map();l.forEach(c=>{const y=yearOf(c);if(!m.has(y))m.set(y,[]);m.get(y).push(c)});
   const ks=sortYears([...m.keys()],sort==='purchase-asc'||sort==='release-asc');
-  if(shelfMode==='all'){$('listBox').innerHTML=`<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">${l.map(c=>cardHtml(c,ts)).join('')}</div>`;return}
+  if(shelfMode==='all'){$('listBox').innerHTML=itemsHtml(l,ts);return}
   $('listBox').innerHTML=ks.map(y=>`<section id="year-${esc(y)}" class="year-sec mb-14"><div class="flex items-baseline gap-2 mb-8 pb-2 border-b border-hairline"><h3 class="text-xl font-bold tabular-nums">${esc(y)}</h3><span class="text-xs text-muted">${m.get(y).length}개</span></div>
-   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">${m.get(y).map(c=>cardHtml(c,ts)).join('')}</div></section>`).join('');
+   ${itemsHtml(m.get(y),ts)}</section>`).join('');
 }
 function refresh(){renderWheel();renderList()}
 
@@ -655,7 +693,9 @@ function bulkApply(replace){
     let dur='';const d=c.match(/(?:[\-\–\—\|\t]\s*|\s+)(\d{1,2}:\d{2})$/);if(d){dur=d[1];c=c.slice(0,d.index).trim()}return{number:num,title:c||line,duration:dur,rating:4,isFavorite:false}});
   tracksState=replace?arr:[...tracksState,...arr];$('bulkBox').classList.add('hidden');$('bulkText').value='';renderTracks();toast(`${arr.length}개의 트랙이 목록에 반영되었습니다.`)}
 async function saveForm(e){
-  e.preventDefault();if(!admin)return;const id=$('fId').value,url=$('fUrl').value.trim(),prev=$('fImg').src;
+  e.preventDefault();if(!admin)return;
+  if(!$('fPurchase').value){toast('구매 년/월을 입력해 주세요.','err');return}
+  const id=$('fId').value,url=$('fUrl').value.trim(),prev=$('fImg').src;
   const d={title:$('fTitle').value.trim(),artist:$('fArtist').value.trim(),releaseDate:$('fRelease').value,purchaseDate:$('fPurchase').value,rating:parseFloat($('fRating').value)||0,review:$('fReview').value.trim(),tags:parseTags($('fTags').value),
    tracks:tracksState.filter(t=>t.title&&t.title.trim()).map((t,i)=>({number:normNo(t.number,i),title:t.title.trim(),duration:(t.duration||'').trim(),rating:+t.rating||0,isFavorite:!!t.isFavorite}))};
   if(id){const i=cds.findIndex(c=>c.id===id);if(i<0)return;let img=cds[i].image;if(url){img=url;delete imgCache[id]}else if(prev.startsWith('data:image/'))img=prev;cds[i]={...cds[i],...d,image:img};toast('CD 정보가 수정되었습니다.')}
