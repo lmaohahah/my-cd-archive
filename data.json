@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T13:34:56.281Z",
+  "updatedAt": "2026-12-02T13:35:35.870Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -203,7 +203,29 @@
         "uk",
         "shoegazing"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "only shallow",
+          "duration": "4:17",
+          "rating": 4.5,
+          "isFavorite": false
+        },
+        {
+          "number": "5",
+          "title": "when you sleep",
+          "duration": "4:12",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "11",
+          "title": "soon",
+          "duration": "6:58",
+          "rating": 5,
+          "isFavorite": false
+        }
+      ],
       "image": "./images/cd-1796122166615-dwm4-10bf6350843f.webp"
     },
     {
