@@ -160,7 +160,7 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
     <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
       <div class="flex flex-wrap justify-between items-center gap-2">
         <div><b class="text-xs">추천곡 및 트랙번호 / 별점 관리</b><p class="text-[11px] text-muted">트랙번호는 3, 7처럼 입력하고, 멀티 디스크는 1-1, 2-3 형식으로 입력하면 DISC 1, DISC 2로 구분됩니다.</p></div>
-        <div class="flex gap-1.5"><button type="button" onclick="$('bulkBox').classList.toggle('hidden')" class="btn">여러 트랙 한 번에 붙여넣기</button><button type="button" onclick="addTrack()" class="btn btn-dark">+ 트랙 추가</button></div>
+        <div class="flex flex-wrap gap-1.5"><button type="button" onclick="openAlbumSearch()" class="btn btn-dark">앨범 검색해서 불러오기</button><button type="button" onclick="clearUnrated()" class="btn" title="별점 없음인 곡을 모두 삭제">별점 없는 곡 지우기</button><button type="button" onclick="$('bulkBox').classList.toggle('hidden')" class="btn">여러 트랙 한 번에 붙여넣기</button><button type="button" onclick="addTrack()" class="btn">+ 트랙 추가</button></div>
       </div>
       <div id="bulkBox" class="hidden p-3 rounded-xl bg-paper border border-hairline space-y-2">
         <p class="text-[11px] text-muted">한 줄에 한 곡씩. 예: 1-1. She Looked Like Me! - 3:13</p>
@@ -171,6 +171,53 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
     </div>
     <div class="flex justify-end gap-2 pt-2 border-t border-hairline"><button type="button" onclick="closeModal('formModal')" class="btn">취소</button><button class="btn btn-dark !px-5 !py-2">저장하기</button></div>
   </form>
+</div>
+
+<!-- 앨범 검색 -->
+<div id="albumModal" class="modal fixed inset-0 z-[55] items-center justify-center p-4 bg-ink/45 backdrop-blur-sm" onclick="if(event.target===this)closeModal('albumModal')">
+  <div class="bg-paper rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 space-y-3 text-sm">
+    <div class="flex justify-between items-center"><h3 class="font-bold">앨범 검색해서 트랙 불러오기</h3><button type="button" onclick="closeModal('albumModal')" class="text-muted text-xl leading-none">✕</button></div>
+
+    <div id="asStep1" class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="asT" class="inp" placeholder="앨범명" onkeydown="if(event.key==='Enter')asSearch('auto')">
+        <input id="asA" class="inp" placeholder="아티스트" onkeydown="if(event.key==='Enter')asSearch('auto')">
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="asSearch('auto')" class="btn btn-dark">검색 (iTunes → 없으면 MusicBrainz)</button>
+        <button type="button" onclick="asSearch('itunes')" class="btn">iTunes만</button>
+        <button type="button" onclick="asSearch('mb')" class="btn">MusicBrainz만</button>
+      </div>
+      <p id="asMsg" class="text-xs text-muted"></p>
+      <div id="asResults" class="space-y-1.5"></div>
+    </div>
+
+    <div id="asStep2" class="hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <b id="asSum" class="text-sm truncate"></b>
+        <button type="button" onclick="asBack()" class="btn shrink-0">← 다른 앨범 선택</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="asCnt" class="text-xs text-muted"></span>
+        <div class="flex gap-1.5"><button type="button" onclick="asAll(true)" class="btn">전체 선택</button><button type="button" onclick="asAll(false)" class="btn">전체 해제</button></div>
+      </div>
+      <div id="asList" class="max-h-72 overflow-y-auto rounded-2xl border border-hairline bg-white"></div>
+      <div class="p-3 rounded-2xl bg-white border border-hairline space-y-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <label class="flex items-center gap-1.5"><input type="radio" name="asMode" value="replace" checked> 기존 트랙 덮어쓰기</label>
+          <label class="flex items-center gap-1.5"><input type="radio" name="asMode" value="append"> 기존 트랙에 이어서 추가</label>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <label class="flex items-center gap-1.5"><input id="asDate" type="checkbox"> 발매일도 채우기</label>
+          <label class="flex items-center gap-1.5"><input id="asCover" type="checkbox"> 커버도 채우기 (원형 CD로 자르기)</label>
+        </div>
+        <label class="flex items-center gap-2">불러온 곡 기본 별점
+          <select id="asRate" class="px-2 py-1 bg-white border border-hairline rounded-lg"><option value="0" selected>별점 없음</option><option value="4">★ 4.0</option><option value="4.5">★ 4.5</option><option value="5">★ 5.0</option></select>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('albumModal')" class="btn">취소</button><button type="button" onclick="asApply()" class="btn btn-dark !px-5">선택한 곡 가져오기</button></div>
+    </div>
+  </div>
 </div>
 
 <!-- 비밀번호 -->
@@ -728,6 +775,143 @@ async function saveForm(e){
   await save();closeModal('formModal');refresh();await push({silent:true});
 }
 
+/* ===== 앨범 검색 (iTunes + MusicBrainz) ===== */
+let albumRes=[],albumSel=null,albumTracks=[],asTok=0;
+const fmtMs=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function jsonp(url,ms=8000){return new Promise((res,rej)=>{
+  const cb='_it'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');
+  const cleanup=()=>{clearTimeout(t);delete window[cb];s.remove()};
+  const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},ms);
+  window[cb]=d=>{cleanup();res(d)};
+  s.onerror=()=>{cleanup();rej(new Error('jsonp'))};
+  s.src=url+'&callback='+cb;document.head.appendChild(s)})}
+async function itunes(url){
+  try{const r=await fetchTimeout(url,{},8000);if(r.ok)return await r.json()}catch{}
+  return await jsonp(url);
+}
+
+async function searchItunes(term){
+  for(const cc of['kr','us']){
+    const j=await itunes(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&country=${cc}&limit=10`);
+    const out=(j.results||[]).filter(a=>a.collectionId).map(a=>({src:'itunes',id:String(a.collectionId),cc,
+      title:a.collectionName,artist:a.artistName,year:(a.releaseDate||'').slice(0,4),date:(a.releaseDate||'').slice(0,10),
+      trackCount:a.trackCount,thumb:a.artworkUrl100||'',cover:(a.artworkUrl100||'').replace(/\/\d+x\d+bb/,'/600x600bb')}));
+    if(out.length)return out;
+  }
+  return[];
+}
+async function tracksItunes(a){
+  const j=await itunes(`https://itunes.apple.com/lookup?id=${a.id}&entity=song&country=${a.cc}&limit=200`);
+  const s=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName);
+  const multi=s.some(x=>(x.discNumber||1)>1);
+  s.sort((x,y)=>(x.discNumber||1)-(y.discNumber||1)||(x.trackNumber||0)-(y.trackNumber||0));
+  return s.map(x=>({number:multi?`${x.discNumber||1}-${x.trackNumber}`:String(x.trackNumber),title:x.trackName,duration:x.trackTimeMillis?fmtMs(x.trackTimeMillis):''}));
+}
+
+async function searchMb(t,a){
+  const q=[t&&`release:"${t.replace(/"/g,'')}"`,a&&`artist:"${a.replace(/"/g,'')}"`].filter(Boolean).join(' AND ');
+  const r=await fetchTimeout(`https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(q)}&fmt=json&limit=12`,{},12000);
+  if(!r.ok)throw new Error('MusicBrainz HTTP '+r.status);
+  const j=await r.json();
+  return(j.releases||[]).map(x=>({src:'mb',id:x.id,
+    title:x.title+(x.disambiguation?` (${x.disambiguation})`:''),
+    artist:(x['artist-credit']||[]).map(c=>(c.name||'')+(c.joinphrase||'')).join(''),
+    year:(x.date||'').slice(0,4),date:x.date||'',trackCount:x['track-count'],country:x.country||'',
+    thumb:`https://coverartarchive.org/release/${x.id}/front-250`,cover:`https://coverartarchive.org/release/${x.id}/front-500`}));
+}
+async function tracksMb(a){
+  const r=await fetchTimeout(`https://musicbrainz.org/ws/2/release/${a.id}?inc=recordings&fmt=json`,{},12000);
+  if(!r.ok)throw new Error('MusicBrainz HTTP '+r.status);
+  const j=await r.json(),media=j.media||[],multi=media.length>1,out=[];
+  media.forEach((m,mi)=>(m.tracks||[]).forEach((t,ti)=>{const n=t.position||ti+1;
+    out.push({number:multi?`${m.position||mi+1}-${n}`:String(n),title:t.title,duration:t.length?fmtMs(t.length):''})}));
+  return out;
+}
+
+function openAlbumSearch(){
+  if(!admin)return;
+  $('asT').value=$('fTitle').value.trim().replace(/\s*[\(\[][^\)\]]*[\)\]]\s*$/,'');
+  $('asA').value=$('fArtist').value.trim();
+  $('asStep1').classList.remove('hidden');$('asStep2').classList.add('hidden');
+  $('asResults').innerHTML='';$('asMsg').textContent='';albumRes=[];
+  $('asDate').checked=false;$('asCover').checked=false;
+  openModal('albumModal');
+  if($('asT').value||$('asA').value)asSearch('auto');else setTimeout(()=>$('asT').focus(),60);
+}
+function asRenderResults(list){
+  $('asResults').innerHTML=list.map((a,i)=>`<button type="button" onclick="asPick(${i})" class="w-full flex items-center gap-3 p-2 rounded-xl bg-white border border-hairline hover:bg-stoneSoft text-left">
+    <img src="${esc(a.thumb)}" loading="lazy" onerror="this.style.visibility='hidden'" class="w-12 h-12 rounded-lg object-cover bg-stoneSoft shrink-0">
+    <span class="min-w-0 flex-1"><b class="block truncate text-sm">${esc(a.title)}</b><span class="block truncate text-xs text-muted">${esc(a.artist)} · ${esc(a.year||'연도 미상')}${a.trackCount?` · ${a.trackCount}곡`:''}${a.country?' · '+esc(a.country):''}</span></span>
+    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-stoneSoft text-muted shrink-0">${a.src==='itunes'?'iTunes':'MusicBrainz'}</span></button>`).join('');
+}
+async function asSearch(mode='auto'){
+  const t=$('asT').value.trim(),a=$('asA').value.trim();
+  if(!t&&!a)return toast('앨범명이나 아티스트를 입력해 주세요.','err');
+  const tok=++asTok,msg=$('asMsg'),errs=[];$('asResults').innerHTML='';
+  const run=async src=>{msg.textContent=(src==='itunes'?'iTunes':'MusicBrainz')+'에서 검색 중...';
+    try{return src==='itunes'?await searchItunes(`${t} ${a}`.trim()):await searchMb(t,a)}catch{errs.push(src);return[]}};
+  let list=[];
+  if(mode==='mb')list=await run('mb');
+  else{list=await run('itunes');if(!list.length&&mode==='auto')list=await run('mb')}
+  if(tok!==asTok)return;
+  albumRes=list;asRenderResults(list);
+  msg.textContent=list.length?`${list.length}개 결과 · 맞는 앨범을 선택하세요. 원하는 앨범이 없으면 위 버튼으로 다른 소스에서 검색해 보세요.`
+    :(errs.length?'검색 중 오류가 발생했습니다. 네트워크 상태를 확인해 주세요.':'검색 결과가 없습니다. 철자를 바꾸거나 다른 소스로 검색해 보세요.');
+}
+async function asPick(i){
+  const a=albumRes[i];if(!a)return;
+  $('asMsg').textContent='트랙 목록을 불러오는 중...';
+  try{
+    const tr=a.src==='itunes'?await tracksItunes(a):await tracksMb(a);
+    if(!tr.length)throw new Error('트랙 정보가 비어 있습니다.');
+    albumSel=a;albumTracks=tr.map(t=>({...t,on:true}));
+    $('asSum').textContent=`${a.title} — ${a.artist}`;
+    $('asStep1').classList.add('hidden');$('asStep2').classList.remove('hidden');asRender2();
+  }catch(e){$('asMsg').textContent='트랙을 불러오지 못했습니다: '+e.message}
+}
+function asBack(){$('asStep2').classList.add('hidden');$('asStep1').classList.remove('hidden')}
+function asRender2(){
+  $('asList').innerHTML=albumTracks.map((t,i)=>`<label class="flex items-center gap-2 py-1.5 px-2 border-b border-hairline text-xs cursor-pointer hover:bg-paper">
+    <input type="checkbox" ${t.on?'checked':''} onchange="albumTracks[${i}].on=this.checked;asCount()">
+    <span class="w-9 text-right text-muted tabular-nums shrink-0">${esc(t.number)}</span><span class="flex-1 truncate">${esc(t.title)}</span><span class="text-muted tabular-nums">${esc(t.duration)}</span></label>`).join('');
+  asCount();
+}
+function asCount(){$('asCnt').textContent=`${albumTracks.filter(t=>t.on).length} / ${albumTracks.length}곡 선택`}
+function asAll(v){albumTracks.forEach(t=>t.on=v);asRender2()}
+
+async function asCover(url){
+  let r=null;try{r=await fetchTimeout(url,{mode:'cors'},12000)}catch{}
+  if(r&&r.status===404){toast('이 앨범은 등록된 커버 이미지가 없습니다.','err');return}
+  if(r&&r.ok){
+    try{const b=await r.blob(),d=await blobToData(b);
+      if(d.startsWith('data:image/')){rawBytes=b.size;baseImg=d;pixel=false;pixUI();$('fUrl').value='';$('fCircle').checked=true;await reprocess();return}}catch{}
+  }
+  $('fUrl').value=url;urlInput(url);
+  toast('커버를 가공할 수 없어 이미지 URL로 연결했습니다. (원형 변환 불가)','err');
+}
+async function asApply(){
+  const pick=albumTracks.filter(t=>t.on);
+  if(!pick.length)return toast('가져올 곡을 하나 이상 선택해 주세요.','err');
+  const rt=parseFloat($('asRate').value)||0,a=albumSel;
+  const add=pick.map(t=>({number:t.number,title:t.title,duration:t.duration,rating:rt,isFavorite:false}));
+  const append=document.querySelector('input[name=asMode]:checked').value==='append';
+  tracksState=append?[...tracksState.filter(t=>t.title&&t.title.trim()),...add]:add;
+  renderTracks();
+  if(!$('fTitle').value.trim())$('fTitle').value=a.title;
+  if(!$('fArtist').value.trim())$('fArtist').value=a.artist;
+  let note='';
+  if($('asDate').checked){if(/^\d{4}-\d{2}-\d{2}$/.test(a.date))$('fRelease').value=a.date;else note=' (발매일 정보가 불완전해 건너뜀)'}
+  closeModal('albumModal');
+  toast(`${add.length}곡을 불러왔습니다.${note}`);
+  if($('asCover').checked&&a.cover)await asCover(a.cover);
+}
+function clearUnrated(){
+  const n=tracksState.filter(t=>!(+t.rating>0)).length;
+  if(!n)return toast('별점 없는 곡이 없습니다.');
+  tracksState=tracksState.filter(t=>+t.rating>0);renderTracks();toast(`별점 없는 ${n}곡을 지웠습니다.`);
+}
+
 /* ===== 일괄 압축 ===== */
 async function batchCompress(){
   if(!admin||!cds.length)return toast('압축할 CD 이미지가 없습니다.','err');
@@ -857,7 +1041,7 @@ function downloadHtml(){
 }
 
 /* ===== 초기화 ===== */
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){['confirmModal','pwModal','setModal','ghModal','formModal'].forEach(closeModal);closeDetail()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['albumModal','confirmModal','pwModal','setModal','ghModal','formModal'].forEach(closeModal);closeDetail()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(window._lastSync||0)>60000){window._lastSync=Date.now();loadRemote()}});
 (async function init(){
   applyTitle(ls.get(K.TITLE)||'MY CD ARCHIVE');if(!ls.get(K.PW))ls.set(K.PW,DEFAULT_HASH);
