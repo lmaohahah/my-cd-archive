@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:52:07.456Z",
+  "updatedAt": "2026-12-02T14:52:47.253Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -761,23 +761,30 @@
       "tracks": [
         {
           "number": "3",
-          "title": "Love$ick (feat. A$AP Rocky)",
-          "duration": "",
-          "rating": 4,
+          "title": "Love$ick",
+          "duration": "3:12",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "4",
-          "title": "1 Night (feat. Charli XCX)",
-          "duration": "",
+          "title": "1 Night",
+          "duration": "3:28",
           "rating": 4,
           "isFavorite": false
         },
         {
+          "number": "5",
+          "title": "All Around the World",
+          "duration": "2:44",
+          "rating": 3.5,
+          "isFavorite": false
+        },
+        {
           "number": "7",
-          "title": "What if i go? (feat. Bonzai)",
-          "duration": "",
-          "rating": 4,
+          "title": "What If I Go?",
+          "duration": "3:15",
+          "rating": 5,
           "isFavorite": false
         }
       ],
