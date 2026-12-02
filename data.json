@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-01T16:50:20.238Z",
+  "updatedAt": "2026-12-02T13:12:38.634Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -15,7 +15,29 @@
       "tags": [
         "uk"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "3",
+          "title": "Despair in the Departure Lounge",
+          "duration": "3:23",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "4",
+          "title": "No Buses",
+          "duration": "3:17",
+          "rating": 4.5,
+          "isFavorite": false
+        },
+        {
+          "number": "5",
+          "title": "Who the Fuck Are Arctic Monkeys?",
+          "duration": "5:37",
+          "rating": 4,
+          "isFavorite": false
+        }
+      ],
       "image": "./images/cd-1796124673459-vn6s-e4c9df545b2e.webp"
     },
     {
