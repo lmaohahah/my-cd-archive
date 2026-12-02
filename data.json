@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:52:47.253Z",
+  "updatedAt": "2026-12-02T14:53:36.937Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -864,15 +864,15 @@
         {
           "number": "5",
           "title": "Fluorescent Adolescent",
-          "duration": "",
+          "duration": "2:58",
           "rating": 4,
           "isFavorite": false
         },
         {
           "number": "12",
           "title": "505",
-          "duration": "",
-          "rating": 4,
+          "duration": "4:14",
+          "rating": 5,
           "isFavorite": false
         }
       ],
