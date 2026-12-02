@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:16:11.133Z",
+  "updatedAt": "2026-12-02T14:19:42.347Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -379,45 +379,59 @@
       "image": "./images/cd-1796103848448-y8ck-36d185917a23.webp",
       "tracks": [
         {
+          "number": "1",
+          "title": "360",
+          "duration": "2:13",
+          "rating": 3.5,
+          "isFavorite": false
+        },
+        {
           "number": "2",
-          "title": "Club Classics",
-          "duration": "",
-          "rating": 4,
+          "title": "Club classics",
+          "duration": "2:33",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "5",
           "title": "Talk talk",
-          "duration": "",
+          "duration": "2:41",
           "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "10",
+          "title": "Girl, so confusing",
+          "duration": "2:54",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "11",
           "title": "Apple",
-          "duration": "",
+          "duration": "2:31",
           "rating": 4,
           "isFavorite": false
         },
         {
           "number": "12",
           "title": "B2b",
-          "duration": "",
-          "rating": 4,
+          "duration": "2:58",
+          "rating": 3.5,
           "isFavorite": false
         },
         {
           "number": "15",
           "title": "365",
-          "duration": "",
-          "rating": 4,
+          "duration": "3:23",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "18",
           "title": "Spring breakers",
-          "duration": "",
-          "rating": 4,
+          "duration": "2:22",
+          "rating": 4.5,
           "isFavorite": false
         }
       ],
