@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T13:19:59.883Z",
+  "updatedAt": "2026-12-02T13:25:45.944Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -123,7 +123,22 @@
         "uk",
         "shoegazing"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "5",
+          "title": "Dreams Burn Down",
+          "duration": "6:07",
+          "rating": 3.5,
+          "isFavorite": false
+        },
+        {
+          "number": "8",
+          "title": "Vapour Trail",
+          "duration": "4:19",
+          "rating": 5,
+          "isFavorite": false
+        }
+      ],
       "image": "./images/cd-1796122415425-psk4-fd63a163d3b7.webp"
     },
     {
