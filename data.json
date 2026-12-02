@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:55:16.509Z",
+  "updatedAt": "2026-12-02T15:07:01.955Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -970,15 +970,15 @@
         {
           "number": "1",
           "title": "Sleepwalk",
-          "duration": "",
+          "duration": "3:10",
           "rating": 4,
           "isFavorite": false
         },
         {
           "number": "9",
           "title": "Embarrassingly Enough",
-          "duration": "",
-          "rating": 4,
+          "duration": "3:15",
+          "rating": 4.5,
           "isFavorite": false
         }
       ],
