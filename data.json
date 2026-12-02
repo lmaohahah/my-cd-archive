@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:19:42.347Z",
+  "updatedAt": "2026-12-02T14:20:23.380Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -448,7 +448,43 @@
       "rating": 5,
       "review": "",
       "image": "./images/cd-1796103647283-17as-45400cad1120.webp",
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Alison",
+          "duration": "3:51",
+          "rating": 5,
+          "isFavorite": false
+        },
+        {
+          "number": "5",
+          "title": "Here She Comes",
+          "duration": "2:18",
+          "rating": 4.5,
+          "isFavorite": false
+        },
+        {
+          "number": "6",
+          "title": "Souvlaki Space Station",
+          "duration": "5:57",
+          "rating": 4,
+          "isFavorite": false
+        },
+        {
+          "number": "7",
+          "title": "When the Sun Hits",
+          "duration": "4:46",
+          "rating": 4.5,
+          "isFavorite": false
+        },
+        {
+          "number": "10",
+          "title": "Dagger",
+          "duration": "3:38",
+          "rating": 3.5,
+          "isFavorite": false
+        }
+      ],
       "tags": [
         "uk",
         "shoegazing"
