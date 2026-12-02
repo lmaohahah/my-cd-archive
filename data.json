@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:42:24.123Z",
+  "updatedAt": "2026-12-02T14:44:11.108Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -633,29 +633,36 @@
         {
           "number": "2",
           "title": "Treat Each Other Right",
-          "duration": "",
-          "rating": 4,
+          "duration": "4:01",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "3",
           "title": "Waited All Night",
-          "duration": "",
-          "rating": 4,
+          "duration": "3:28",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "4",
-          "title": "Baddy On The Floor (feat. Honey Dijon)",
-          "duration": "",
+          "title": "Baddy on the Floor",
+          "duration": "3:42",
+          "rating": 5,
+          "isFavorite": false
+        },
+        {
+          "number": "5",
+          "title": "Dafodil",
+          "duration": "3:32",
           "rating": 4,
           "isFavorite": false
         },
         {
           "number": "10",
-          "title": "All You Children (feat. The Avalanches)",
-          "duration": "",
-          "rating": 4,
+          "title": "All You Children",
+          "duration": "4:14",
+          "rating": 5,
           "isFavorite": false
         }
       ],
