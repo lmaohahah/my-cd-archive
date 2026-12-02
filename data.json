@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T15:07:51.624Z",
+  "updatedAt": "2026-12-02T15:09:07.029Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1027,23 +1027,30 @@
       "tracks": [
         {
           "number": "2",
-          "title": "Over my head (cable car)",
-          "duration": "",
-          "rating": 4,
+          "title": "Over My Head (Cable Car)",
+          "duration": "3:56",
+          "rating": 3.5,
           "isFavorite": false
         },
         {
           "number": "6",
           "title": "Heaven Forbid",
-          "duration": "",
+          "duration": "4:00",
           "rating": 4,
           "isFavorite": false
         },
         {
           "number": "7",
-          "title": "Look after you",
-          "duration": "",
-          "rating": 4,
+          "title": "Look After You",
+          "duration": "4:27",
+          "rating": 4.5,
+          "isFavorite": false
+        },
+        {
+          "number": "10",
+          "title": "Dead Wrong",
+          "duration": "3:05",
+          "rating": 3.5,
           "isFavorite": false
         }
       ],
