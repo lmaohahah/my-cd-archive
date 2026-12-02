@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T14:20:23.380Z",
+  "updatedAt": "2026-12-02T14:22:55.456Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -546,15 +546,15 @@
         {
           "number": "9",
           "title": "Romeo n Juliet",
-          "duration": "",
-          "rating": 4,
+          "duration": "3:57",
+          "rating": 4.5,
           "isFavorite": false
         },
         {
           "number": "12",
-          "title": "금요일의 Blues",
-          "duration": "",
-          "rating": 4,
+          "title": "Blues Friday Blues",
+          "duration": "3:45",
+          "rating": 5,
           "isFavorite": false
         }
       ],
