@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:33:05.350Z",
+  "updatedAt": "2026-12-03T06:33:59.007Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -979,28 +979,40 @@
           "title": "Love$ick",
           "duration": "3:12",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1440890299,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/10/7a/57107a17-1ec9-3fb3-4b18-306de2a9b1e0/mzaf_12063190343249748820.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "1 Night",
           "duration": "3:28",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1440890302,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/40/d8/3040d8ab-b85c-dd7f-f259-7d881022c4e4/mzaf_10300132532896066763.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "5",
           "title": "All Around the World",
           "duration": "2:44",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1440890306,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/65/c4/f665c423-5eb1-6c9c-e89c-e10bd46abebd/mzaf_15536057071583821618.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "7",
           "title": "What If I Go?",
           "duration": "3:15",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1440890316,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/99/77/4e99774a-ec62-8a27-b3db-c619f57bc207/mzaf_13290850947162456763.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
