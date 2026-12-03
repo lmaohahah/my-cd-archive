@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:46:43.857Z",
+  "updatedAt": "2026-12-03T06:47:01.363Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1540,14 +1540,20 @@
           "title": "새벽",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1382556866,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cb/fd/16/cbfd16ff-83de-27a7-e493-ad0c36809eb9/mzaf_13621336212790343782.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "6",
           "title": "Amen",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1382557064,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/83/35/30/833530dc-e8e0-bc9c-d538-5ea79f38d077/mzaf_1866247260615375398.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "createdAt": 1795960910286,
