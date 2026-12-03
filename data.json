@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:42:03.226Z",
+  "updatedAt": "2026-12-03T06:44:19.469Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1653,32 +1653,44 @@
       "image": "./images/sample-4-eafe7d0df2de.webp",
       "tracks": [
         {
-          "number": "1",
+          "number": "1-1",
           "title": "현실의 현실",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1649447009,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/c2/69/c6c269ba-4c02-d5e4-7bfc-b273dfecb52d/mzaf_11332301231482436618.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
-          "number": "3",
+          "number": "1-3",
           "title": "Good Night",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1649447016,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/1d/74/391d7485-5295-4d50-5f41-5e84cd24cfdc/mzaf_4902191434974402255.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
-          "number": "4",
+          "number": "1-4",
           "title": "Counting Pulses",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1649447018,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/bb/0a/f8bb0ae0-6149-6343-47ad-5d180094827a/mzaf_10323278988755958996.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
-          "number": "7",
+          "number": "1-7",
           "title": "치유",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1649447268,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/30/ab/c130ab21-c3a4-411a-7ba0-64a9c8e18668/mzaf_15099283949147241489.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "createdAt": 1730000001000,
