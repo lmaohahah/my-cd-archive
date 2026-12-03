@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:49:06.912Z",
+  "updatedAt": "2026-12-03T06:50:09.891Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -441,7 +441,68 @@
       "tags": [
         "uk"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Meet Me in the Hallway",
+          "duration": "3:47",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1226034389,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/aa/a7/0daaa737-6b41-c4df-2700-c6aa4cfcd7b9/mzaf_16055171738506954102.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "2",
+          "title": "Sign of the Times",
+          "duration": "5:41",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1226034393,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/58/37/bd5837c2-3b3b-5f32-c292-fc0af38f6ea6/mzaf_10433939766410649853.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "5",
+          "title": "Sweet Creature",
+          "duration": "3:45",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1226034796,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/01/18/41011809-5d2f-4fea-b8a2-b34a65a1e827/mzaf_9324748603234100318.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "6",
+          "title": "Only Angel",
+          "duration": "4:51",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1226034803,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/8b/e0/238be042-92ae-fc80-93bb-2f4b18523f3a/mzaf_14737965379104639207.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "7",
+          "title": "Kiwi",
+          "duration": "2:56",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1226034810,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/3a/2e/533a2efe-0834-9e27-2385-23f55b607431/mzaf_14398611850523120023.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "9",
+          "title": "Woman",
+          "duration": "4:39",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1226035034,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/29/21/182921a6-724e-2eb6-d610-c4bc7428c4dd/mzaf_3846959371352939087.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796121021152-6xss-35f3bf824715.webp"
     },
     {
