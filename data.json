@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:33:59.007Z",
+  "updatedAt": "2026-12-03T06:35:01.900Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1093,14 +1093,20 @@
           "title": "Fluorescent Adolescent",
           "duration": "2:58",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 251499489,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/e2/02/efe20241-8d1a-26ce-0029-bb0af6968996/mzaf_9413339164511211751.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "12",
           "title": "505",
           "duration": "4:14",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 251499791,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/0d/ab/d10dabc8-cceb-e718-401f-01516b009460/mzaf_13845311225859403599.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
