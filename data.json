@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:38:19.829Z",
+  "updatedAt": "2026-12-03T06:38:36.022Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1351,21 +1351,30 @@
           "title": "점점",
           "duration": "3:32",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1652859569,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/49/24/cc49246e-087b-ec83-4b0b-361a4211e19b/mzaf_13296762926944548732.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "3",
           "title": "비오는 압구정",
           "duration": "3:36",
           "rating": 3,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1652859570,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/a7/c4/2ea7c488-4a75-027d-16ab-33f29f88c69b/mzaf_6924289359648671542.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "9",
           "title": "For You",
           "duration": "4:07",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1652859576,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/24/06/bd240690-1c10-0eb7-eac9-41c1715e948a/mzaf_3796731819359252618.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
