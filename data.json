@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:37:06.097Z",
+  "updatedAt": "2026-12-03T06:37:18.793Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1226,14 +1226,20 @@
           "title": "Sleepwalk",
           "duration": "3:10",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 6832237122,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/7d/82/e87d8209-66d3-b457-0536-bcad0f005fca/mzaf_7089550416198778249.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "9",
           "title": "Embarrassingly Enough",
           "duration": "3:15",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 6832237130,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/4c/61/a64c6171-6c21-7d81-92b1-d11444ab8a0a/mzaf_14357889072307562810.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
