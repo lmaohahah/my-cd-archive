@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T04:04:07.413Z",
+  "updatedAt": "2026-12-03T04:04:25.230Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -227,21 +227,30 @@
           "title": "only shallow",
           "duration": "4:17",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1556921231,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/37/31/483731b0-de99-45c3-6cdf-4afbf54f675a/mzaf_4046142214891948322.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "5",
           "title": "when you sleep",
           "duration": "4:12",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1556921235,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/67/63/cb67632b-5adc-5c1e-6185-2522001b3bbb/mzaf_10054848248885518951.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "11",
           "title": "soon",
           "duration": "6:58",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1556921241,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/2f/75/b62f75bf-d967-bb69-cc27-4e347accf61a/mzaf_16624434772717910460.plus.aac.p.m4a",
+          "cc": "gb"
         }
       ],
       "image": "./images/cd-1796122166615-dwm4-10bf6350843f.webp"
