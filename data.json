@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:38:54.456Z",
+  "updatedAt": "2026-12-03T06:41:36.074Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1470,21 +1470,30 @@
           "title": "When you come back to me (by World Party)",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 258631128,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/f8/21/9b/mzi.wjhfsazz.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "6",
           "title": "Stay (by Lisa Loeb & Nine House)",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 258631604,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/18/9f/d3/mzi.ccoxfffv.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "13",
           "title": "Tempted (94\") (by Squeeze)",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 258631917,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/e8/46/b1/mzi.fyedluef.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
