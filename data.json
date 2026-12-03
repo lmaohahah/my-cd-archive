@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T04:04:52.162Z",
+  "updatedAt": "2026-12-03T04:10:56.080Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -57,49 +57,70 @@
           "title": "Orlando",
           "duration": "3:02",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299295,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/f4/4f/18f44fe5-1ad0-9f12-b036-34468a7e7279/mzaf_12288958751864484151.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "Hope",
           "duration": "3:59",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299298,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/ea/c6/9eeac6af-1d7c-93c0-6def-c7ef70f8287c/mzaf_1111201220687747734.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "5",
           "title": "Jewelry",
           "duration": "4:32",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299299,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/8a/3e/9f8a3e16-1065-3c04-ac76-b00edfcbe6ad/mzaf_389232132623025416.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "7",
           "title": "Charcoal Baby",
           "duration": "4:02",
           "rating": 3,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299301,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/e1/7f/4ee17fe6-b996-f46f-0b00-d5361b802cef/mzaf_6942069272625135481.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "9",
           "title": "Chewing Gum",
           "duration": "4:23",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299303,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/5f/5c/4a5f5c6a-9ccb-547b-2e6b-010a70afbf0b/mzaf_10887320111716881048.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "11",
           "title": "Dagenham Dream",
           "duration": "2:45",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299305,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/6c/54/586c548e-ef0c-9cb7-2615-988796ae0f3a/mzaf_844080433375136852.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "14",
           "title": "Out of Your League",
           "duration": "2:20",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1413299308,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/2a/aa/102aaa58-f6c3-4231-0684-0a64604350ac/mzaf_12396225243455790563.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "image": "./images/cd-1796124619628-89vx-1e0056d2f4da.webp"
