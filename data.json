@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:47:01.363Z",
+  "updatedAt": "2026-12-03T06:49:06.912Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -416,7 +416,18 @@
       "rating": 4,
       "review": "",
       "tags": [],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Plantasia",
+          "duration": "3:21",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1454691597,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/4a/4b/024a4b44-d2a2-c9ff-703d-93144cc91d86/mzaf_8661288464575438322.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796121749071-bry5-e5f7ad56680d.webp"
     },
     {
