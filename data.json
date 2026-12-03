@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:50:09.891Z",
+  "updatedAt": "2026-12-03T07:55:35.868Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -367,28 +367,40 @@
           "title": "안녕",
           "duration": "4:05",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1543850400,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/dc/fe/44dcfe4a-41cd-8039-84bd-2c8f385ef49c/mzaf_1531401279761534906.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "잊혀지는 것들에 대하여",
           "duration": "4:52",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1543850401,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/d6/44/d1d6449d-3c6d-cd3c-771c-5e5a769eefaa/mzaf_11803311914878711402.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "10",
           "title": "고마워",
           "duration": "4:26",
           "rating": 3,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1543850527,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/0d/99/910d99e0-98fc-9ec1-3430-30af95459b7c/mzaf_1945463456267936258.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "14",
           "title": "두 사람",
           "duration": "4:16",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1543850531,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/67/09/70670969-9323-3eea-0684-902af8d16ee9/mzaf_12054836259576634722.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "image": "./images/cd-1796121932619-a1fo-4b9cc9b56eb0.webp"
