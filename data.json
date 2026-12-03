@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:25:59.557Z",
+  "updatedAt": "2026-12-03T06:26:15.842Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -718,14 +718,20 @@
           "title": "Romeo n Juliet",
           "duration": "3:57",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1804707662,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/7e/db/707edbe9-f07b-719d-98c6-ed1b547cd060/mzaf_14332922128816826886.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "12",
           "title": "Blues Friday Blues",
           "duration": "3:45",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1804707665,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/03/3d/8c033d9b-a639-501d-3013-c5c7eaaf2dbf/mzaf_2426205571161230780.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
