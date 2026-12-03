@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T07:57:58.923Z",
+  "updatedAt": "2026-12-03T07:58:46.506Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -407,7 +407,7 @@
     },
     {
       "id": "cd-1796121858348-86qk",
-      "title": "젊은이의 벗 송골매 신곡모음",
+      "title": "송골매 1집",
       "artist": "송골매",
       "releaseDate": "1979-09-13",
       "purchaseDate": "2026-02",
