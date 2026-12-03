@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스</title>
+<link rel="icon" type="image/png" href="./favicon3.png?v=1" />
+<link rel="apple-touch-icon" href="./favicon3.png?v=1" />
+<meta name="description" content="비상업적 개인 음반 소장 전시 공간" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lmaohahah.github.io/my-cd-archive/" />
+<meta property="og:title" content="MY CD ARCHIVE — 개인 CD 컬렉션 쇼케이스" />
+<meta property="og:description" content="비상업적 개인 음반 소장 전시 공간" />
+<meta property="og:image" content="https://lmaohahah.github.io/my-cd-archive/og-image-v8.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://lmaohahah.github.io/my-cd-archive/og-image-v8.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['NeoDunggeunmo','굴림','Gulim','새굴림','New Gulim','sans-serif']},colors:{paper:'#f8f8fa',ink:'#1d1d1f',muted:'#8e8e93',hairline:'#e5e5ea',gold:'#d99b26',stoneSoft:'#f2f2f5'}}}};
+</script>
+<style>
+*,*::before,*::after,html,body,button,input,textarea,select,option{font-family:'NeoDunggeunmo','굴림','Gulim','새굴림','New Gulim',sans-serif!important}
+html{scroll-behavior:smooth;background:#f8f8fa;color:#1d1d1f}
+body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 40s linear infinite;transform-origin:200px 200px}
+.wheel-wrap:hover .spin{animation-play-state:paused}
+#wheel{filter:drop-shadow(0 20px 30px rgba(0,0,0,.22)) drop-shadow(0 4px 10px rgba(0,0,0,.12))}
+.sector{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sector .sector-hit{fill:rgba(29,29,31,0);transition:fill .15s ease}
+.sector:hover .sector-hit{fill:rgba(29,29,31,.12)}
+.sector:active .sector-hit{fill:rgba(29,29,31,.36)}
+.sector.is-pressed .sector-hit{fill:rgba(29,29,31,.12)}
+.sector-zoom,.sector-label{transform-box:view-box;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.sector-zoom{opacity:0;pointer-events:none}
+.sector:hover .sector-zoom,.sector.is-pressed .sector-zoom{opacity:1;transform:scale(1.09);filter:drop-shadow(0 4px 9px rgba(0,0,0,.38))}
+.sector:hover .sector-label,.sector.is-pressed .sector-label{transform:scale(1.09)}
+.cd-label{paint-order:stroke fill;stroke:rgba(255,255,255,.78);stroke-width:2.6px;stroke-linejoin:round}
+.year-sec{scroll-margin-top:90px}
+.hl{animation:hl 1.6s ease}@keyframes hl{0%{background:#fff3c4}100%{background:transparent}}
+.cd-img{filter:drop-shadow(0 12px 18px rgba(0,0,0,.18));transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.cd-card:hover .cd-img{transform:rotate(14deg) scale(1.03)}
+.disc-spinning{animation:spin 9s linear infinite;transform-origin:center}
+.grid-bg{background-color:#f4f4f6;background-image:linear-gradient(45deg,#e5e5ea 25%,transparent 25%),linear-gradient(-45deg,#e5e5ea 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e5ea 75%),linear-gradient(-45deg,transparent 75%,#e5e5ea 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.modal{display:none}.modal.open{display:flex}
+.btn{padding:.4rem .9rem;border-radius:9999px;font-size:.75rem;background:#fff;border:1px solid #e5e5ea}
+.btn:hover{background:#f2f2f5}.btn-dark{background:#1d1d1f;color:#fff;border-color:#1d1d1f;font-weight:700}.btn-dark:hover{background:#333}
+.inp{width:100%;padding:.5rem .75rem;border-radius:.75rem;border:1px solid #e5e5ea;background:#fff;font-size:.8rem}
+.inp:focus{outline:none;border-color:rgba(29,29,31,.5)}
+.star,.star-bg,.star-fg{font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols 2','Noto Sans Symbols','Arial Unicode MS','DejaVu Sans',sans-serif!important;font-style:normal}
+.star{position:relative;display:inline-block;font-size:14px;line-height:1;margin-right:1px}
+.star-bg{color:#e5e5ea}
+.star-fg{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#d99b26}
+.pv-no .pv-i{display:none}
+.pv-no:hover .pv-n{display:none}.pv-no:hover .pv-i{display:inline;color:#1d1d1f}
+.pv-no.playing .pv-n{display:none}.pv-no.playing .pv-i{display:inline;color:#d99b26}
+.pv-no.playing~span{color:#d99b26}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-hairline">
+  <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between gap-3">
+    <button onclick="showHome()" id="siteTitleDisplay" class="font-bold text-lg tracking-tight truncate">MY CD ARCHIVE</button>
+    <nav class="flex items-center gap-2 text-sm shrink-0">
+      <button onclick="showHome()" id="navHome" class="px-3 py-1.5 rounded-full">홈</button>
+      <button onclick="showList()" id="navList" class="px-3 py-1.5 rounded-full">컬렉션 목록 <span id="cnt" class="text-xs opacity-70"></span></button>
+      <button onclick="adminClick()" id="adminBtn" class="px-3 py-1.5 rounded-full border border-hairline bg-white text-xs font-bold">관리자</button>
+    </nav>
+  </div>
+  <div id="adminBar" class="hidden border-t border-hairline bg-stoneSoft/95">
+    <div class="max-w-6xl mx-auto px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openForm()" class="btn btn-dark">+ 새 CD 추가</button>
+        <label class="btn cursor-pointer" title="첨부한 CD 사진의 흰 배경과 가운데 구멍을 자동 추출하여 메인 휠에 적용">메인 CD 이미지 변경<input type="file" accept="image/*" class="hidden" onclick="this.value=''" onchange="uploadWheelImage(event)"></label>
+        <button onclick="manualRefresh()" class="btn">새로고침</button>
+        <button id="batchBtn" onclick="batchCompress()" class="btn" title="저장된 CD 이미지를 420px 투명 WebP로 재압축">기존 이미지 일괄 압축</button>
+        <button onclick="openGh()" class="btn">GitHub 동기화 설정 <span id="ghBadge" class="ml-1 px-1.5 rounded-full bg-stoneSoft text-muted text-[10px]">미연결</span></button>
+        <button onclick="openSettings()" class="btn">사이트 설정 (제목/비밀번호)</button>
+        <button onclick="backup()" class="btn">JSON 백업</button>
+        <label class="btn cursor-pointer">JSON 복원<input type="file" accept=".json" class="hidden" onchange="restore(event)"></label>
+      </div>
+      <span id="statBadge" class="text-[11px] text-muted"></span>
+    </div>
+  </div>
+</header>
+
+<main id="homeView" class="max-w-6xl mx-auto px-5 py-8 flex flex-col items-center">
+  <p class="text-xs text-muted tracking-widest uppercase">Personal Compact Disc Exhibition · <span id="homeCnt">0</span> Discs</p>
+  <div class="wheel-wrap relative mt-4 p-12 sm:p-16" style="width:min(92vw,720px)"><svg id="wheel" viewBox="0 0 400 400" class="w-full h-auto"></svg></div>
+  <p class="text-xs text-muted mt-2">연도 구간을 클릭하면 해당 연도의 목록으로 이동합니다</p>
+</main>
+
+<main id="listView" class="hidden max-w-6xl mx-auto px-5 pt-8 pb-24">
+  <div class="flex flex-wrap items-center gap-2.5 pb-4">
+    <div class="inline-flex p-0.5 rounded-full bg-white border border-hairline shrink-0">
+      <button id="vmYearly" onclick="setShelfMode('yearly')" class="px-3 py-1.5 rounded-full text-xs">연도별</button>
+      <button id="vmAll" onclick="setShelfMode('all')" class="px-3 py-1.5 rounded-full text-xs">전체</button>
+    </div>
+    <div class="inline-flex p-0.5 rounded-full bg-white border border-hairline shrink-0">
+      <button id="lmGrid" onclick="setLayout('grid')" class="px-3 py-1.5 rounded-full text-xs">그림형</button>
+      <button id="lmList" onclick="setLayout('list')" class="px-3 py-1.5 rounded-full text-xs">리스트형</button>
+    </div>
+    <input id="q" type="search" placeholder="앨범명, 아티스트, 곡명, 리뷰, #태그 검색..." oninput="renderList()" class="inp flex-1 min-w-[220px] !rounded-full !text-sm !px-4">
+    <select id="sort" onchange="renderList()" class="inp !w-auto !rounded-full">
+      <option value="custom">기본 등록순 (구매일 최신순)</option>
+      <option value="purchase-desc">구매일 최신순</option>
+      <option value="purchase-asc">구매일 오래된순</option>
+      <option value="release-desc">발매일 최신순</option>
+      <option value="release-asc">발매일 오래된순</option>
+      <option value="rating">별점 높은순</option>
+      <option value="track-rating">추천곡 평점 높은순</option>
+    </select>
+  </div>
+  <div id="tagBar" class="flex flex-wrap gap-1.5 pb-6 border-b border-hairline"></div>
+  <div id="listBox" class="pt-8"></div>
+  <div id="empty" class="hidden text-center text-muted py-20 text-sm">표시할 CD가 없습니다. <button class="btn ml-2" onclick="setQuery('')">전체 보기</button></div>
+</main>
+
+<footer class="border-t border-hairline py-6 text-center text-xs text-muted"><span id="footerName">MY CD ARCHIVE</span> — 비상업적 개인 음반 소장 전시 공간</footer>
+
+<!-- 상세 -->
+<div id="detailModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-ink/45 backdrop-blur-sm" onclick="if(event.target===this)closeDetail()">
+  <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-6 sm:p-8">
+    <div class="flex justify-end"><button onclick="closeDetail()" class="text-muted text-xl leading-none">✕</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- 폼 -->
+<div id="formModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-ink/45 backdrop-blur-sm">
+  <form onsubmit="saveForm(event)" class="bg-paper rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4 text-sm">
+    <div class="flex justify-between items-center"><h3 id="formTitle" class="font-bold text-base">CD 등록</h3><button type="button" onclick="closeModal('formModal')" class="text-muted text-xl leading-none">✕</button></div>
+    <input type="hidden" id="fId">
+    <div class="p-3 bg-white rounded-2xl border border-hairline">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-28 h-28 rounded-2xl grid-bg border border-hairline p-2 shrink-0"><img id="fImg" class="w-full h-full object-contain"></div>
+        <div class="flex-1 w-full space-y-2">
+          <div class="flex flex-wrap gap-2 items-center">
+            <label class="btn btn-dark cursor-pointer">이미지 파일 선택<input type="file" accept="image/*" class="hidden" onclick="this.value=''" onchange="loadImage(event)"></label>
+            <button type="button" id="pixBtn" onclick="togglePixel()" class="btn" title="60×60 도트로 픽셀화/원본 복원">픽셀화</button>
+            <button type="button" onclick="document.getElementById('fCircle').checked=true;reprocess()" class="btn">원형 CD로 자르기</button>
+            <button type="button" onclick="defaultDisc()" class="btn">기본 디스크 생성</button>
+          </div>
+          <div id="compInfo" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5"></div>
+          <label class="flex items-center gap-1.5 text-xs text-muted"><input id="fCircle" type="checkbox" onchange="reprocess()"> 업로드 시 원형 CD 모양으로 자동 자르기 (가운데 구멍 포함)</label>
+          <input id="fUrl" class="inp !text-xs" placeholder="또는 이미지 URL 직접 붙여넣기 (https://...)" oninput="urlInput(this.value)">
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <input id="fTitle" required placeholder="앨범명 *" class="inp"><input id="fArtist" required placeholder="아티스트 *" class="inp">
+      <label class="text-xs text-muted">발매일<input id="fRelease" type="date" class="inp text-ink"></label>
+      <label class="text-xs text-muted">구매 년/월 *<input id="fPurchase" type="month" required class="inp text-ink"></label>
+    </div>
+    <label class="block text-xs text-muted">
+      <span class="flex items-center justify-between">
+        <span>전체 별점 <b id="fRatingVal" class="text-ink">4.5</b></span>
+        <span id="fRatingStars"></span>
+      </span>
+      <input id="fRating" type="range" min="0.5" max="5" step="0.5" value="4.5" oninput="updateRatingUI()" class="w-full accent-ink"></label>
+    <textarea id="fReview" rows="2" placeholder="짧은 리뷰" class="inp"></textarea>
+    <input id="fTags" class="inp" placeholder="태그 (예: #재즈 #드림팝 #겨울)">
+    <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <div><b class="text-xs">추천곡 및 트랙번호 / 별점 관리</b><p class="text-[11px] text-muted">트랙번호는 3, 7처럼 입력하고, 멀티 디스크는 1-1, 2-3 형식으로 입력하면 DISC 1, DISC 2로 구분됩니다.</p></div>
+        <div class="flex flex-wrap gap-1.5"><button type="button" onclick="openAlbumSearch()" class="btn btn-dark">앨범 검색해서 불러오기</button><button type="button" onclick="clearUnrated()" class="btn" title="별점 없음인 곡을 모두 삭제">별점 없는 곡 지우기</button><button type="button" onclick="$('bulkBox').classList.toggle('hidden')" class="btn">여러 트랙 한 번에 붙여넣기</button><button type="button" onclick="addTrack()" class="btn">+ 트랙 추가</button></div>
+      </div>
+      <div id="bulkBox" class="hidden p-3 rounded-xl bg-paper border border-hairline space-y-2">
+        <p class="text-[11px] text-muted">한 줄에 한 곡씩. 예: 1-1. She Looked Like Me! - 3:13</p>
+        <textarea id="bulkText" rows="4" class="inp" placeholder="1-1. She Looked Like Me! - 3:13&#10;2-3. Cry for Me - 5:07"></textarea>
+        <div class="flex justify-end gap-2"><button type="button" class="btn" onclick="bulkApply(false)">기존 목록에 추가</button><button type="button" class="btn btn-dark" onclick="bulkApply(true)">목록 덮어쓰기</button></div>
+      </div>
+      <div id="fTracks" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2 border-t border-hairline"><button type="button" onclick="closeModal('formModal')" class="btn">취소</button><button class="btn btn-dark !px-5 !py-2">저장하기</button></div>
+  </form>
+</div>
+
+<!-- 앨범 검색 -->
+<div id="albumModal" class="modal fixed inset-0 z-[55] items-center justify-center p-4 bg-ink/45 backdrop-blur-sm" onclick="if(event.target===this)closeModal('albumModal')">
+  <div class="bg-paper rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 space-y-3 text-sm">
+    <div class="flex justify-between items-center"><h3 class="font-bold">앨범 검색해서 트랙 불러오기</h3><button type="button" onclick="closeModal('albumModal')" class="text-muted text-xl leading-none">✕</button></div>
+
+    <div id="asStep1" class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="asT" class="inp" placeholder="앨범명" onkeydown="if(event.key==='Enter')asSearch('auto')">
+        <input id="asA" class="inp" placeholder="아티스트" onkeydown="if(event.key==='Enter')asSearch('auto')">
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="asSearch('auto')" class="btn btn-dark">검색 (iTunes → 없으면 MusicBrainz)</button>
+        <button type="button" onclick="asSearch('itunes')" class="btn">iTunes만</button>
+        <button type="button" onclick="asSearch('mb')" class="btn">MusicBrainz만</button>
+      </div>
+      <p id="asMsg" class="text-xs text-muted"></p>
+      <div id="asResults" class="space-y-1.5"></div>
+    </div>
+
+    <div id="asStep2" class="hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <b id="asSum" class="text-sm truncate"></b>
+        <button type="button" onclick="asBack()" class="btn shrink-0">← 다른 앨범 선택</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="asCnt" class="text-xs text-muted"></span>
+        <div class="flex gap-1.5"><button type="button" onclick="asAll(true)" class="btn">전체 선택</button><button type="button" onclick="asAll(false)" class="btn">전체 해제</button></div>
+      </div>
+      <div id="asList" class="max-h-72 overflow-y-auto rounded-2xl border border-hairline bg-white"></div>
+      <div class="p-3 rounded-2xl bg-white border border-hairline space-y-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <label class="flex items-center gap-1.5"><input type="radio" name="asMode" value="merge" checked> 기존 곡 유지 + 미리듣기만 채우기 (별점/최애 보존)</label>
+          <label class="flex items-center gap-1.5"><input type="radio" name="asMode" value="replace"> 기존 트랙 덮어쓰기</label>
+          <label class="flex items-center gap-1.5"><input type="radio" name="asMode" value="append"> 기존 트랙에 이어서 추가</label>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <label class="flex items-center gap-1.5"><input id="asDate" type="checkbox"> 발매일도 채우기</label>
+          <label class="flex items-center gap-1.5"><input id="asCover" type="checkbox"> 커버도 채우기 (원형 CD로 자르기)</label>
+        </div>
+        <label class="flex items-center gap-2">불러온 곡 기본 별점
+          <select id="asRate" class="px-2 py-1 bg-white border border-hairline rounded-lg"><option value="0" selected>별점 없음</option><option value="4">★ 4.0</option><option value="4.5">★ 4.5</option><option value="5">★ 5.0</option></select>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('albumModal')" class="btn">취소</button><button type="button" onclick="asApply()" class="btn btn-dark !px-5">선택한 곡 가져오기</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 비밀번호 -->
+<div id="pwModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-ink/45" onclick="if(event.target===this)closeModal('pwModal')">
+  <form onsubmit="login(event)" class="bg-paper rounded-3xl p-6 w-full max-w-sm space-y-3">
+    <h3 class="font-bold">관리자 인증</h3>
+    <p class="text-xs text-muted">초기 기본 비밀번호: <b class="text-ink">1234</b></p>
+    <input id="pwIn" type="password" required autocomplete="current-password" placeholder="비밀번호 입력" class="inp">
+    <p id="pwErr" class="hidden text-xs text-red-600">비밀번호가 일치하지 않습니다.</p>
+    <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('pwModal')" class="btn">취소</button><button class="btn btn-dark">잠금 해제</button></div>
+  </form>
+</div>
+
+<!-- 사이트 설정 -->
+<div id="setModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-ink/45" onclick="if(event.target===this)closeModal('setModal')">
+  <div class="bg-paper rounded-3xl p-6 w-full max-w-md space-y-4 max-h-[92vh] overflow-y-auto">
+    <h3 class="font-bold">사이트 설정 (제목 / 비밀번호)</h3>
+    <form onsubmit="saveTitle(event)" class="p-4 bg-white rounded-2xl border border-hairline space-y-2">
+      <label class="text-xs font-bold">아카이브 타이틀 변경</label>
+      <input id="titleIn" required maxlength="40" class="inp" placeholder="예: MY CD ARCHIVE">
+      <div class="flex justify-end"><button class="btn btn-dark">제목 저장</button></div>
+    </form>
+    <form onsubmit="savePw(event)" class="p-4 bg-white rounded-2xl border border-hairline space-y-2">
+      <label class="text-xs font-bold">관리자 비밀번호 변경</label>
+      <p class="text-[11px] text-muted">SHA-256으로 암호화되어 동기화되므로 다른 기기에서도 변경된 비밀번호로 로그인됩니다.</p>
+      <input id="pw1" type="password" required minlength="4" class="inp" placeholder="새 비밀번호 (4자 이상)">
+      <input id="pw2" type="password" required minlength="4" class="inp" placeholder="새 비밀번호 확인">
+      <p id="pwChgErr" class="hidden text-xs text-red-600"></p>
+      <div class="flex justify-end"><button class="btn btn-dark">비밀번호 변경</button></div>
+    </form>
+    <div class="flex justify-end"><button class="btn" onclick="closeModal('setModal')">닫기</button></div>
+  </div>
+</div>
+
+<!-- GitHub -->
+<div id="ghModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-ink/45" onclick="if(event.target===this)closeModal('ghModal')">
+  <div class="bg-paper rounded-3xl p-6 w-full max-w-lg space-y-3 max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between"><h3 class="font-bold">GitHub 저장소 직접 동기화 설정</h3><button onclick="closeModal('ghModal')" class="text-muted text-xl leading-none">✕</button></div>
+    <p class="p-3 rounded-2xl bg-white border border-hairline text-xs text-muted leading-relaxed">저장 시 이미지는 <b class="text-ink">images/</b> 폴더의 개별 WebP 파일로 분리 업로드되고 <b class="text-ink">data.json</b>에는 텍스트 메타데이터만 저장됩니다. 아래 [저장소 주소가 연결된 HTML 다운로드]로 받은 파일을 쓰면 다른 기기에서도 최신 커버를 불러옵니다.</p>
+    <form onsubmit="ghConnect(event)" class="space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input id="ghOwner" required class="inp" placeholder="GitHub 아이디 *" onblur="ghNormalize()"><input id="ghRepo" required class="inp" placeholder="저장소 이름 *" onblur="ghNormalize()">
+      </div>
+      <input id="ghBranch" class="inp" value="main" placeholder="브랜치 (main)">
+      <div class="relative"><input id="ghToken" type="password" required class="inp !pr-16" placeholder="Personal Access Token (github_pat_...) *"><button type="button" id="ghTokBtn" onclick="ghTokVis()" class="absolute right-2 top-1/2 -translate-y-1/2 btn !py-0.5">보기</button></div>
+      <p id="ghMsg" class="hidden text-xs p-3 rounded-xl border leading-relaxed"></p>
+      <button id="ghConnectBtn" class="btn btn-dark w-full !py-2.5">연결 확인 및 저장</button>
+    </form>
+    <div class="pt-3 border-t border-hairline space-y-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><button onclick="ghPushBtn()" class="btn">지금 GitHub에 즉시 저장 (Push)</button><button onclick="ghPullBtn()" class="btn">GitHub에서 최신 불러오기 (Pull)</button></div>
+      <div class="flex justify-between"><button onclick="downloadHtml()" class="btn" title="토큰은 제외하고 저장소 주소만 내장한 index.html을 다운로드합니다.">저장소 주소가 연결된 HTML 다운로드</button><button onclick="ghDisconnect()" class="btn !text-red-600">연결 해제</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal fixed inset-0 z-[55] items-center justify-center p-4 bg-ink/45">
+  <div class="bg-paper rounded-3xl p-6 w-full max-w-sm"><h3 id="cfTitle" class="font-bold"></h3><p id="cfMsg" class="text-xs text-muted mt-1.5"></p>
+    <div class="flex justify-end gap-2 mt-5"><button class="btn" onclick="closeModal('confirmModal')">취소</button><button id="cfOk" class="btn !bg-red-600 !text-white !border-red-600 font-bold">삭제하기</button></div></div>
+</div>
+<div id="toast" class="fixed bottom-5 right-5 z-[60] px-4 py-2.5 rounded-2xl bg-ink text-white text-xs font-bold hidden max-w-[92vw]"></div>
+
+<script>
+/* ===== 설정 / 저장소 ===== */
+const DEFAULT_GITHUB_REPO={owner:'',repo:'',branch:'main'};
+const K={PW:'my_cd_archive_pw_hash_v1',TITLE:'my_cd_archive_title_v1',GH:'my_cd_archive_github_cfg_v1',PUB:'my_cd_archive_public_repo_v1',DIRTY:'my_cd_archive_dirty_v1',STAMP:'my_cd_archive_remote_stamp_v1'};
+const DEFAULT_HASH='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+const DB={open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('my_cd_archive_db_v1',1);r.onupgradeneeded=e=>e.target.result.createObjectStore('kv');r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error)}))},
+ async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res()})}catch{return}},
+ async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
+let shelfMode='yearly',layoutMode='grid',cds=[],imgCache={},wheelImg='',wheelDataUrl='',admin=false,view='home',tracksState=[],baseImg='',pixel=false,rawBytes=0,detailId=null,detailSort='number',pushing=false,commitSha='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+function toast(m,err){const t=$('toast');t.textContent=m;t.className='fixed bottom-5 right-5 z-[60] px-4 py-2.5 rounded-2xl text-white text-xs font-bold max-w-[92vw] '+(err?'bg-red-600':'bg-ink');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hidden'),3400)}
+const openModal=id=>$(id).classList.add('open'),closeModal=id=>$(id).classList.remove('open');
+const bytesFmt=n=>n<1024?n+' B':n<1048576?Math.round(n/1024).toLocaleString()+' KB':(n/1048576).toFixed(2)+' MB';
+const dataBytes=u=>{if(!u||!u.startsWith('data:'))return 0;const b=u.slice(u.indexOf(',')+1);return Math.floor(b.length*3/4)-((b.match(/=+$/)||[''])[0].length)};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function b64enc(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode.apply(null,b.subarray(i,i+16384));return btoa(s)}
+function b64dec(b){const s=atob(String(b).replace(/\s/g,''));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder().decode(u)}
+const getDirty=()=>ls.get(K.DIRTY)==='1';
+
+/* 이미지 캐시 */
+function cached(id,path){const e=imgCache[id];if(!e)return'';if(typeof e==='string')return e.startsWith('data:')?e:'';if(path&&e.path&&e.path!==path)return'';return(e.dataUrl||'').startsWith('data:')?e.dataUrl:''}
+function setCache(id,dataUrl,path=''){if(id&&dataUrl&&dataUrl.startsWith('data:'))imgCache[id]={path,dataUrl}}
+async function save({edited=true}={}){
+  cds.forEach(c=>{if(c&&c.id&&typeof c.image==='string'&&c.image.startsWith('data:image/'))setCache(c.id,c.image,'')});
+  if(wheelDataUrl&&wheelDataUrl.startsWith('data:image/'))setCache('__wheel__',wheelDataUrl,wheelImg&&!wheelImg.startsWith('data:')?wheelImg:'');
+  try{await DB.set('cds',cds);await DB.set('wheelImg',wheelImg);await DB.set('imageCache',imgCache)}catch{toast('로컬 저장 중 오류가 발생했습니다.','err')}
+  if(edited)ls.set(K.DIRTY,'1');
+  updateStat();
+}
+function payload(embed=false){
+  let wi=wheelImg||'';
+  if(embed&&wi&&!wi.startsWith('data:')){const d=cached('__wheel__',wi)||wheelDataUrl;if(d)wi=d}
+  return JSON.stringify({archiveTitle:ls.get(K.TITLE)||'MY CD ARCHIVE',passwordHash:ls.get(K.PW)||DEFAULT_HASH,wheelImage:wi||undefined,updatedAt:new Date().toISOString(),cds:cds.map(c=>{if(embed&&c.image&&!c.image.startsWith('data:')){const d=cached(c.id,c.image);if(d)return{...c,image:d}}return c})},null,2);
+}
+function updateStat(){const el=$('statBadge');if(!el)return;const sz=new TextEncoder().encode(payload()).length;const sep=cds.filter(c=>c.image&&!c.image.startsWith('data:')).length;el.textContent=`data.json: ${bytesFmt(sz)}${sep?` (이미지 ${sep}장 분리됨)`:' · IndexedDB 저장됨'}`}
+
+/* ===== 이미지 렌더 (캔버스) ===== */
+function discUrl(a='#27272a',b='#71717a',label='COMPACT DISC',sub=''){
+  const s=420,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),m=s/2;
+  x.save();x.beginPath();x.arc(m,m,s*.485,0,7);x.clip();
+  const g=x.createRadialGradient(m*.85,m*.85,30,m,m,s*.485);g.addColorStop(0,b);g.addColorStop(.4,a);g.addColorStop(1,'#111');x.fillStyle=g;x.fillRect(0,0,s,s);
+  x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.font='bold 18px NeoDunggeunmo,Gulim,sans-serif';x.fillText(String(label).slice(0,20),m,m-s*.3);
+  x.font='11px NeoDunggeunmo,Gulim,sans-serif';x.globalAlpha=.7;x.fillText(String(sub).slice(0,28),m,m+s*.34);x.globalAlpha=1;
+  x.beginPath();x.arc(m,m,s*.145,0,7);x.fillStyle='rgba(255,255,255,.25)';x.fill();x.restore();
+  x.globalCompositeOperation='destination-out';x.beginPath();x.arc(m,m,s*.072,0,7);x.fill();
+  return c.toDataURL('image/webp',.8);
+}
+function renderImg(img,{circ=false,pix=false,blocks=60,max=420,q=.78}={}){
+  const nw=img.naturalWidth||img.width||max,nh=img.naturalHeight||img.height||max;let src=img;
+  if(pix){
+    const asp=nw/Math.max(1,nh),sw=asp>=1?blocks:Math.max(1,Math.round(blocks*asp)),sh=asp>=1?Math.max(1,Math.round(blocks/asp)):blocks;
+    const sc=document.createElement('canvas');sc.width=sw;sc.height=sh;const sx=sc.getContext('2d');sx.drawImage(img,0,0,sw,sh);
+    try{const d=sx.getImageData(0,0,sw,sh),p=d.data;for(let i=3;i<p.length;i+=4)p[i]=p[i]<115?0:255;sx.putImageData(d,0,0)}catch{}
+    const pc=document.createElement('canvas');if(nw>=nh){pc.width=max;pc.height=Math.max(1,Math.round(max/asp))}else{pc.height=max;pc.width=Math.max(1,Math.round(max*asp))}
+    const px=pc.getContext('2d');px.imageSmoothingEnabled=false;px.drawImage(sc,0,0,pc.width,pc.height);src=pc;
+  }
+  let w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;const c=document.createElement('canvas'),x=c.getContext('2d');
+  if(circ){const s=Math.min(max,Math.max(w,h));c.width=c.height=s;const m=s/2;x.save();x.beginPath();x.arc(m,m,s*.485,0,7);x.clip();
+    const k=Math.max(s/w,s/h);x.imageSmoothingEnabled=!pix;x.drawImage(src,(s-w*k)/2,(s-h*k)/2,w*k,h*k);
+    x.beginPath();x.arc(m,m,s*.145,0,7);x.fillStyle='rgba(255,255,255,.24)';x.fill();x.restore();
+    x.globalCompositeOperation='destination-out';x.beginPath();x.arc(m,m,s*.072,0,7);x.fill();
+  }else{if(w>max||h>max){if(w>=h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}c.width=w;c.height=h;x.imageSmoothingEnabled=!pix;x.drawImage(src,0,0,w,h)}
+  let u=c.toDataURL('image/webp',q),f='WebP';if(!u.startsWith('data:image/webp')){u=c.toDataURL('image/png');f='PNG'}
+  return{dataUrl:u,format:f,bytes:dataBytes(u)};
+}
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();if(!src.startsWith('data:'))i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
+
+/* 첨부된 CD 사진 자동 크롭 & 바깥 흰 여백 + 가운데 구멍 투명화 + 안쪽 허브 링 반투명 처리 */
+async function cutoutCdImage(src){
+  const img=await loadImg(src);
+  const nw=img.naturalWidth||img.width,nh=img.naturalHeight||img.height;
+  const tmp=document.createElement('canvas');tmp.width=nw;tmp.height=nh;
+  const tx=tmp.getContext('2d');tx.drawImage(img,0,0);
+  let x0=0,y0=0,x1=nw-1,y1=nh-1;
+  try{
+    const d=tx.getImageData(0,0,nw,nh).data;
+    let minX=nw,minY=nh,maxX=0,maxY=0,found=false;
+    for(let y=0;y<nh;y++){
+      for(let x=0;x<nw;x++){
+        const i=(y*nw+x)*4;
+        if(d[i+3]>20&&(d[i]<246||d[i+1]<246||d[i+2]<246)){
+          if(x<minX)minX=x;if(x>maxX)maxX=x;
+          if(y<minY)minY=y;if(y>maxY)maxY=y;
+          found=true;
+        }
+      }
+    }
+    if(found&&maxX>minX&&maxY>minY){x0=minX;y0=minY;x1=maxX;y1=maxY}
+  }catch{}
+  const bw=x1-x0+1,bh=y1-y0+1,side=Math.max(bw,bh),cx=x0+bw/2,cy=y0+bh/2;
+  const S=640,M=S/2,c=document.createElement('canvas');c.width=c.height=S;
+  const ctx=c.getContext('2d');
+  ctx.save();
+  ctx.beginPath();ctx.arc(M,M,M*0.992,0,Math.PI*2);ctx.clip();
+  ctx.drawImage(img,cx-side/2,cy-side/2,side,side,0,0,S,S);
+  ctx.restore();
+
+  let holeR=M*0.20;
+  try{
+    const imgData=ctx.getImageData(0,0,S,S),id=imgData.data;
+    const isLight=(px,py)=>{
+      const i=(Math.round(py)*S+Math.round(px))*4;
+      return id[i+3]<30||(id[i]>225&&id[i+1]>225&&id[i+2]>225);
+    };
+    const rs=[];
+    for(let k=0;k<32;k++){
+      const ang=k*Math.PI/16;
+      for(let r=6;r<M*0.36;r++){
+        if(!isLight(M+r*Math.cos(ang),M+r*Math.sin(ang))){rs.push(r);break}
+      }
+    }
+    if(rs.length>=16){
+      rs.sort((a,b)=>a-b);
+      const med=rs[rs.length>>1];
+      if(med>=M*0.10&&med<=M*0.32)holeR=med;
+    }
+    const hubOuterR=M*(66/190);
+    const HUB_MIN=0.50, HUB_MAX=0.88;
+    for(let y=0;y<S;y++){
+      for(let x=0;x<S;x++){
+        const dist=Math.hypot(x-M,y-M);
+        if(dist>holeR&&dist<=hubOuterR){
+          const idx=(y*S+x)*4;
+          const lum=(id[idx]+id[idx+1]+id[idx+2])/3;
+          const a=HUB_MIN+(HUB_MAX-HUB_MIN)*((255-lum)/255);
+          id[idx+3]=Math.round(a*255);
+        }
+      }
+    }
+    ctx.putImageData(imgData,0,0);
+  }catch{}
+
+  ctx.save();
+  ctx.globalCompositeOperation='destination-out';
+  const g=ctx.createRadialGradient(M,M,Math.max(1,holeR-1.5),M,M,holeR+0.8);
+  g.addColorStop(0,'rgba(0,0,0,1)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;
+  ctx.beginPath();ctx.arc(M,M,holeR+1,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  let u=c.toDataURL('image/webp',.88);
+  if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');
+  return u;
+}
+
+async function uploadWheelImage(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const cut=await cutoutCdImage(r.result);
+      wheelDataUrl=cut;wheelImg=cut;
+      await save({edited:true});
+      renderWheel();
+      toast('메인 CD 이미지가 적용되었습니다! (흰 배경/구멍 및 반투명 링 처리 완료)');
+      await push({silent:true});
+    }catch{toast('이미지 처리 중 오류가 발생했습니다.','err')}
+  };
+  r.readAsDataURL(f);
+}
+
+/* ===== 저장소 정보 / 이미지 경로 해석 ===== */
+function ghCfg(){try{const c=JSON.parse(ls.get(K.GH)||'null');if(c&&c.owner&&c.repo&&c.token)return{owner:c.owner.trim(),repo:c.repo.trim(),branch:(c.branch||'main').trim()||'main',token:c.token.trim()}}catch{}return null}
+(function(){try{const p=new URLSearchParams(location.search),r=(p.get('repo')||'').trim(),b=(p.get('branch')||'main').trim()||'main';
+ if(r.includes('/')){const[o,n]=r.split('/');if(o&&n)ls.set(K.PUB,JSON.stringify({owner:o,repo:n,branch:b}))}else if(p.get('owner')&&r)ls.set(K.PUB,JSON.stringify({owner:p.get('owner'),repo:r,branch:b}))}catch{}})();
+function repoInfo(){
+  const c=ghCfg();if(c)return c;
+  if(DEFAULT_GITHUB_REPO.owner&&DEFAULT_GITHUB_REPO.repo)return{...DEFAULT_GITHUB_REPO,branch:DEFAULT_GITHUB_REPO.branch||'main',token:''};
+  try{const p=JSON.parse(ls.get(K.PUB)||'null');if(p&&p.owner&&p.repo)return{owner:p.owner,repo:p.repo,branch:p.branch||'main',token:''}}catch{}
+  const h=location.hostname||'';if(h.endsWith('.github.io')){const o=h.replace(/\.github\.io$/i,''),s=location.pathname.split('/').filter(Boolean)[0];return{owner:o,repo:s&&!s.includes('.')?s:`${o}.github.io`,branch:'main',token:''}}
+  return null;
+}
+const rawUrl=(ri,path,ref='')=>`https://raw.githubusercontent.com/${encodeURIComponent(ri.owner)}/${encodeURIComponent(ri.repo)}/${encodeURIComponent(ref||commitSha||ri.branch||'main')}/${path.replace(/^\.?\//,'').split('/').map(encodeURIComponent).join('/')}`;
+function candidates(cd){
+  const img=String(cd.image||'').trim();if(!img)return[];if(img.startsWith('data:')||/^https?:\/\//i.test(img))return[img];
+  const p=img.replace(/^\.?\//,''),l=[],c=cached(cd.id,img);if(c)l.push(c);
+  if(/^https?:$/.test(location.protocol))l.push('./'+p);
+  const ri=repoInfo();if(ri){const br=ri.branch||'main';l.push(rawUrl(ri,p),rawUrl(ri,p,br),`https://cdn.jsdelivr.net/gh/${encodeURIComponent(ri.owner)}/${encodeURIComponent(ri.repo)}@${encodeURIComponent(br)}/${p}`)}
+  return[...new Set(l.filter(Boolean))];
+}
+const imgSrc=cd=>candidates(cd)[0]||discUrl('#27272a','#71717a','NO IMAGE');
+const nk=s=>String(s).startsWith('data:')?'data:'+String(s).length:String(s);
+async function imgErr(el,id){
+  const cd=cds.find(c=>c.id===id);let tried=[];try{tried=JSON.parse(el.dataset.tried||'[]')}catch{}
+  const cur=nk(el.getAttribute('src')||'');if(cur&&!tried.includes(cur))tried.push(cur);
+  const next=cd&&candidates(cd).find(c=>!tried.includes(nk(c)));if(next){el.dataset.tried=JSON.stringify(tried);el.src=next;return}
+  if(cd&&!tried.includes('api')&&String(cd.image||'').includes('images/')){tried.push('api');el.dataset.tried=JSON.stringify(tried);const d=await ghImageData(cd.image,cd.id);if(d){el.src=d;return}}
+  el.onerror=null;el.src=discUrl('#27272a','#71717a','NO IMAGE');
+}
+async function ghImageData(path,id=''){
+  const p=String(path||'').replace(/^\.?\//,''),cfg=ghCfg(),ri=cfg||repoInfo();if(!ri||!p.includes('images/'))return'';
+  const done=d=>{if(id)setCache(id,d,path),DB.set('imageCache',imgCache).catch(()=>{});return d};
+  if(cfg){try{const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${p}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`,{cache:'no-store',headers:{Authorization:`Bearer ${cfg.token}`,Accept:'application/vnd.github.raw'}});
+    if(r.ok){const buf=await r.arrayBuffer(),d=await blobToData(new Blob([buf],{type:p.endsWith('.png')?'image/png':'image/webp'}));if(d.startsWith('data:image/'))return done(d)}}catch{}}
+  for(const br of[commitSha||ri.branch||'main',...(commitSha?[]:['master'])]){try{const r=await fetch(rawUrl(ri,p,br)+'?t='+Date.now(),{mode:'cors',cache:'no-store'});if(r.ok){const d=await blobToData(await r.blob());if(d.startsWith('data:image/'))return done(d)}}catch{}}
+  return'';
+}
+
+/* ===== 샘플 / 헬퍼 ===== */
+function samples(){return[
+ {id:'sample-cd-1',title:'Imaginal Disk',artist:'Magdalena Bay',releaseDate:'2024-08-23',purchaseDate:'2024-10',rating:5,review:'신스팝과 프로그레시브한 전개가 맞물리는 걸작.',tags:['신스팝','팝'],image:discUrl('#1e3a5f','#93c5fd','IMAGINAL DISK','MAGDALENA BAY'),tracks:[{number:'1',title:'She Looked Like Me!',duration:'3:13',rating:4.5,isFavorite:false},{number:'4',title:'Image',duration:'3:32',rating:5,isFavorite:true}]},
+ {id:'sample-cd-2',title:'Everything Is A Lot (2CD)',artist:'백예린',releaseDate:'2020-12-10',purchaseDate:'2023-02',rating:5,review:'비 오는 오후에 어울리는 2디스크 구성.',tags:['재즈','감성'],image:discUrl('#3a4a58','#9fb3c8','EVERYTHING IS A LOT','YERIN BAEK'),tracks:[{number:'1-1',title:'Rest',duration:'3:42',rating:4.5,isFavorite:false},{number:'2-1',title:'Popo',duration:'3:55',rating:5,isFavorite:true}]},
+ {id:'sample-cd-3',title:'사랑으로',artist:'잔나비',releaseDate:'2019-03-13',purchaseDate:'2022-05',rating:4.5,review:'아날로그 질감과 서정적인 가사.',tags:['록','겨울'],image:discUrl('#5c3d2e','#c89d7c','FOR LOVERS','JANNABI'),tracks:[{number:'1',title:'나의 기쁨 나의 노래',duration:'3:36',rating:4.5,isFavorite:false}]}]}
+const yearOf=cd=>(String(cd.purchaseDate||'').match(/^(\d{4})/)||[])[1]||'연도 미상';
+const tagsOf=cd=>Array.isArray(cd.tags)?cd.tags:[];
+const parseTags=s=>[...new Set(String(s||'').split(/[\s,]+/).map(t=>t.replace(/^#+/,'').trim()).filter(Boolean))];
+function trackAvg(cd){
+  const r=(cd.tracks||[]).map(t=>+t.rating||0).filter(v=>v>0);
+  return r.length?r.reduce((a,b)=>a+b,0)/r.length:0;
+}
+function stars(r,cls=''){r=Math.max(0,Math.min(5,+r||0));let h='';
+  for(let i=1;i<=5;i++){const f=r>=i?100:r>=i-.5?50:0;
+    h+=`<span class="star"><span class="star-bg">★</span><span class="star-fg" style="width:${f}%">★</span></span>`}
+  return`<span class="inline-flex items-center align-middle ${cls}" aria-label="별점 ${r}">${h}</span>`}
+function parseNo(s){s=String(s||'').trim();let m=s.match(/^(\d+)\s*-\s*(\d+)(.*)$/);if(m)return{multi:true,disc:+m[1],track:+m[2],suf:m[3]||''};m=s.match(/^(\d+)(.*)$/);return m?{multi:false,disc:0,track:+m[1],suf:m[2]||''}:{multi:false,disc:0,track:1e9,suf:s}}
+const cmpNo=(a,b)=>{a=parseNo(a);b=parseNo(b);return a.disc-b.disc||a.track-b.track||a.suf.localeCompare(b.suf,'ko',{numeric:true})};
+const normNo=(n,i)=>n!=null&&String(n).trim()!==''?String(n).trim():String(i+1);
+
+/* ===== 메인 CD 휠 ===== */
+const pt=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};
+const wedge=(R,r,a0,a1)=>{const[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0),lg=(a1-a0)>180?1:0;return`M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${lg} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}A${r} ${r} 0 ${lg} 0 ${x3.toFixed(2)} ${y3.toFixed(2)}Z`};
+const sortYears=(ks,asc=true)=>ks.sort((a,b)=>a==='연도 미상'?1:b==='연도 미상'?-1:asc?a.localeCompare(b):b.localeCompare(a));
+
+async function resolveWheelDisc(){
+  if(wheelDataUrl&&wheelDataUrl.startsWith('data:image/'))return wheelDataUrl;
+  const c=cached('__wheel__',wheelImg);if(c)return wheelDataUrl=c;
+  if(wheelImg){
+    if(wheelImg.startsWith('data:image/'))return wheelDataUrl=wheelImg;
+    if(wheelImg.includes('images/')){const d=await ghImageData(wheelImg,'__wheel__');if(d)return wheelDataUrl=d}
+    try{const cut=await cutoutCdImage(wheelImg);wheelDataUrl=cut;setCache('__wheel__',cut,wheelImg);return cut}catch{}
+  }
+  for(const p of['./wheel-cd.png','./wheel-cd.jpg','./wheel-cd.webp']){
+    try{const cut=await cutoutCdImage(p);wheelDataUrl=cut;return cut}catch{}
+  }
+  return'';
+}
+
+function renderWheel(){
+  const g={};cds.forEach(c=>{const y=yearOf(c);g[y]=(g[y]||0)+1});const ys=sortYears(Object.keys(g)),svg=$('wheel');
+  if(!ys.length){svg.innerHTML='<text x="200" y="205" text-anchor="middle" fill="#8e8e93" font-size="14">등록된 CD가 없습니다</text>';return}
+  let an=ys.map(y=>Math.max(22,g[y]/cds.length*360));const sum=an.reduce((a,b)=>a+b,0);an=an.map(a=>a/sum*360);
+  const R=190,r=66,rMid=52,rHole=38;
+
+  const fallbackDefs=`<defs>
+    <clipPath id="cdDataClip"><path d="${wedge(R,r,0,359.99)}"/></clipPath>
+    <linearGradient id="cdBase" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#eceef2"/><stop offset="32%" stop-color="#cfd3da"/><stop offset="65%" stop-color="#b4b9c3"/><stop offset="100%" stop-color="#9ca1ac"/>
+    </linearGradient>
+    <radialGradient id="cdSheen" cx="50%" cy="50%" r="50%">
+      <stop offset="38%" stop-color="#ffffff" stop-opacity=".18"/><stop offset="66%" stop-color="#8e94a0" stop-opacity=".08"/><stop offset="92%" stop-color="#ffffff" stop-opacity=".15"/><stop offset="100%" stop-color="#6b707b" stop-opacity=".24"/>
+    </radialGradient>
+    <radialGradient id="hubFrost" cx="50%" cy="50%" r="20%" fx="46%" fy="44%">
+      <stop offset="50%" stop-color="#d7dbe3" stop-opacity=".46"/><stop offset="76%" stop-color="#e3e6ed" stop-opacity=".62"/><stop offset="100%" stop-color="#c9ced8" stop-opacity=".52"/>
+    </radialGradient>
+    <linearGradient id="prismTop" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/><stop offset="22%" stop-color="#60a5fa" stop-opacity=".55"/><stop offset="45%" stop-color="#34d399" stop-opacity=".5"/><stop offset="68%" stop-color="#fde047" stop-opacity=".48"/><stop offset="88%" stop-color="#fb7185" stop-opacity=".44"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+    <linearGradient id="prismBot" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/><stop offset="22%" stop-color="#60a5fa" stop-opacity=".52"/><stop offset="45%" stop-color="#34d399" stop-opacity=".48"/><stop offset="68%" stop-color="#fde047" stop-opacity=".46"/><stop offset="88%" stop-color="#fb7185" stop-opacity=".42"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+    <filter id="prismBlur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="8.5"/></filter>
+  </defs>`;
+
+  const innerHubRing=`<g pointer-events="none">
+    <path d="${wedge(r,rHole,0,359.99)}" fill="${wheelDataUrl?'none':'url(#hubFrost)'}"/>
+    <circle cx="200" cy="200" r="${r}" fill="none" stroke="#8b909b" stroke-opacity=".58" stroke-width="1.2"/>
+  </g>`;
+
+  const discLayer=wheelDataUrl
+    ? `<g pointer-events="none"><image href="${esc(wheelDataUrl)}" x="${200-R}" y="${200-R}" width="${R*2}" height="${R*2}" preserveAspectRatio="xMidYMid meet"/>${innerHubRing}</g>`
+    : `<g pointer-events="none">
+        <g clip-path="url(#cdDataClip)">
+          <circle cx="200" cy="200" r="${R}" fill="url(#cdBase)"/>
+          <circle cx="200" cy="200" r="${R}" fill="url(#cdSheen)"/>
+          <g filter="url(#prismBlur)"><path d="${wedge(R+6,r-4,312,354)}" fill="url(#prismTop)"/><path d="${wedge(R+6,r-4,132,174)}" fill="url(#prismBot)"/></g>
+          <circle cx="200" cy="200" r="142" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+          <circle cx="200" cy="200" r="108" fill="none" stroke="#1d1d1f" stroke-opacity=".06" stroke-width="1"/>
+        </g>
+        ${innerHubRing}
+        <circle cx="200" cy="200" r="${R-1}" fill="none" stroke="#8b909b" stroke-width="2"/>
+      </g>`;
+
+  let cur=0,sectors='',dividers='';
+  ys.forEach((y,i)=>{
+    const a0=cur,a1=cur+Math.min(an[i],359.99);cur+=an[i];
+    const[x0,y0]=pt(R-1.5,a0),[x3,y3]=pt(r,a0),[lx,ly]=pt((R+r)/2+3,(a0+a1)/2),sm=(a1-a0)<30;
+    const[ox,oy]=pt((R+r)/2,(a0+a1)/2),origin=`transform-origin:${ox.toFixed(2)}px ${oy.toFixed(2)}px`;
+    const wd=wedge(R-1.5,r,a0,a1);
+    sectors+=`<g class="sector" onclick="goYear('${esc(y)}',this)">
+      <clipPath id="sc${i}"><path d="${wd}"/></clipPath>
+      <g class="sector-zoom" style="${origin}">
+        <g clip-path="url(#sc${i})">${discLayer}</g>
+        <path d="${wd}" fill="rgba(29,29,31,.12)"/>
+      </g>
+      <path class="sector-hit" d="${wd}"/>
+      <g class="sector-label" style="${origin}" pointer-events="none">
+        <text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" font-size="${sm?10:13.5}" fill="#1d1d1f" font-weight="bold" class="cd-label">${esc(y)}</text>
+        <text x="${lx.toFixed(2)}" y="${(ly+(sm?11:15)).toFixed(2)}" text-anchor="middle" font-size="8.5" fill="#1d1d1f" font-weight="bold" opacity=".82" class="cd-label">${g[y]}장</text>
+      </g>
+    </g>`;
+    if(ys.length>1){
+      dividers+=`<line x1="${x3.toFixed(2)}" y1="${y3.toFixed(2)}" x2="${x0.toFixed(2)}" y2="${y0.toFixed(2)}" stroke="#1d1d1f" stroke-opacity=".72" stroke-width="1.35" stroke-dasharray="4 4" stroke-linecap="round" pointer-events="none"/>`;
+    }
+  });
+
+  svg.innerHTML=`${wheelDataUrl?'':fallbackDefs}<g class="spin">${discLayer}${sectors}${dividers}</g>`;
+}
+
+/* ===== 화면 전환 / 목록 ===== */
+function setNav(){const on='bg-ink text-white font-bold';$('navHome').className='px-3 py-1.5 rounded-full '+(view==='home'?on:'');$('navList').className='px-3 py-1.5 rounded-full '+(view==='list'?on:'')}
+function showHome(){view='home';$('homeView').classList.remove('hidden');$('listView').classList.add('hidden');setNav();scrollTo(0,0)}
+function showList(){view='list';$('homeView').classList.add('hidden');$('listView').classList.remove('hidden');setNav();renderList();scrollTo(0,0)}
+function setShelfMode(m){shelfMode=m==='all'?'all':'yearly';renderList()}
+function setLayout(m){layoutMode=m==='list'?'list':'grid';renderList()}
+function goYear(y,el){
+  if(el)el.classList.add('is-pressed');
+  setTimeout(()=>{
+    if(el)el.classList.remove('is-pressed');
+    shelfMode='yearly';$('q').value='';showList();
+    setTimeout(()=>{const sec=document.getElementById('year-'+y);if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});sec.classList.remove('hl');void sec.offsetWidth;sec.classList.add('hl')}},60);
+  },420);
+}
+function setQuery(v){$('q').value=v;if(view!=='list')showList();else{renderList();scrollTo(0,0)}}
+function toggleTag(t){
+  const cur=$('q').value.trim().toLowerCase();
+  setQuery(cur==='#'+String(t).toLowerCase()?'':'#'+t);
+}
+const isTagActive=t=>$('q').value.trim().toLowerCase()==='#'+String(t).toLowerCase();
+function matches(cd,q){const tk=q.toLowerCase().split(/\s+/).filter(Boolean),tg=tagsOf(cd).map(t=>t.toLowerCase());
+  const tx=[cd.title,cd.artist,cd.review,...(cd.tracks||[]).map(t=>t.title),...tg].join(' ').toLowerCase();
+  return tk.every(t=>t.startsWith('#')?(t.length>1&&tg.some(x=>x.includes(t.slice(1)))):tx.includes(t))}
+function cardHtml(cd,tagSort){
+  const id=esc(cd.id);
+  const pl=(cd.purchaseDate?`<p class="text-[11px] text-muted mt-1">${esc(cd.purchaseDate.replace('-','.'))} 구매</p>`:'')
+    +(tagSort==='r'&&cd.releaseDate?`<p class="text-[11px] text-muted">${esc(cd.releaseDate)} 발매</p>`:'');
+  const tpl=(tagSort==='t')?`<p class="text-[11px] text-muted mt-1">추천곡 평균 ★ ${trackAvg(cd).toFixed(2)}</p>`:'';
+  return`<article onclick="openDetail('${id}')" class="cd-card relative flex flex-col items-center text-center cursor-pointer select-none group">
+   ${admin?`<button onclick="event.stopPropagation();openForm('${id}')" class="absolute top-0 right-0 z-10 btn !py-1 shadow-sm">수정</button>`:''}
+   <div class="w-40 h-40 sm:w-48 sm:h-48 p-1"><img class="cd-img w-full h-full object-contain" loading="lazy" src="${esc(imgSrc(cd))}" onerror="imgErr(this,'${id}')" alt="${esc(cd.title)}"></div>
+   <h3 class="mt-3 text-sm font-bold line-clamp-1 group-hover:underline underline-offset-4">${esc(cd.title)}</h3><p class="text-xs text-muted line-clamp-1">${esc(cd.artist)}</p>
+   <p class="text-xs mt-1">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></p>${pl}${tpl}
+   <div class="mt-1.5 flex flex-wrap justify-center gap-1">${tagsOf(cd).map(t=>`<button onclick="event.stopPropagation();toggleTag('${esc(t)}')" class="text-[10px] px-1.5 py-0.5 rounded-full ${isTagActive(t)?'bg-gray-300 text-ink font-bold':'bg-stoneSoft text-muted hover:text-ink'}">#${esc(t)}</button>`).join('')}</div></article>`;
+}
+function rowHtml(cd,idx,tagSort){
+  const id=esc(cd.id);
+  const tpl=(tagSort==='t')?`<span class="text-[11px] text-muted shrink-0">추천곡 ★ ${trackAvg(cd).toFixed(2)}</span>`:'';
+  const rel=(tagSort==='r'&&cd.releaseDate)?`<span class="hidden md:block text-[11px] text-muted shrink-0">${esc(cd.releaseDate)} 발매</span>`:'';
+  return `<article onclick="openDetail('${id}')" class="flex items-center gap-3 py-2.5 px-2 border-b border-hairline cursor-pointer hover:bg-stoneSoft text-sm">
+    <span class="w-8 text-right text-xs text-muted tabular-nums shrink-0">${idx}</span>
+    <div class="min-w-0 flex-1">
+      <b class="block truncate">${esc(cd.title)}</b>
+      <span class="block text-xs text-muted truncate">${esc(cd.artist)}</span>
+    </div>
+    ${rel}${tpl}
+    <span class="text-xs text-muted shrink-0 tabular-nums">${esc((cd.purchaseDate||'').replace('-','.'))}</span>
+    <span class="shrink-0 text-xs">${stars(cd.rating)} <b class="text-muted">${(+cd.rating||0).toFixed(1)}</b></span>
+    ${admin?`<button onclick="event.stopPropagation();openForm('${id}')" class="btn !py-1 shrink-0">수정</button>`:''}
+  </article>`;
+}
+function itemsHtml(arr,ts){
+  if(layoutMode==='list')return `<div class="border-t border-hairline">${arr.map((c,i)=>rowHtml(c,i+1,ts)).join('')}</div>`;
+  return `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">${arr.map(c=>cardHtml(c,ts)).join('')}</div>`;
+}
+function renderList(){
+  $('cnt').textContent=`(${cds.length})`;$('homeCnt').textContent=cds.length;
+  const q=$('q').value.trim(),sort=$('sort').value,at={};cds.forEach(c=>tagsOf(c).forEach(t=>at[t]=(at[t]||0)+1));
+  $('tagBar').innerHTML=Object.keys(at).sort().map(t=>`<button onclick="toggleTag('${esc(t)}')" class="text-xs px-2.5 py-1 rounded-full border ${isTagActive(t)?'bg-gray-300 border-gray-400 text-ink font-bold':'border-hairline bg-white hover:bg-stoneSoft'}">#${esc(t)} <span class="${isTagActive(t)?'text-ink/70':'text-muted'}">${at[t]}</span></button>`).join('')||'<span class="text-xs text-muted">등록된 태그가 없습니다. 관리자 모드에서 CD 수정 시 #태그를 입력해 보세요.</span>';
+  let l=cds.filter(c=>!q||matches(c,q));
+  const byPurchaseDesc=(a,b)=>(b.purchaseDate||'0').localeCompare(a.purchaseDate||'0');
+  const f={'custom':byPurchaseDesc,'purchase-desc':byPurchaseDesc,'purchase-asc':(a,b)=>(a.purchaseDate||'9').localeCompare(b.purchaseDate||'9'),'release-desc':(a,b)=>(b.releaseDate||'0').localeCompare(a.releaseDate||'0'),'release-asc':(a,b)=>(a.releaseDate||'9').localeCompare(b.releaseDate||'9'),'rating':(a,b)=>(+b.rating||0)-(+a.rating||0),'track-rating':(a,b)=>trackAvg(b)-trackAvg(a)||(+b.rating||0)-(+a.rating||0)}[sort];
+  l=[...l];if(f)l.sort(f);$('empty').classList.toggle('hidden',l.length>0);
+  const vy=$('vmYearly'),va=$('vmAll'),on='px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white',off='px-3 py-1.5 rounded-full text-xs text-muted hover:text-ink';
+  vy.className=shelfMode==='yearly'?on:off;va.className=shelfMode==='all'?on:off;
+  $('lmGrid').className=layoutMode==='grid'?on:off;$('lmList').className=layoutMode==='list'?on:off;
+  const ts=sort.startsWith('release')?'r':sort==='track-rating'?'t':'';
+  const m=new Map();l.forEach(c=>{const y=yearOf(c);if(!m.has(y))m.set(y,[]);m.get(y).push(c)});
+  const ks=sortYears([...m.keys()],sort==='purchase-asc'||sort==='release-asc');
+  if(shelfMode==='all'){$('listBox').innerHTML=itemsHtml(l,ts);return}
+  $('listBox').innerHTML=ks.map(y=>`<section id="year-${esc(y)}" class="year-sec mb-14"><div class="flex items-baseline gap-2 mb-8 pb-2 border-b border-hairline"><h3 class="text-xl font-bold tabular-nums">${esc(y)}</h3><span class="text-xs text-muted">${m.get(y).length}개</span></div>
+   ${itemsHtml(m.get(y),ts)}</section>`).join('');
+}
+function refresh(){renderWheel();renderList()}
+
+/* ===== 미리듣기 재생 ===== */
+const pv=new Audio();let pvNo=null;pv.preload='none';
+function pvMark(){document.querySelectorAll('.pv-no').forEach(b=>{const on=pvNo!==null&&b.dataset.no===pvNo;b.classList.toggle('playing',on);b.querySelector('.pv-i').textContent=on?'■':'▶'})}
+function stopPreview(){pv.pause();pvNo=null;pvMark()}
+pv.onended=stopPreview;
+async function playPreview(num){
+  if(pvNo===String(num)){stopPreview();return}
+  const cd=cds.find(c=>c.id===detailId),t=cd&&(cd.tracks||[]).find((x,i)=>normNo(x.number,i)===String(num));
+  if(!t)return;
+  pv.pause();pvNo=String(num);pvMark();
+  try{pv.src=t.previewUrl;await pv.play()}
+  catch{
+    try{
+      const j=await itunes(`https://itunes.apple.com/lookup?id=${t.trackId}&country=${t.cc||'kr'}`);
+      const u=(j.results||[])[0]?.previewUrl;
+      if(u){t.previewUrl=u;save({edited:false});pv.src=u;await pv.play();return}
+    }catch{}
+    stopPreview();toast('미리듣기를 재생할 수 없습니다.','err');
+  }
+}
+
+/* ===== 상세 ===== */
+function openDetail(id){const cd=cds.find(c=>c.id===id);if(!cd)return;detailId=id;detailSort='number';openModal('detailModal');renderDetail()}
+function closeDetail(){stopPreview();closeModal('detailModal');detailId=null}
+function setDetailSort(v){stopPreview();detailSort=v;renderDetail()}
+function trackRow(t,num){
+  const noHtml=(t.trackId||t.previewUrl)
+    ?`<button onclick="playPreview('${esc(t.number)}')" data-no="${esc(t.number)}" class="pv-no w-6 shrink-0 text-right text-xs text-muted tabular-nums"><span class="pv-n">${esc(num)}</span><span class="pv-i">▶</span></button>`
+    :`<span class="w-6 text-right text-xs text-muted tabular-nums shrink-0">${esc(num)}</span>`;
+  return`<div class="flex items-center justify-between gap-3 py-2.5 px-1.5 border-b border-hairline text-sm hover:bg-paper"><div class="flex items-center gap-3 min-w-0">${noHtml}<span class="truncate ${t.isFavorite?'font-bold':''}">${esc(t.title)}</span>${t.isFavorite?'<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-200 shrink-0">♥ 최애</span>':''}</div><div class="flex items-center gap-3 shrink-0 text-xs">${t.rating>0?`${stars(t.rating,'hidden sm:inline')}<b class="text-ink/80 w-6 text-right">${t.rating.toFixed(1)}</b>`:'<span class="text-muted/60">-</span>'}<span class="text-muted w-10 text-right tabular-nums">${esc(t.duration)}</span></div></div>`}
+function sortTr(a,mode){const c=[...a];if(mode==='rating-desc')c.sort((x,y)=>y.rating-x.rating||cmpNo(x.number,y.number));else if(mode==='rating-asc')c.sort((x,y)=>x.rating-y.rating||cmpNo(x.number,y.number));else c.sort((x,y)=>cmpNo(x.number,y.number));return c}
+function renderDetail(){
+  stopPreview();
+  const cd=cds.find(c=>c.id===detailId);if(!cd)return;
+  const tr=(cd.tracks||[]).map((t,i)=>{const n=normNo(t.number,i);return{number:n,p:parseNo(n),title:t.title||'Track '+n,duration:t.duration||'',rating:+t.rating||0,isFavorite:!!t.isFavorite,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}});
+  let list='';
+  if(!tr.length)list='<p class="py-8 text-center text-xs text-muted">등록된 추천곡이 없습니다.</p>';
+  else if(tr.some(t=>t.p.multi)){const dm=new Map();tr.forEach(t=>{const d=t.p.multi?t.p.disc:1;if(!dm.has(d))dm.set(d,[]);dm.get(d).push({...t,dn:t.p.multi?t.p.track+t.p.suf:t.number})});
+    list=[...dm.keys()].sort((a,b)=>a-b).map(d=>{const a=sortTr(dm.get(d),detailSort);return`<div><div class="bg-paper px-2 py-2 flex justify-between border-b border-hairline"><span class="text-[11px] font-bold tracking-widest text-ink/75">DISC ${d}</span><span class="text-[11px] text-muted">${a.length}곡</span></div>${a.map(t=>trackRow(t,t.dn)).join('')}</div>`}).join('')}
+  else list=sortTr(tr,detailSort).map(t=>trackRow(t,t.number)).join('');
+  $('detailBody').innerHTML=`<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+   <div class="md:col-span-5 flex flex-col items-center"><img id="dImg" src="${esc(imgSrc(cd))}" onerror="imgErr(this,'${esc(cd.id)}')" onclick="spinDetail()" class="w-48 h-48 object-contain cursor-pointer" style="filter:drop-shadow(0 20px 28px rgba(0,0,0,.2))">
+     <button id="spinBtn" onclick="spinDetail()" class="btn mt-3">디스크 회전하기</button></div>
+   <div class="md:col-span-7"><h3 class="text-xl sm:text-2xl font-bold leading-snug">${esc(cd.title)}</h3>
+    <p class="text-sm text-muted mt-1">${esc(cd.artist)} · ${esc(cd.releaseDate||'발매일 미상')}${cd.purchaseDate?' · '+esc(cd.purchaseDate.replace('-','.'))+' 구매':''}</p>
+    <p class="mt-2">${stars(cd.rating)} <b>${(+cd.rating||0).toFixed(1)}</b> <span class="text-xs text-muted">/ 5.0</span></p>
+    <div class="mt-2 flex flex-wrap gap-1">${tagsOf(cd).map(t=>`<button onclick="closeDetail();toggleTag('${esc(t)}')" class="text-xs px-2 py-0.5 rounded-full ${isTagActive(t)?'bg-gray-300 text-ink font-bold':'bg-stoneSoft text-muted hover:text-ink'}">#${esc(t)}</button>`).join('')}</div>
+    <h4 class="text-xs font-bold text-muted mt-4 mb-1.5">짧은 리뷰</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.review&&cd.review.trim()?cd.review:'작성된 짧은 리뷰가 없습니다.')}</p></div></div>
+   <div class="flex items-center justify-between mt-7 pb-3"><div><b class="text-sm">추천곡</b> <span class="text-xs text-muted">${tr.length}곡</span></div>
+    <label class="text-xs text-muted">트랙 정렬: <select onchange="setDetailSort(this.value)" class="px-2 py-1 text-xs bg-paper border border-hairline rounded-lg text-ink">${[['number','트랙번호순 (기본)'],['rating-desc','별점 높은순'],['rating-asc','별점 낮은순']].map(([v,l])=>`<option value="${v}" ${detailSort===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+   <div class="border-t border-hairline">${list}</div>
+   ${admin?`<div class="flex justify-between mt-5"><button onclick="delCd('${esc(cd.id)}')" class="btn !text-red-600">컬렉션에서 삭제</button><button onclick="closeDetail();openForm('${esc(cd.id)}')" class="btn btn-dark">정보 및 추천곡 수정</button></div>`:''}`;
+  pvMark();
+}
+function spinDetail(){const i=$('dImg'),b=$('spinBtn');if(!i)return;const on=i.classList.toggle('disc-spinning');b.textContent=on?'디스크 정지하기':'디스크 회전하기'}
+function confirmBox(t,m,fn){$('cfTitle').textContent=t;$('cfMsg').textContent=m;$('cfOk').onclick=async()=>{closeModal('confirmModal');await fn()};openModal('confirmModal')}
+function delCd(id){const cd=cds.find(c=>c.id===id);if(!cd)return;confirmBox(`"${cd.title}" 삭제`,'이 CD와 추천곡 기록을 영구적으로 삭제하시겠습니까?',async()=>{cds=cds.filter(c=>c.id!==id);delete imgCache[id];await save();closeDetail();refresh();toast('CD가 삭제되었습니다.');await push({silent:true})})}
+
+/* ===== 관리자 / 설정 ===== */
+function updateAdmin(){$('adminBtn').textContent=admin?'잠금':'관리자';$('adminBar').classList.toggle('hidden',!admin);renderList();if(detailId)renderDetail()}
+function adminClick(){if(admin){admin=false;updateAdmin();toast('관리자 모드가 잠금 처리되었습니다.')}else{$('pwIn').value='';$('pwErr').classList.add('hidden');openModal('pwModal');setTimeout(()=>$('pwIn').focus(),60)}}
+async function login(e){e.preventDefault();if(await sha($('pwIn').value)===(ls.get(K.PW)||DEFAULT_HASH)){admin=true;closeModal('pwModal');updateAdmin();updateStat();toast('관리자 편집 모드가 활성화되었습니다.')}else{$('pwErr').classList.remove('hidden');$('pwIn').select()}}
+function applyTitle(t){t=(t||'').trim()||'MY CD ARCHIVE';ls.set(K.TITLE,t);document.title=`${t} — 개인 CD 컬렉션 쇼케이스`;$('siteTitleDisplay').textContent=t;$('footerName').textContent=t}
+function openSettings(){if(!admin)return;$('titleIn').value=ls.get(K.TITLE)||'MY CD ARCHIVE';$('pw1').value=$('pw2').value='';$('pwChgErr').classList.add('hidden');openModal('setModal')}
+async function saveTitle(e){e.preventDefault();applyTitle($('titleIn').value);ls.set(K.DIRTY,'1');toast('아카이브 타이틀이 저장되었습니다.');await push({silent:true})}
+async function savePw(e){e.preventDefault();const a=$('pw1').value,b=$('pw2').value,er=$('pwChgErr');
+  if(a.length<4||a!==b){er.textContent=a.length<4?'비밀번호는 4자 이상으로 입력해 주세요.':'새 비밀번호와 확인 비밀번호가 일치하지 않습니다.';er.classList.remove('hidden');return}
+  er.classList.add('hidden');ls.set(K.PW,await sha(a));$('pw1').value=$('pw2').value='';ls.set(K.DIRTY,'1');toast('관리자 비밀번호가 변경되었습니다.');await push({silent:true})}
+function backup(){const b=new Blob([payload(true)],{type:'application/json;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cd-archive-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();toast('JSON 백업 파일이 다운로드되었습니다.')}
+function restore(e){const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=async()=>{try{const p=JSON.parse(r.result);if(Array.isArray(p)){cds=p;await save();refresh()}else if(p&&Array.isArray(p.cds))await applyPayload(p,true);else throw new Error('올바른 CD 아카이브 JSON 형식이 아닙니다.');toast(`${cds.length}장의 CD를 복원했습니다.`);await push({silent:true})}catch(er){toast('JSON 복원 실패: '+er.message,'err')}};r.readAsText(f,'utf-8')}
+
+/* ===== 폼 ===== */
+function compBanner(before,after,fmt){const el=$('compInfo');if(after<=0)return;el.textContent=before>0?`원본 ${bytesFmt(before)} → ${bytesFmt(after)} 자동 압축 완료 (${fmt}${before>after?` · ${Math.round((1-after/before)*100)}% 절감`:''}${pixel?' · 픽셀화 적용':''})`:`변환 완료: ${bytesFmt(after)} (${fmt}${pixel?' · 픽셀화 적용':''})`;el.classList.remove('hidden')}
+function pixUI(){const b=$('pixBtn');b.className='btn'+(pixel?' btn-dark':'');b.textContent=pixel?'픽셀화 ON':'픽셀화'}
+function updateRatingUI(){
+  const v=+$('fRating').value||0;
+  $('fRatingVal').textContent=v.toFixed(1);
+  $('fRatingStars').innerHTML=stars(v);
+}
+function openForm(id){
+  if(!admin)return;const cd=id&&cds.find(c=>c.id===id);rawBytes=0;pixel=false;pixUI();$('fCircle').checked=false;$('compInfo').classList.add('hidden');$('bulkBox').classList.add('hidden');
+  $('formTitle').textContent=cd?'CD 정보 및 추천곡 수정':'새 CD 등록';$('fId').value=cd?cd.id:'';
+  $('fTitle').value=cd?cd.title:'';$('fArtist').value=cd?cd.artist:'';$('fRelease').value=cd?cd.releaseDate||'':new Date().toISOString().slice(0,10);
+  $('fPurchase').value=cd?cd.purchaseDate||'':new Date().toISOString().slice(0,7);$('fRating').value=cd?cd.rating:4.5;updateRatingUI();
+  $('fReview').value=cd?cd.review||'':'';$('fTags').value=cd?tagsOf(cd).map(t=>'#'+t).join(' '):'';
+  const fi=$('fImg');fi.dataset.tried='[]';
+  if(cd){baseImg=cached(cd.id,cd.image)||imgSrc(cd);fi.onerror=()=>imgErr(fi,cd.id);fi.src=imgSrc(cd);
+    $('fUrl').value=/^https?:\/\//i.test(cd.image||'')?cd.image:'';
+    if(String(cd.image||'').includes('images/')&&!baseImg.startsWith('data:'))ghImageData(cd.image,cd.id).then(d=>{if(d&&$('fId').value===cd.id){baseImg=d;compBanner(0,dataBytes(d),'현재 이미지')}});
+    else if(dataBytes(baseImg))compBanner(0,dataBytes(baseImg),'현재 이미지');
+    tracksState=(cd.tracks||[]).map((t,i)=>({number:normNo(t.number,i),title:t.title||'',duration:t.duration||'',rating:+t.rating||4,isFavorite:!!t.isFavorite,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}))}
+  else{baseImg=discUrl();fi.onerror=null;fi.src=baseImg;$('fUrl').value='';tracksState=[{number:'1',title:'',duration:'',rating:4.5,isFavorite:true}]}
+  renderTracks();openModal('formModal');
+}
+function loadImage(e){const f=e.target.files[0];if(!f)return;rawBytes=f.size;const r=new FileReader();r.onload=()=>{baseImg=r.result;$('fUrl').value='';reprocess()};r.readAsDataURL(f)}
+function urlInput(v){v=v.trim();if(!v)return;rawBytes=0;pixel=false;pixUI();baseImg=v;$('fImg').onerror=null;$('fImg').src=v;$('compInfo').classList.add('hidden')}
+function defaultDisc(){rawBytes=0;baseImg=discUrl('#27272a','#71717a',($('fTitle').value||'COMPACT DISC').toUpperCase(),($('fArtist').value||'DIGITAL AUDIO').toUpperCase());$('fUrl').value='';reprocess();toast('기본 원형 CD 아트워크가 생성되었습니다.')}
+async function baseData(){
+  if(!baseImg||baseImg.startsWith('data:'))return baseImg;
+  const id=$('fId').value,cd=id&&cds.find(c=>c.id===id);
+  if(cd&&String(cd.image||'').includes('images/')){const d=await ghImageData(cd.image,cd.id);if(d)return baseImg=d}
+  try{const r=await fetch(baseImg+(baseImg.includes('?')?'&':'?')+'_cors='+Date.now(),{mode:'cors',cache:'no-store'});if(r.ok){const d=await blobToData(await r.blob());if(d.startsWith('data:image/'))return baseImg=d}}catch{}
+  return baseImg;
+}
+async function reprocess(opts={}){
+  const src=await baseData();if(!src)return;
+  try{const img=await loadImg(src),res=renderImg(img,{circ:$('fCircle').checked,pix:opts.pix!==undefined?opts.pix:pixel});
+    $('fImg').onerror=null;$('fImg').src=res.dataUrl;compBanner(rawBytes||dataBytes(src),res.bytes,res.format);if(opts.ok)opts.ok()}catch{toast('외부 URL 이미지는 브라우저 보안 정책상 가공할 수 없습니다. 파일로 업로드해 주세요.','err')}
+}
+function togglePixel(){const n=!pixel;reprocess({pix:n,ok:()=>{pixel=n;pixUI();toast(n?'앨범 커버가 적정 도트(60×60)로 픽셀화되었습니다.':'픽셀화가 해제되어 원본 화질로 복원되었습니다.')}})}
+function renderTracks(){
+  const R=[5,4.5,4,3.5,3,2.5,2,1.5,1,.5,0];
+  $('fTracks').innerHTML=tracksState.length?tracksState.map((t,i)=>`<div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-2 rounded-xl bg-paper border border-hairline">
+   <input value="${esc(t.number)}" placeholder="1 / 1-1" title="트랙번호" oninput="tracksState[${i}].number=this.value" class="w-14 px-1.5 py-1.5 text-xs font-bold text-center bg-white border border-hairline rounded-lg shrink-0">
+   <input value="${esc(t.title)}" placeholder="곡 제목 입력" oninput="tracksState[${i}].title=this.value" class="flex-1 min-w-[120px] px-2.5 py-1.5 text-xs bg-white border border-hairline rounded-lg">
+   <input value="${esc(t.duration)}" placeholder="3:20" oninput="tracksState[${i}].duration=this.value" class="w-14 px-2 py-1.5 text-xs text-center bg-white border border-hairline rounded-lg">
+   <select onchange="tracksState[${i}].rating=parseFloat(this.value)" class="px-2 py-1.5 text-xs bg-white border border-hairline rounded-lg">${R.map(r=>`<option value="${r}" ${+t.rating===r?'selected':''}>${r?'★ '+r.toFixed(1):'별점 없음'}</option>`).join('')}</select>
+   <button type="button" onclick="tracksState[${i}].isFavorite=!tracksState[${i}].isFavorite;renderTracks()" class="px-2 py-1.5 rounded-lg text-xs border ${t.isFavorite?'bg-rose-50 border-rose-200 text-rose-600 font-bold':'bg-white border-hairline text-muted'}">♥</button>
+   <button type="button" ${i?'':'disabled'} onclick="mvTrack(${i},-1)" class="w-6 h-6 text-xs text-muted disabled:opacity-30">↑</button><button type="button" ${i===tracksState.length-1?'disabled':''} onclick="mvTrack(${i},1)" class="w-6 h-6 text-xs text-muted disabled:opacity-30">↓</button>
+   <button type="button" onclick="tracksState.splice(${i},1);renderTracks()" class="w-6 h-6 text-xs text-red-500">✕</button></div>`).join(''):'<div class="py-4 text-center text-xs text-muted border border-dashed border-hairline rounded-xl">등록된 트랙이 없습니다. [+ 트랙 추가]를 눌러주세요.</div>';
+}
+function mvTrack(i,d){const j=i+d;if(j<0||j>=tracksState.length)return;[tracksState[i],tracksState[j]]=[tracksState[j],tracksState[i]];renderTracks()}
+function addTrack(){const l=tracksState[tracksState.length-1];let n=String(tracksState.length+1);if(l){const m=String(l.number).match(/^(\d+)\s*-\s*(\d+)$/);if(m)n=`${m[1]}-${+m[2]+1}`;else if(/^\d+$/.test(String(l.number).trim()))n=String(+l.number+1)}tracksState.push({number:n,title:'',duration:'',rating:4,isFavorite:false});renderTracks()}
+function bulkApply(replace){
+  const lines=$('bulkText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return toast('붙여넣을 트랙 내용을 입력해 주세요.','err');
+  const off=replace?0:tracksState.length;
+  const arr=lines.map((line,i)=>{let c=line,num='';const m=c.match(/^(\d+(?:\s*-\s*\d+)?)(?:[\.\)\:]|\s+-\s+|\s+)\s*(.+)$/);if(m){num=m[1].replace(/\s+/g,'');c=m[2].trim()}else num=String(off+i+1);
+    let dur='';const d=c.match(/(?:[\-\–\—\|\t]\s*|\s+)(\d{1,2}:\d{2})$/);if(d){dur=d[1];c=c.slice(0,d.index).trim()}return{number:num,title:c||line,duration:dur,rating:4,isFavorite:false}});
+  tracksState=replace?arr:[...tracksState,...arr];$('bulkBox').classList.add('hidden');$('bulkText').value='';renderTracks();toast(`${arr.length}개의 트랙이 목록에 반영되었습니다.`)}
+async function saveForm(e){
+  e.preventDefault();if(!admin)return;
+  if(!$('fPurchase').value){toast('구매 년/월을 입력해 주세요.','err');return}
+  const id=$('fId').value,url=$('fUrl').value.trim(),prev=$('fImg').src;
+  const d={title:$('fTitle').value.trim(),artist:$('fArtist').value.trim(),releaseDate:$('fRelease').value,purchaseDate:$('fPurchase').value,rating:parseFloat($('fRating').value)||0,review:$('fReview').value.trim(),tags:parseTags($('fTags').value),
+   tracks:tracksState.filter(t=>t.title&&t.title.trim()).map((t,i)=>({number:normNo(t.number,i),title:t.title.trim(),duration:(t.duration||'').trim(),rating:+t.rating||0,isFavorite:!!t.isFavorite,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}))};
+  if(id){const i=cds.findIndex(c=>c.id===id);if(i<0)return;let img=cds[i].image;if(url){img=url;delete imgCache[id]}else if(prev.startsWith('data:image/'))img=prev;cds[i]={...cds[i],...d,image:img};toast('CD 정보가 수정되었습니다.')}
+  else{cds.unshift({id:`cd-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,...d,image:url||prev});toast('새 CD가 컬렉션에 추가되었습니다.')}
+  await save();closeModal('formModal');refresh();await push({silent:true});
+}
+
+/* ===== 앨범 검색 (iTunes + MusicBrainz) ===== */
+let albumRes=[],albumSel=null,albumTracks=[],asTok=0;
+const fmtMs=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function jsonp(url,ms=8000){return new Promise((res,rej)=>{
+  const cb='_it'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');
+  const cleanup=()=>{clearTimeout(t);delete window[cb];s.remove()};
+  const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},ms);
+  window[cb]=d=>{cleanup();res(d)};
+  s.onerror=()=>{cleanup();rej(new Error('jsonp'))};
+  s.src=url+'&callback='+cb;document.head.appendChild(s)})}
+async function itunes(url){
+  try{const r=await fetchTimeout(url,{},8000);if(r.ok)return await r.json()}catch{}
+  return await jsonp(url);
+}
+
+async function searchItunes(term){
+  for(const cc of['kr','us']){
+    const j=await itunes(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&country=${cc}&limit=10`);
+    const out=(j.results||[]).filter(a=>a.collectionId).map(a=>({src:'itunes',id:String(a.collectionId),cc,
+      title:a.collectionName,artist:a.artistName,year:(a.releaseDate||'').slice(0,4),date:(a.releaseDate||'').slice(0,10),
+      trackCount:a.trackCount,thumb:a.artworkUrl100||'',cover:(a.artworkUrl100||'').replace(/\/\d+x\d+bb/,'/600x600bb')}));
+    if(out.length)return out;
+  }
+  return[];
+}
+async function tracksItunes(a){
+  const j=await itunes(`https://itunes.apple.com/lookup?id=${a.id}&entity=song&country=${a.cc}&limit=200`);
+  const s=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName);
+  const multi=s.some(x=>(x.discNumber||1)>1);
+  s.sort((x,y)=>(x.discNumber||1)-(y.discNumber||1)||(x.trackNumber||0)-(y.trackNumber||0));
+  return s.map(x=>({number:multi?`${x.discNumber||1}-${x.trackNumber}`:String(x.trackNumber),title:x.trackName,duration:x.trackTimeMillis?fmtMs(x.trackTimeMillis):'',trackId:x.trackId,previewUrl:x.previewUrl||'',cc:a.cc}));
+}
+
+async function searchMb(t,a){
+  const q=[t&&`release:"${t.replace(/"/g,'')}"`,a&&`artist:"${a.replace(/"/g,'')}"`].filter(Boolean).join(' AND ');
+  const r=await fetchTimeout(`https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(q)}&fmt=json&limit=12`,{},12000);
+  if(!r.ok)throw new Error('MusicBrainz HTTP '+r.status);
+  const j=await r.json();
+  return(j.releases||[]).map(x=>({src:'mb',id:x.id,
+    title:x.title+(x.disambiguation?` (${x.disambiguation})`:''),
+    artist:(x['artist-credit']||[]).map(c=>(c.name||'')+(c.joinphrase||'')).join(''),
+    year:(x.date||'').slice(0,4),date:x.date||'',trackCount:x['track-count'],country:x.country||'',
+    thumb:`https://coverartarchive.org/release/${x.id}/front-250`,cover:`https://coverartarchive.org/release/${x.id}/front-500`}));
+}
+async function tracksMb(a){
+  const r=await fetchTimeout(`https://musicbrainz.org/ws/2/release/${a.id}?inc=recordings&fmt=json`,{},12000);
+  if(!r.ok)throw new Error('MusicBrainz HTTP '+r.status);
+  const j=await r.json(),media=j.media||[],multi=media.length>1,out=[];
+  media.forEach((m,mi)=>(m.tracks||[]).forEach((t,ti)=>{const n=t.position||ti+1;
+    out.push({number:multi?`${m.position||mi+1}-${n}`:String(n),title:t.title,duration:t.length?fmtMs(t.length):''})}));
+  return out;
+}
+
+function openAlbumSearch(){
+  if(!admin)return;
+  $('asT').value=$('fTitle').value.trim().replace(/\s*[\(\[][^\)\]]*[\)\]]\s*$/,'');
+  $('asA').value=$('fArtist').value.trim();
+  $('asStep1').classList.remove('hidden');$('asStep2').classList.add('hidden');
+  $('asResults').innerHTML='';$('asMsg').textContent='';albumRes=[];
+  $('asDate').checked=false;$('asCover').checked=false;
+  openModal('albumModal');
+  if($('asT').value||$('asA').value)asSearch('auto');else setTimeout(()=>$('asT').focus(),60);
+}
+function asRenderResults(list){
+  $('asResults').innerHTML=list.map((a,i)=>`<button type="button" onclick="asPick(${i})" class="w-full flex items-center gap-3 p-2 rounded-xl bg-white border border-hairline hover:bg-stoneSoft text-left">
+    <img src="${esc(a.thumb)}" loading="lazy" onerror="this.style.visibility='hidden'" class="w-12 h-12 rounded-lg object-cover bg-stoneSoft shrink-0">
+    <span class="min-w-0 flex-1"><b class="block truncate text-sm">${esc(a.title)}</b><span class="block truncate text-xs text-muted">${esc(a.artist)} · ${esc(a.year||'연도 미상')}${a.trackCount?` · ${a.trackCount}곡`:''}${a.country?' · '+esc(a.country):''}</span></span>
+    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-stoneSoft text-muted shrink-0">${a.src==='itunes'?'iTunes':'MusicBrainz'}</span></button>`).join('');
+}
+async function asSearch(mode='auto'){
+  const t=$('asT').value.trim(),a=$('asA').value.trim();
+  if(!t&&!a)return toast('앨범명이나 아티스트를 입력해 주세요.','err');
+  const tok=++asTok,msg=$('asMsg'),errs=[];$('asResults').innerHTML='';
+  const run=async src=>{msg.textContent=(src==='itunes'?'iTunes':'MusicBrainz')+'에서 검색 중...';
+    try{return src==='itunes'?await searchItunes(`${t} ${a}`.trim()):await searchMb(t,a)}catch{errs.push(src);return[]}};
+  let list=[];
+  if(mode==='mb')list=await run('mb');
+  else{list=await run('itunes');if(!list.length&&mode==='auto')list=await run('mb')}
+  if(tok!==asTok)return;
+  albumRes=list;asRenderResults(list);
+  msg.textContent=list.length?`${list.length}개 결과 · 맞는 앨범을 선택하세요. 원하는 앨범이 없으면 위 버튼으로 다른 소스에서 검색해 보세요.`
+    :(errs.length?'검색 중 오류가 발생했습니다. 네트워크 상태를 확인해 주세요.':'검색 결과가 없습니다. 철자를 바꾸거나 다른 소스로 검색해 보세요.');
+}
+async function asPick(i){
+  const a=albumRes[i];if(!a)return;
+  $('asMsg').textContent='트랙 목록을 불러오는 중...';
+  try{
+    const tr=a.src==='itunes'?await tracksItunes(a):await tracksMb(a);
+    if(!tr.length)throw new Error('트랙 정보가 비어 있습니다.');
+    albumSel=a;albumTracks=tr.map(t=>({...t,on:true}));
+    $('asSum').textContent=`${a.title} — ${a.artist}`;
+    $('asStep1').classList.add('hidden');$('asStep2').classList.remove('hidden');asRender2();
+  }catch(e){$('asMsg').textContent='트랙을 불러오지 못했습니다: '+e.message}
+}
+function asBack(){$('asStep2').classList.add('hidden');$('asStep1').classList.remove('hidden')}
+function asRender2(){
+  $('asList').innerHTML=albumTracks.map((t,i)=>`<label class="flex items-center gap-2 py-1.5 px-2 border-b border-hairline text-xs cursor-pointer hover:bg-paper">
+    <input type="checkbox" ${t.on?'checked':''} onchange="albumTracks[${i}].on=this.checked;asCount()">
+    <span class="w-9 text-right text-muted tabular-nums shrink-0">${esc(t.number)}</span><span class="flex-1 truncate">${esc(t.title)}</span><span class="text-muted tabular-nums">${esc(t.duration)}</span></label>`).join('');
+  asCount();
+}
+function asCount(){$('asCnt').textContent=`${albumTracks.filter(t=>t.on).length} / ${albumTracks.length}곡 선택`}
+function asAll(v){albumTracks.forEach(t=>t.on=v);asRender2()}
+
+async function asCover(url){
+  let r=null;try{r=await fetchTimeout(url,{mode:'cors'},12000)}catch{}
+  if(r&&r.status===404){toast('이 앨범은 등록된 커버 이미지가 없습니다.','err');return}
+  if(r&&r.ok){
+    try{const b=await r.blob(),d=await blobToData(b);
+      if(d.startsWith('data:image/')){rawBytes=b.size;baseImg=d;pixel=false;pixUI();$('fUrl').value='';$('fCircle').checked=true;await reprocess();return}}catch{}
+  }
+  $('fUrl').value=url;urlInput(url);
+  toast('커버를 가공할 수 없어 이미지 URL로 연결했습니다. (원형 변환 불가)','err');
+}
+async function asApply(){
+  const pick=albumTracks.filter(t=>t.on);
+  if(!pick.length)return toast('가져올 곡을 하나 이상 선택해 주세요.','err');
+  const mode=document.querySelector('input[name=asMode]:checked').value,a=albumSel;
+  let msg='';
+
+  if(mode==='merge'){
+    const norm=s=>String(s||'').toLowerCase().replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+    const cand=pick.filter(p=>p.previewUrl||p.trackId);
+    if(!cand.length)return toast('이 검색 결과에는 미리듣기 정보가 없습니다. iTunes 결과를 선택해 주세요.','err');
+    const used=new Set(),miss=[];let hit=0;
+    tracksState.forEach(t=>{
+      if(!t.title||!t.title.trim())return;
+      const k=norm(t.title);if(!k)return;
+      let m=cand.find(p=>!used.has(p)&&norm(p.title)===k);
+      if(!m&&k.length>=3)m=cand.find(p=>!used.has(p)&&(norm(p.title).includes(k)||k.includes(norm(p.title))));
+      if(m){used.add(m);t.trackId=m.trackId;t.previewUrl=m.previewUrl;t.cc=m.cc;hit++}
+      else miss.push(t.title);
+    });
+    renderTracks();
+    msg=`${hit}곡에 미리듣기를 연결했습니다.`+(miss.length?` 못 찾은 곡: ${miss.slice(0,3).join(', ')}${miss.length>3?` 외 ${miss.length-3}곡`:''}`:'');
+  }else{
+    const rt=parseFloat($('asRate').value)||0;
+    const add=pick.map(t=>({number:t.number,title:t.title,duration:t.duration,rating:rt,isFavorite:false,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}));
+    tracksState=mode==='append'?[...tracksState.filter(t=>t.title&&t.title.trim()),...add]:add;
+    renderTracks();
+    msg=`${add.length}곡을 불러왔습니다.`;
+  }
+
+  if(!$('fTitle').value.trim())$('fTitle').value=a.title;
+  if(!$('fArtist').value.trim())$('fArtist').value=a.artist;
+  if($('asDate').checked){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(a.date))$('fRelease').value=a.date;
+    else msg+=' (발매일 정보가 불완전해 건너뜀)';
+  }
+  closeModal('albumModal');
+  toast(msg);
+  if($('asCover').checked&&a.cover)await asCover(a.cover);
+}
+function clearUnrated(){
+  const n=tracksState.filter(t=>!(+t.rating>0)).length;
+  if(!n)return toast('별점 없는 곡이 없습니다.');
+  tracksState=tracksState.filter(t=>+t.rating>0);renderTracks();toast(`별점 없는 ${n}곡을 지웠습니다.`);
+}
+
+/* ===== 일괄 압축 ===== */
+async function batchCompress(){
+  if(!admin||!cds.length)return toast('압축할 CD 이미지가 없습니다.','err');
+  const b=$('batchBtn'),old=b.textContent;b.disabled=true;b.textContent='용량 최적화 중...';let bef=0,aft=0,n=0;
+  try{for(let i=0;i<cds.length;i++){const cd=cds[i];let s=cd.image&&cd.image.startsWith('data:image/')?cd.image:cached(cd.id,cd.image);
+      if(!s&&String(cd.image||'').includes('images/'))s=await ghImageData(cd.image,cd.id);if(!s)continue;
+      const before=dataBytes(s);bef+=before;let r=null;try{r=renderImg(await loadImg(s),{})}catch{}
+      if(r&&r.bytes>0&&r.bytes<before){setCache(cd.id,r.dataUrl,'');cds[i]={...cd,image:r.dataUrl};aft+=r.bytes;n++}else aft+=before}
+    if(!n&&!cds.some(c=>c.image&&c.image.startsWith('data:image/'))){toast('모든 이미지가 이미 최적화 및 분리된 상태입니다.');return}
+    await save();refresh();if(n)toast(`이미지 ${n}장 고효율 압축 완료! (${bytesFmt(bef)} → ${bytesFmt(aft)})`);await push({silent:true});
+  }finally{b.disabled=false;b.textContent=old}
+}
+
+/* ===== GitHub 동기화 ===== */
+function ghBadge(state,cfg){const b=$('ghBadge');if(!b)return;const m={connected:['bg-emerald-100 text-emerald-800',cfg?`연결됨 (${cfg.repo})`:'연결됨'],syncing:['bg-amber-100 text-amber-800','동기화 중...'],error:['bg-red-100 text-red-700','연결 오류']}[state]||['bg-stoneSoft text-muted','미연결'];b.className='ml-1 px-1.5 rounded-full text-[10px] '+m[0];b.textContent=m[1]}
+function ghMsg(m,err){const el=$('ghMsg');if(!m){el.classList.add('hidden');return}el.textContent=m;el.className='text-xs p-3 rounded-xl border leading-relaxed '+(err?'bg-red-50 text-red-700 border-red-200':'bg-emerald-50 text-emerald-800 border-emerald-200')}
+function ghNormalize(){let o=$('ghOwner').value.trim(),r=$('ghRepo').value.trim();const u=r.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);if(u){o=u[1];r=u[2].replace(/\.git$/i,'')}else if(r.includes('/')){const p=r.split('/').filter(Boolean);if(p.length>=2){o=p[0];r=p[1].replace(/\.git$/i,'')}}const ou=o.match(/github\.com\/([^\/\s#?]+)/i);if(ou)o=ou[1];$('ghOwner').value=o;$('ghRepo').value=r}
+function openGh(){if(!admin)return;const c=ghCfg()||repoInfo();$('ghOwner').value=c?c.owner:'';$('ghRepo').value=c?c.repo:'';$('ghBranch').value=c?c.branch:'main';$('ghToken').value=c&&c.token?c.token:'';$('ghToken').type='password';$('ghTokBtn').textContent='보기';ghMsg('');openModal('ghModal')}
+function ghTokVis(){const i=$('ghToken'),p=i.type==='password';i.type=p?'text':'password';$('ghTokBtn').textContent=p?'숨김':'보기'}
+const authH=c=>({Authorization:`Bearer ${c.token}`});
+async function fetchRetry(url,opt,tries=3){let le;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status<500&&r.status!==409&&r.status!==429)return r;le=new Error('HTTP '+r.status)}catch(e){le=e}await new Promise(r=>setTimeout(r,600*(i+1)))}throw le}
+async function fetchTimeout(url,opt={},ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...opt,signal:c.signal})}finally{clearTimeout(t)}}
+async function fetchJson(url,opt={}){const r=await fetchTimeout(url,{cache:'no-store',...opt});if(!r.ok)throw new Error('HTTP '+r.status);const p=JSON.parse(await r.text());if(!p||!Array.isArray(p.cds))throw new Error('invalid data.json');return p}
+async function remoteApi(cfg){
+  const base=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`,br=encodeURIComponent(cfg.branch);
+  const dr=await fetch(`${base}/contents/?ref=${br}&t=${Date.now()}`,{cache:'no-store',headers:{...authH(cfg),Accept:'application/vnd.github+json'}});
+  if(!dr.ok){if(dr.status===401)throw new Error('GitHub 토큰 인증에 실패했습니다(401). 토큰을 다시 확인해 주세요.');if(dr.status===403)throw new Error('저장소 접근 권한이 거부되었습니다(403). 토큰 권한(Contents: Read and write)을 확인해 주세요.');if(dr.status===404)throw new Error('저장소 또는 브랜치를 찾을 수 없습니다(404). 아이디, 저장소 이름, 브랜치명을 확인해 주세요.');throw new Error(`저장소 조회 오류 (${dr.status})`)}
+  const list=await dr.json(),f=Array.isArray(list)&&list.find(x=>x&&x.name==='data.json');if(!f)return{exists:false,data:null,size:0};
+  let data=null;try{const r=await fetch(`${base}/contents/data.json?ref=${br}&t=${Date.now()}`,{cache:'no-store',headers:{...authH(cfg),Accept:'application/vnd.github.raw+json'}});if(r.ok){const t=await r.text();if(t.trim())data=JSON.parse(t)}}catch{}
+  if(!data&&f.sha){const r=await fetch(`${base}/git/blobs/${encodeURIComponent(f.sha)}?t=${Date.now()}`,{cache:'no-store',headers:{...authH(cfg),Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(`Blob 조회 실패 (${r.status})`);const o=await r.json();if(o&&o.content)data=JSON.parse(b64dec(o.content))}
+  if(!data)throw new Error('data.json 내용을 해석하지 못했습니다.');return{exists:true,data,size:f.size||0};
+}
+async function remotePublic(ri){
+  const o=encodeURIComponent(ri.owner),r=encodeURIComponent(ri.repo),p=ri.branch||'main',brs=p==='main'?['main','master']:[p,'main'],t=Date.now(),jobs=[];
+  if(/^https?:$/.test(location.protocol))jobs.push(fetchJson(`./data.json?t=${t}`).then(d=>({d,sha:''})));
+  brs.forEach(b=>jobs.push(fetchJson(`https://raw.githubusercontent.com/${o}/${r}/${encodeURIComponent(b)}/data.json?t=${t}`).then(d=>({d,sha:''}))));
+  jobs.push((async()=>{const x=await fetchTimeout(`https://api.github.com/repos/${o}/${r}/commits/${encodeURIComponent(p)}?t=${t}`,{cache:'no-store',headers:{Accept:'application/vnd.github.sha'}});if(!x.ok)throw 0;const sha=(await x.text()).trim();if(!/^[a-f0-9]{40}$/i.test(sha))throw 0;return{d:await fetchJson(`https://raw.githubusercontent.com/${o}/${r}/${sha}/data.json?t=${t}`),sha}})());
+  const ok=(await Promise.allSettled(jobs)).filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)return null;
+  ok.sort((a,b)=>(Date.parse(b.d.updatedAt)||0)-(Date.parse(a.d.updatedAt)||0));commitSha=ok[0].sha||'';return ok[0].d;
+}
+async function applyPayload(p,edited=false){
+  if(typeof p.wheelImage==='string'&&p.wheelImage.trim()){wheelImg=p.wheelImage.trim();wheelDataUrl=wheelImg.startsWith('data:image/')?wheelImg:cached('__wheel__',wheelImg)}
+  if(Array.isArray(p.cds)){cds=p.cds;await save({edited})}
+  if(typeof p.archiveTitle==='string'&&p.archiveTitle.trim())applyTitle(p.archiveTitle);
+  if(typeof p.passwordHash==='string'&&/^[a-f0-9]{64}$/i.test(p.passwordHash))ls.set(K.PW,p.passwordHash.toLowerCase());
+  await resolveWheelDisc();
+  refresh();
+}
+async function applyIfNewer(p,force){
+  if(!p)return false;const st=String(p.updatedAt||'');
+  if(!force){if(getDirty()&&ghCfg())return false;const l=ls.get(K.STAMP)||'';if(st&&l){const rv=Date.parse(st)||0,lv=Date.parse(l)||0;if(rv<lv)return false;if(rv===lv&&cds.length)return false}}
+  await applyPayload(p);if(st)ls.set(K.STAMP,st);return true;
+}
+async function loadRemote({notify=false,force=false}={}){
+  const cfg=ghCfg();
+  if(cfg){ghBadge('syncing',cfg);try{const r=await remoteApi(cfg);if(r.exists&&r.data)await applyIfNewer(r.data,force);ghBadge('connected',cfg);if(notify)toast(`GitHub에서 최신 컬렉션(${cds.length}장)을 불러왔습니다.`);return true}catch(e){ghBadge('error',cfg);if(notify)toast(`동기화 오류: ${e.message} (공개 경로로 재시도합니다)`,'err')}}
+  const ri=repoInfo();if(ri){try{const d=await remotePublic(ri);if(d){await applyIfNewer(d,force);if(notify)toast(`최신 컬렉션(${cds.length}장)을 불러왔습니다.`);return true}}catch{}}
+  try{await applyIfNewer(await fetchJson(`./data.json?t=${Date.now()}`),force);if(notify)toast(`최신 컬렉션(${cds.length}장)을 불러왔습니다.`);return true}catch{}
+  if(notify)toast('원격 저장소를 불러오지 못했습니다. 네트워크 또는 저장소 설정을 확인해 주세요.','err');return false;
+}
+async function manualRefresh(){if(admin)await loadRemote({notify:true,force:true})}
+async function optimizedAsset(dataUrl,maxSz=420){
+  let u=dataUrl;if(dataBytes(u)>140*1024){try{u=renderImg(await loadImg(u),{max:maxSz,q:.85}).dataUrl}catch{}}
+  const m=u.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);if(!m)return null;return{dataUrl:u,ext:m[1].toLowerCase()==='png'?'png':'webp',base64:m[2]};
+}
+async function push({silent=true,toastOk=false}={}){
+  const cfg=ghCfg();if(!cfg){if(!silent)toast('먼저 GitHub 동기화 설정에서 저장소와 토큰을 연결해 주세요.','err');return false}
+  if(pushing){toast('이미 GitHub 동기화가 진행 중입니다. 잠시만 기다려 주세요.');return false}
+  pushing=true;ghBadge('syncing',cfg);
+  const base=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`,br=cfg.branch,H={...authH(cfg),Accept:'application/vnd.github+json'};
+  try{
+    const exist={};try{const r=await fetch(`${base}/contents/images?ref=${encodeURIComponent(br)}&t=${Date.now()}`,{cache:'no-store',headers:H});if(r.ok){const l=await r.json();if(Array.isArray(l))l.forEach(f=>{if(f&&f.name&&f.sha)exist[f.name]=f.sha})}}catch{}
+    let up=0;const keep=new Set();
+    if(wheelImg&&wheelImg.includes('images/')&&!wheelImg.startsWith('data:'))keep.add(wheelImg.split('/').pop());
+    if(wheelImg&&wheelImg.startsWith('data:image/')){
+      const wa=await optimizedAsset(wheelImg,640);
+      if(wa){
+        const wname=`wheel-cd-${(await sha(wa.base64)).slice(0,12)}.${wa.ext}`,wrel=`images/${wname}`;
+        if(!exist[wname]){const r=await fetchRetry(`${base}/contents/${wrel}`,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:`Upload wheel disc ${wname}`,content:wa.base64,branch:br})});
+          if(!r.ok&&r.status!==422){const e=await r.json().catch(()=>({}));throw new Error(e.message||`휠 이미지 업로드 실패`)}up++}
+        keep.add(wname);wheelDataUrl=wa.dataUrl;wheelImg=`./${wrel}`;setCache('__wheel__',wa.dataUrl,wheelImg);
+      }
+    }
+    cds.forEach(c=>{if(c&&typeof c.image==='string'&&c.image.includes('images/')&&!c.image.startsWith('data:'))keep.add(c.image.split('/').pop())});
+    for(let i=0;i<cds.length;i++){const cd=cds[i];if(!cd||!cd.image||!cd.image.startsWith('data:image/'))continue;const a=await optimizedAsset(cd.image);if(!a)continue;
+      const name=`${cd.id}-${(await sha(a.base64)).slice(0,12)}.${a.ext}`,rel=`images/${name}`;
+      if(!exist[name]){const r=await fetchRetry(`${base}/contents/${rel}`,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:`Upload disc artwork ${name}`,content:a.base64,branch:br})});
+        if(!r.ok&&r.status!==422){const e=await r.json().catch(()=>({}));throw new Error(e.message||`이미지 업로드 실패 (${name})`)}up++}
+      keep.add(name);setCache(cd.id,a.dataUrl,`./${rel}`);cds[i]={...cd,image:`./${rel}`}}
+    if(up||cds.some(c=>c.image&&c.image.startsWith('./images/'))){await save();renderList()}
+    let sha0=null;const dr=await fetch(`${base}/contents/?ref=${encodeURIComponent(br)}&t=${Date.now()}`,{cache:'no-store',headers:H});if(dr.ok){const l=await dr.json();const f=Array.isArray(l)&&l.find(x=>x&&x.name==='data.json');if(f)sha0=f.sha}
+    const json=payload(),body={message:`Update CD archive (${cds.length} discs)`,content:b64enc(json),branch:br};if(sha0)body.sha=sha0;
+    const pr=await fetch(`${base}/contents/data.json`,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!pr.ok){const e=await pr.json().catch(()=>({}));throw new Error(e.message||`GitHub 저장 실패 (${pr.status})`)}
+    const res=await pr.json().catch(()=>null);if(res&&res.commit&&res.commit.sha)commitSha=res.commit.sha;
+    try{const ids=[...cds.map(c=>c.id),'wheel-cd'];for(const[n,s]of Object.entries(exist)){if(keep.has(n)||!ids.some(id=>n.startsWith(id+'-')||n.startsWith(id+'.')))continue;await fetch(`${base}/contents/images/${n}`,{method:'DELETE',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:`Remove replaced artwork ${n}`,sha:s,branch:br})}).catch(()=>{})}}catch{}
+    ls.del(K.DIRTY);try{ls.set(K.STAMP,JSON.parse(json).updatedAt)}catch{}
+    ghBadge('connected',cfg);updateStat();if(!silent||toastOk)toast(`GitHub 동기화 완료! (data.json: ${bytesFmt(json.length)}${up?` · 이미지 ${up}장 분리 저장`:''})`);return true;
+  }catch(e){ghBadge('error',cfg);toast('GitHub 동기화 오류: '+e.message,'err');return false}finally{pushing=false}
+}
+async function ghConnect(e){
+  e.preventDefault();if(!admin)return;ghNormalize();
+  const c={owner:$('ghOwner').value.trim(),repo:$('ghRepo').value.trim(),branch:$('ghBranch').value.trim()||'main',token:$('ghToken').value.trim()};
+  if(!c.owner||!c.repo||!c.token)return ghMsg('아이디, 저장소 이름, 토큰을 모두 입력해 주세요.',true);
+  const btn=$('ghConnectBtn');btn.disabled=true;btn.textContent='연결 확인 중...';ghMsg('');
+  try{const r=await remoteApi(c);ls.set(K.GH,JSON.stringify(c));ls.set(K.PUB,JSON.stringify({owner:c.owner,repo:c.repo,branch:c.branch}));ghBadge('connected',c);
+    if(r.exists&&r.data){const only=cds.length&&cds.every(x=>String(x.id).startsWith('sample-cd-'));
+      if(!getDirty()||only){await applyPayload(r.data);ghMsg(`연결 성공! 저장소의 기존 data.json${r.size?` (${bytesFmt(r.size)})`:''} 컬렉션(${cds.length}장)을 불러왔습니다.`);toast('GitHub 연결 및 기존 컬렉션 불러오기 완료!')}
+      else{ghMsg('연결 성공! 저장소의 최신 데이터를 가져오려면 [Pull]을, 현재 기기 내용을 올리려면 [Push]를 눌러주세요.');toast('GitHub 저장소 연결이 저장되었습니다.')}}
+    else{if(await push({silent:false})){ghMsg('연결 성공! 이미지를 images/ 폴더로 분리하고 경량 data.json을 생성했습니다.');toast('GitHub 연결 및 초기 최적화 저장 완료!')}}
+  }catch(er){ghBadge('error');ghMsg('연결 실패: '+er.message,true)}finally{btn.disabled=false;btn.textContent='연결 확인 및 저장'}
+}
+async function ghPushBtn(){if(!ghCfg())return ghMsg('먼저 위 양식을 입력하고 [연결 확인 및 저장]을 눌러주세요.',true);const ok=await push({silent:false,toastOk:true});ghMsg(ok?`완료! 컬렉션(${cds.length}장)이 data.json으로 업로드되었습니다.`:'GitHub 업로드 중 오류가 발생했습니다. 토큰 권한 및 브랜치명을 확인해 주세요.',!ok)}
+async function ghPullBtn(){const c=ghCfg();if(!c)return ghMsg('먼저 위 양식을 입력하고 [연결 확인 및 저장]을 눌러주세요.',true);ghBadge('syncing',c);
+  try{const r=await remoteApi(c);if(!r.exists||!r.data){ghBadge('connected',c);return ghMsg('저장소에 아직 data.json이 없습니다. 먼저 [Push]로 저장해 주세요.',true)}
+    await applyPayload(r.data);ls.set(K.STAMP,r.data.updatedAt||'');ls.del(K.DIRTY);ghBadge('connected',c);ghMsg(`GitHub에서 최신 컬렉션(${cds.length}장)을 불러왔습니다.`);toast(`GitHub에서 최신 데이터를 불러왔습니다 (${cds.length}장).`)}
+  catch(er){ghBadge('error',c);ghMsg('불러오기 실패: '+er.message,true)}}
+function ghDisconnect(){ls.del(K.GH);ghBadge('idle');['ghOwner','ghRepo','ghToken'].forEach(i=>$(i).value='');$('ghBranch').value='main';ghMsg('이 기기에서 GitHub 동기화 연결이 해제되었습니다.');toast('GitHub 동기화 연결이 해제되었습니다.')}
+function downloadHtml(){
+  ghNormalize();const o=$('ghOwner').value.trim(),r=$('ghRepo').value.trim(),b=$('ghBranch').value.trim()||'main';if(!o||!r)return ghMsg('먼저 GitHub 아이디와 저장소 이름을 입력해 주세요.',true);
+  const cl=s=>s.replace(/['"\\]/g,''),root=document.documentElement.cloneNode(true);
+  root.querySelectorAll('.modal').forEach(e=>e.classList.remove('open'));
+  [['#adminBar',e=>e.classList.add('hidden')],['#listBox',e=>e.innerHTML=''],['#wheel',e=>e.innerHTML=''],['#toast',e=>e.innerHTML=''],['#ghToken',e=>e.setAttribute('value','')]].forEach(([s,f])=>{const e=root.querySelector(s);if(e)f(e)});
+  const html=('<!DOCTYPE html>\n'+root.outerHTML).replace(/const DEFAULT_GITHUB_REPO=\{[\s\S]*?\};/,`const DEFAULT_GITHUB_REPO={owner:'${cl(o)}',repo:'${cl(r)}',branch:'${cl(b)}'};`);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();
+  toast('저장소 주소가 내장된 깨끗한 index.html이 다운로드되었습니다.');ghMsg('다운로드 완료! 이 파일을 GitHub 저장소에 올리거나 다른 기기에서 열면 최신 컬렉션을 자동으로 불러옵니다.');
+}
+
+/* ===== 초기화 ===== */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['albumModal','confirmModal','pwModal','setModal','ghModal','formModal'].forEach(closeModal);closeDetail()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(window._lastSync||0)>60000){window._lastSync=Date.now();loadRemote()}});
+(async function init(){
+  applyTitle(ls.get(K.TITLE)||'MY CD ARCHIVE');if(!ls.get(K.PW))ls.set(K.PW,DEFAULT_HASH);
+  const ci=await DB.get('imageCache');if(ci&&typeof ci==='object')imgCache=ci;
+  const wi=await DB.get('wheelImg');if(typeof wi==='string'&&wi)wheelImg=wi;
+  const s=await DB.get('cds');
+  if(Array.isArray(s))cds=s;else if(repoInfo())cds=[];else{cds=samples();await save({edited:false})}
+  await resolveWheelDisc();
+  setNav();updateAdmin();refresh();const c=ghCfg();ghBadge(c?'connected':'idle',c);updateStat();
+  window._lastSync=Date.now();await loadRemote();
+})();
+</script>
+</body>
+</html>
