@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:38:36.022Z",
+  "updatedAt": "2026-12-03T06:38:54.456Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1396,21 +1396,30 @@
           "title": "For Tomorrow",
           "duration": "4:21",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 726407719,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/a2/2c/47a22ce2-1165-692e-ea06-6c59795df57c/mzaf_1195389998844670377.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "7",
           "title": "Chemical World (Including \"Intermission\")",
           "duration": "6:34",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 726407866,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/f8/4f/42f84f41-0397-9d9e-4548-3846b6c03d84/mzaf_7142188922026326014.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "8",
           "title": "Sunday Sunday",
           "duration": "2:38",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 726407871,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/69/4a/a1694aa5-7f7f-4e0c-c553-e10ad0e43284/mzaf_9427644329912134756.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
