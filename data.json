@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T05:59:34.085Z",
+  "updatedAt": "2026-12-03T06:22:52.555Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -444,7 +444,18 @@
       "tags": [
         "us"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "7",
+          "title": "P.D.A. (We Just Don't Care)",
+          "duration": "4:39",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 716616965,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/6e/80/286e8031-7efa-1f8c-0ecf-06131adddfca/mzaf_6691369402585208521.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796120954557-n9qf-562fd23c5960.webp"
     },
     {
