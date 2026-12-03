@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:36:28.575Z",
+  "updatedAt": "2026-12-03T06:37:06.097Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1173,28 +1173,40 @@
           "title": "Sorry",
           "duration": "3:54",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1104537751,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b6/66/4a/b6664a84-0719-8cf4-94ac-113fdd3a6d7f/mzaf_15368877649065103348.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "2",
           "title": "Good Enough",
           "duration": "3:50",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1104537754,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ef/31/6f/ef316fe4-ad77-8403-ba2e-dca65f85c5f2/mzaf_9733453903717963320.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "3",
           "title": "Miles Apart",
           "duration": "3:37",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1104537756,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/8c/aa/34/8caa34b7-1e2d-dde5-3ed9-8314d4c034d5/mzaf_9366073970699568467.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "Without Me",
           "duration": "4:47",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1104537911,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/77/7e/27/777e27fe-1567-d838-e252-96d5d31c9795/mzaf_4176206987424543320.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": []
