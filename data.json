@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:24:34.259Z",
+  "updatedAt": "2026-12-03T06:25:32.488Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -597,35 +597,50 @@
           "title": "Alison",
           "duration": "3:51",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 292885253,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/9e/4f/1d9e4fa6-4efd-01d4-da8b-6778b096c6cb/mzaf_9036332438135022718.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "5",
           "title": "Here She Comes",
           "duration": "2:18",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 292885258,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3c/fc/0d/3cfc0d2d-4c4e-1b2a-6f04-c75fd971b426/mzaf_15634603165647568339.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "6",
           "title": "Souvlaki Space Station",
           "duration": "5:57",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 292885260,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/f8/26/b9f8264d-2b39-ea2d-61da-46442df9cb02/mzaf_7335197569818085118.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "7",
           "title": "When the Sun Hits",
           "duration": "4:46",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 292885262,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/d6/29/8cd62943-9c69-3f1b-79b9-fad0883a0e9a/mzaf_9349941370226318512.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "10",
           "title": "Dagger",
           "duration": "3:38",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 292885267,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/92/90/7c9290d8-5201-756d-ec49-4d68872486ff/mzaf_8395830664840938312.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
