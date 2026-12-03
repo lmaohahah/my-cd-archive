@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:25:32.488Z",
+  "updatedAt": "2026-12-03T06:25:59.557Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -663,28 +663,40 @@
           "title": "Take A Bite",
           "duration": "2:39",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1741999896,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/92/43/e5924368-869b-3dd5-215b-6a4768583a51/mzaf_11306289280320643027.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "3",
           "title": "One Time",
           "duration": "3:05",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1742000041,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/a6/aa/6ea6aaf5-9cfc-1222-b507-57575506296f/mzaf_18273886802624513535.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "Real Man",
           "duration": "2:41",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1742000052,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/e5/50/d9e5509a-d313-db1e-1f5f-4839f15c5063/mzaf_10235297576370030835.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "11",
           "title": "Beaches",
           "duration": "3:50",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1742000587,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/b9/bc/0bb9bc97-5a24-36ec-2cda-0f296a041f88/mzaf_9510733750576537990.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
