@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T04:10:56.080Z",
+  "updatedAt": "2026-12-03T05:58:22.239Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -21,21 +21,30 @@
           "title": "Despair in the Departure Lounge",
           "duration": "3:23",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 135977888,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/eb/75/30eb75a3-5371-6474-8310-72980e63bb3a/mzaf_8595048252447195450.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "4",
           "title": "No Buses",
           "duration": "3:17",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 135977919,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/8b/bb/ef8bbb97-2f96-e604-b2dc-40bbdeeeb577/mzaf_9455271475355792896.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "5",
           "title": "Who the Fuck Are Arctic Monkeys?",
           "duration": "5:37",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 135977963,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/44/8b/52448bf0-4b46-c93a-fc51-0b73c6f22927/mzaf_18374102739019328935.plus.aac.p.m4a",
+          "cc": "gb"
         }
       ],
       "image": "./images/cd-1796124673459-vn6s-e4c9df545b2e.webp"
