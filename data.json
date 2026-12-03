@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:45:37.552Z",
+  "updatedAt": "2026-12-03T06:46:43.857Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1640,14 +1640,30 @@
           "title": "문득 친구에게",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1594334066,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/74/98/be7498e2-b6c9-db1b-ac7c-39f80d4e0fbb/mzaf_4036721629112831765.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "1-4",
           "title": "Back To The Real Life",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1594334203,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/49/ce/7d49ce3d-55ba-825d-397a-69589909fcda/mzaf_5115257688745182271.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "2-3",
+          "title": "달리기",
+          "duration": "3:38",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1594334765,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/ee/79/9dee791b-4d61-b2c0-2760-346451bdb13c/mzaf_1701815943909175165.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "createdAt": 1730000002000,
