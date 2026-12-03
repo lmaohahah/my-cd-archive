@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T05:58:22.239Z",
+  "updatedAt": "2026-12-03T05:59:34.085Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -145,7 +145,58 @@
       "tags": [
         "uk"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Xtal",
+          "duration": "4:54",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1668862649,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/a9/59/a1a9593a-f705-ca02-495f-2d83f83e4e49/mzaf_282027520707936830.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "3",
+          "title": "Pulsewidth",
+          "duration": "3:48",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1668862662,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/cd/9d/21cd9d00-0aae-da50-5ec7-0c34b7687a5a/mzaf_10714632442958168667.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "4",
+          "title": "Ageispolis",
+          "duration": "5:23",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1668863098,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/9e/be/289ebe7a-9756-75f5-115e-55d843554072/mzaf_515429008736154046.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "10",
+          "title": "Ptolemy",
+          "duration": "7:14",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1668863717,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/82/94/b4829489-0806-768f-712c-6e3bc3a6e725/mzaf_11971622633218935419.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "13",
+          "title": "Actium",
+          "duration": "7:35",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1668863965,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/8d/da/648dda49-1d00-3e48-e4f7-20d4b4b11927/mzaf_12284700623402907071.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796124567837-i9ig-b0f5cb1ac15a.webp"
     },
     {
