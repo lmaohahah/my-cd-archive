@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:31:35.542Z",
+  "updatedAt": "2026-12-03T06:32:06.978Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -817,35 +817,50 @@
           "title": "Treat Each Other Right",
           "duration": "4:01",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1746751168,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/1d/3c/bd1d3c04-b709-67c3-c286-76d13ddf928f/mzaf_2187002530120628551.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "3",
           "title": "Waited All Night",
           "duration": "3:28",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1746751176,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/25/78/fe2578d2-07e7-d741-6c21-ac0209bd1eff/mzaf_13177696661239541762.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "4",
           "title": "Baddy on the Floor",
           "duration": "3:42",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1746751182,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/62/f4/8a62f40e-37c4-b51f-0cc4-fa820c43dca5/mzaf_1185322212624524353.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "5",
           "title": "Dafodil",
           "duration": "3:32",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1746751552,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/58/b2/3758b2b5-2c43-f762-dd96-0e31bef5f31e/mzaf_17338879524035245024.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "10",
           "title": "All You Children",
           "duration": "4:14",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1746751708,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/a7/70/05a7703d-a8ca-72e5-c660-4984403955be/mzaf_7765129045028133229.plus.aac.p.m4a",
+          "cc": "gb"
         }
       ],
       "tags": [
