@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:32:49.462Z",
+  "updatedAt": "2026-12-03T06:33:05.350Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -937,7 +937,10 @@
           "title": "Fake Plastic Trees",
           "duration": "4:51",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1097862845,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/c2/e6/a8c2e649-2a9d-8c7c-060b-7aced7644752/mzaf_7424058486766692978.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "6",
@@ -951,7 +954,10 @@
           "title": "Just",
           "duration": "3:55",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1097862901,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/e4/d8/0fe4d8ea-a2b5-3171-0745-fddd5a64b7a6/mzaf_3928634691746113205.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
