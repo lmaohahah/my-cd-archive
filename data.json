@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-02T15:20:23.897Z",
+  "updatedAt": "2026-12-03T04:03:49.083Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -136,14 +136,20 @@
           "title": "Dreams Burn Down",
           "duration": "6:07",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1621525961,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/b2/de/c1/b2dec1cb-9e03-a758-fc02-45147856147e/mzaf_340192012796702872.plus.aac.p.m4a",
+          "cc": "gb"
         },
         {
           "number": "8",
           "title": "Vapour Trail",
           "duration": "4:19",
           "rating": 5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1621526063,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/b1/a5/6f/b1a56f31-bbe6-f345-44fb-82c208c61e49/mzaf_2338630103560491808.plus.aac.p.m4a",
+          "cc": "gb"
         }
       ],
       "image": "./images/cd-1796122415425-psk4-fd63a163d3b7.webp"
