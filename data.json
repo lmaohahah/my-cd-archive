@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:22:52.555Z",
+  "updatedAt": "2026-12-03T06:24:34.259Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -502,56 +502,80 @@
           "title": "360",
           "duration": "2:13",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750468119,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/0c/f5/900cf55e-d683-083c-50e9-1fdfda222e5e/mzaf_7308751504403469143.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "2",
           "title": "Club classics",
           "duration": "2:33",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750468289,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/52/5a/0c525a8f-f698-4280-e852-e46bedd8b0fa/mzaf_15494339244952552650.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "5",
           "title": "Talk talk",
           "duration": "2:41",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750468304,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/a1/79/b5a179aa-cea8-6e25-9ae2-57e6a84b9e98/mzaf_12370129013681107314.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "10",
           "title": "Girl, so confusing",
           "duration": "2:54",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750468719,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/4c/b0/d14cb0ab-0f72-4298-7eeb-85b465245e4e/mzaf_11428166270710427697.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "11",
           "title": "Apple",
           "duration": "2:31",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750468726,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/b9/92/36b99283-ef30-527e-9df7-487d47a5f06d/mzaf_9239454132282637709.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "12",
           "title": "B2b",
           "duration": "2:58",
           "rating": 3.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750469030,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/2b/67/dc2b6739-a17a-af45-be78-9cea2d726d27/mzaf_8893884410831541752.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "15",
           "title": "365",
           "duration": "3:23",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750469211,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/a8/20/4da820ee-6b9f-8dd6-c71f-30893d8f63ca/mzaf_7059782544016637874.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "18",
           "title": "Spring breakers",
           "duration": "2:22",
           "rating": 4.5,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1750469227,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/6c/0f/756c0fc5-4473-2faf-ea10-478d508b9cf9/mzaf_9547967814558166501.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
