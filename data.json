@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T06:44:19.469Z",
+  "updatedAt": "2026-12-03T06:44:42.506Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -1570,14 +1570,20 @@
           "title": "Antifreeze",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1316404636,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/e2/4e/ade24e58-ceaa-011f-4ff0-60b83b4ce8d3/mzaf_13791806651521067531.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "12",
           "title": "Fling; Fig from France",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1316404651,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/e0/9b/62e09b7b-8b0b-fb65-d9fc-950b763157dd/mzaf_9042407756237246768.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "createdAt": 1730000004000,
