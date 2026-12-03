@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T07:55:35.868Z",
+  "updatedAt": "2026-12-03T07:57:58.923Z",
   "cds": [
     {
       "id": "cd-1796124673459-vn6s",
@@ -872,14 +872,20 @@
           "title": "Rough Boy",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1681144783,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/36/57/55/36575559-bb8f-1678-c4ae-b4a54a98deb8/mzaf_1563829769046823405.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "4",
           "title": "Kicks",
           "duration": "",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1681145063,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/0e/79/f0/0e79f0b8-6560-2d3e-a343-2bc641432467/mzaf_8172093967894964157.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
