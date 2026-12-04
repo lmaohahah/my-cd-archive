@@ -172,11 +172,18 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
       <input id="fRating" type="range" min="0.5" max="5" step="0.5" value="4.5" oninput="updateRatingUI()" class="w-full accent-ink"></label>
     <textarea id="fReview" rows="2" placeholder="짧은 리뷰" class="inp"></textarea>
     <input id="fTags" class="inp" placeholder="태그 (예: #재즈 #드림팝 #겨울)">
-    <div id="fWishBox" class="hidden"><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <input id="fPrice" class="inp" placeholder="가격 메모 (예: 약 3.5만원)">
-      <input id="fStore" class="inp" placeholder="구매처 (예: 김밥레코즈)">
+    <div id="fWishBox" class="hidden">
       <select id="fPriority" class="inp"><option value="3">우선순위: 높음</option><option value="2" selected>우선순위: 보통</option><option value="1">우선순위: 낮음</option></select>
-    </div></div>
+    </div>
+    <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
+      <div class="flex gap-2">
+        <input id="fLink" class="inp" placeholder="사이트 링크 (https://...)" oninput="linkInput()">
+        <button type="button" class="btn shrink-0" onclick="fetchLinkMeta()">미리보기 불러오기</button>
+      </div>
+      <div id="fLinkPrev"></div>
+      <input id="fPrice" class="inp" placeholder="가격 (예: 약 3.5만원)">
+      <textarea id="fMemo" rows="3" class="inp" placeholder="더보기 (메모) — 비워두면 화면에 표시되지 않습니다"></textarea>
+    </div>
     <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
       <div class="flex flex-wrap justify-between items-center gap-2">
         <div><b class="text-xs">추천곡 및 트랙번호 / 별점 관리</b><p class="text-[11px] text-muted">트랙번호는 3, 7처럼 입력하고, 멀티 디스크는 1-1, 2-3 형식으로 입력하면 DISC 1, DISC 2로 구분됩니다.</p></div>
@@ -741,7 +748,7 @@ function renderDetail(){
     <p class="text-sm text-muted mt-1">${esc(cd.artist)} · ${esc(cd.releaseDate||'발매일 미상')}${cd.purchaseDate?' · '+esc(cd.purchaseDate.replace('-','.'))+' 구매':''}</p>
     <p class="mt-2">${stars(cd.rating)} <b>${(+cd.rating||0).toFixed(1)}</b> <span class="text-xs text-muted">/ 5.0</span></p>
     <div class="mt-2 flex flex-wrap gap-1">${tagsOf(cd).map(t=>`<button onclick="closeDetail();toggleTag('${esc(t)}')" class="text-xs px-2 py-0.5 rounded-full ${isTagActive(t)?'bg-gray-300 text-ink font-bold':'bg-stoneSoft text-muted hover:text-ink'}">#${esc(t)}</button>`).join('')}</div>
-    <h4 class="text-xs font-bold text-muted mt-4 mb-1.5">짧은 리뷰</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.review&&cd.review.trim()?cd.review:'작성된 짧은 리뷰가 없습니다.')}</p></div></div>
+    <h4 class="text-xs font-bold text-muted mt-4 mb-1.5">짧은 리뷰</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.review&&cd.review.trim()?cd.review:'작성된 짧은 리뷰가 없습니다.')}</p>${extraHtml(cd)}</div></div>
    <div class="flex items-center justify-between mt-7 pb-3"><div><b class="text-sm">추천곡</b> <span class="text-xs text-muted">${tr.length}곡</span></div>
     <label class="text-xs text-muted">트랙 정렬: <select onchange="setDetailSort(this.value)" class="px-2 py-1 text-xs bg-paper border border-hairline rounded-lg text-ink">${[['number','트랙번호순 (기본)'],['rating-desc','별점 높은순'],['rating-asc','별점 낮은순']].map(([v,l])=>`<option value="${v}" ${detailSort===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
    <div class="border-t border-hairline">${list}</div>
@@ -826,10 +833,13 @@ function bulkApply(replace){
 async function saveForm(e){
   e.preventDefault();if(!admin)return;
   if(!formWish&&!$('fPurchase').value){toast('구매 년/월을 입력해 주세요.','err');return}
+  const link=normUrl($('fLink').value);
+  if(link&&(!linkMeta||linkMeta.url!==link))await fetchLinkMeta();
   const id=$('fId').value,url=$('fUrl').value.trim(),prev=$('fImg').src;
   const d={title:$('fTitle').value.trim(),artist:$('fArtist').value.trim(),releaseDate:$('fRelease').value,purchaseDate:$('fPurchase').value,rating:parseFloat($('fRating').value)||0,review:$('fReview').value.trim(),tags:parseTags($('fTags').value),
+   link,linkMeta:(link&&linkMeta&&linkMeta.url===link)?linkMeta:null,price:$('fPrice').value.trim(),memo:$('fMemo').value.trim(),
    tracks:tracksState.filter(t=>t.title&&t.title.trim()).map((t,i)=>({number:normNo(t.number,i),title:t.title.trim(),duration:(t.duration||'').trim(),rating:+t.rating||0,isFavorite:!!t.isFavorite,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}))};
-  if(formWish)Object.assign(d,{wish:true,price:$('fPrice').value.trim(),store:$('fStore').value.trim(),priority:+$('fPriority').value||2,purchaseDate:'',rating:0,review:'',tags:[]});
+  if(formWish)Object.assign(d,{wish:true,priority:+$('fPriority').value||2,purchaseDate:'',rating:0,review:'',tags:[]});
   if(id){const i=cds.findIndex(c=>c.id===id);if(i<0)return;let img=cds[i].image;if(url){img=url;delete imgCache[id]}else if(prev.startsWith('data:image/'))img=prev;cds[i]={...cds[i],...d,image:img};toast('CD 정보가 수정되었습니다.')}
   else{cds.unshift({id:`cd-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,...d,image:url||prev});toast('새 CD가 컬렉션에 추가되었습니다.')}
   await save();closeModal('formModal');refresh();await push({silent:true});
@@ -1175,6 +1185,37 @@ function downloadHtml(){
   toast('저장소 주소가 내장된 깨끗한 index.html이 다운로드되었습니다.');ghMsg('다운로드 완료! 이 파일을 GitHub 저장소에 올리거나 다른 기기에서 열면 최신 컬렉션을 자동으로 불러옵니다.');
 }
 
+/* ===== 사이트 링크 카드 ===== */
+let linkMeta=null,linkTok=0,linkTimer;
+const normUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).href}catch{return''}};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
+function linkCardHtml(url,m){
+  url=normUrl(url);if(!url)return'';m=m||{};
+  return`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mt-2 flex items-stretch overflow-hidden rounded-2xl border border-hairline bg-white hover:bg-stoneSoft">
+   ${m.image?`<img src="${esc(m.image)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" class="w-24 sm:w-28 min-h-[84px] object-cover shrink-0 bg-stoneSoft">`:''}
+   <div class="min-w-0 p-3 text-left"><b class="block text-sm line-clamp-1">${esc(m.title||hostOf(url))}</b>${m.desc?`<span class="block text-xs text-muted line-clamp-2 mt-0.5">${esc(m.desc)}</span>`:''}<span class="block text-[11px] text-muted mt-1 truncate">${esc(m.site?m.site+' · ':'')}${esc(url)}</span></div></a>`;
+}
+function renderLinkPrev(){$('fLinkPrev').innerHTML=linkMeta?linkCardHtml(linkMeta.url,linkMeta):''}
+function linkInput(){clearTimeout(linkTimer);if(!normUrl($('fLink').value)){linkMeta=null;renderLinkPrev();return}linkTimer=setTimeout(fetchLinkMeta,800)}
+async function fetchLinkMeta(){
+  const url=normUrl($('fLink').value);if(!url){linkMeta=null;renderLinkPrev();return}
+  const tok=++linkTok;$('fLinkPrev').innerHTML='<p class="text-xs text-muted">사이트 정보를 불러오는 중...</p>';
+  const m={url,site:hostOf(url),title:'',desc:'',image:''};
+  try{const r=await fetchTimeout('https://api.microlink.io/?url='+encodeURIComponent(url),{},12000),j=await r.json();
+    if(j.status==='success'&&j.data){const d=j.data;m.title=d.title||'';m.desc=d.description||'';m.image=(d.image&&d.image.url)||(d.logo&&d.logo.url)||'';m.site=d.publisher||m.site}}catch{}
+  if(tok!==linkTok)return;linkMeta=m;renderLinkPrev();
+  if(!m.title&&!m.image)toast('사이트 정보를 가져오지 못해 주소만 표시됩니다.','err');
+}
+/* 상세 화면용: 가격 / 링크 / 카드 / 더보기 (비어 있으면 표시 안 함) */
+function extraHtml(cd){
+  const url=normUrl(cd.link);
+  const price=cd.price?`<p class="text-sm mt-3"><span class="text-xs text-muted mr-1">가격</span><b>${esc(cd.price)}</b></p>`:'';
+  const store=(!url&&cd.store)?`<p class="text-sm mt-1"><span class="text-xs text-muted mr-1">구매처</span>${esc(cd.store)}</p>`:'';
+  const link=url?`<p class="mt-3 text-sm"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 break-all">${esc(url)}</a></p>${linkCardHtml(url,cd.linkMeta)}`:'';
+  const memo=(cd.memo&&cd.memo.trim())?`<h4 class="text-xs font-bold text-muted mt-4 mb-1.5">더보기</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.memo)}</p>`:'';
+  return price+store+link+memo;
+}
+
 /* ===== 위시리스트 ===== */
 let formWish=false;
 const ownedList=()=>cds.filter(c=>!c.wish);
@@ -1183,7 +1224,8 @@ function applyFormMode(cd){
   ['fPurchaseWrap','fRatingWrap','fReview','fTags'].forEach(i=>$(i).style.display=w?'none':'');
   $('fWishBox').classList.toggle('hidden',!w);$('fPurchase').required=!w;
   $('formTitle').textContent=w?(cd?'위시 정보 수정':'새 위시 추가'):(cd?'CD 정보 및 추천곡 수정':'새 CD 등록');
-  $('fPrice').value=(cd&&cd.price)||'';$('fStore').value=(cd&&cd.store)||'';$('fPriority').value=String((cd&&cd.priority)||2);
+  $('fPrice').value=(cd&&cd.price)||'';$('fPriority').value=String((cd&&cd.priority)||2);
+  $('fLink').value=(cd&&cd.link)||'';$('fMemo').value=(cd&&cd.memo)||'';linkMeta=(cd&&cd.linkMeta)||null;renderLinkPrev();
   if(w&&!cd)tracksState=[];
 }
 function showWish(){view='wish';$('homeView').classList.add('hidden');$('listView').classList.add('hidden');setNav();renderWish();scrollTo(0,0)}
@@ -1193,7 +1235,7 @@ const wishCard=cd=>{const id=esc(cd.id),p=cd.priority||2;
   <div class="w-40 h-40 sm:w-48 sm:h-48 p-1"><img class="cd-img w-full h-full object-contain" loading="lazy" src="${esc(imgSrc(cd))}" onerror="imgErr(this,'${id}')" alt="${esc(cd.title)}"></div>
   <h3 class="mt-3 text-sm font-bold line-clamp-1 group-hover:underline underline-offset-4">${esc(cd.title)}</h3><p class="text-xs text-muted line-clamp-1">${esc(cd.artist)}</p>
   <p class="text-xs mt-1"><span class="star-bg" style="color:#d99b26">${'★'.repeat(p)}</span><span class="star-bg">${'★'.repeat(3-p)}</span></p>
-  ${cd.price||cd.store?`<p class="text-[11px] text-muted mt-1">${esc([cd.store,cd.price].filter(Boolean).join(' · '))}</p>`:''}
+  ${cd.price||cd.link||cd.store?`<p class="text-[11px] text-muted mt-1">${esc([cd.link?hostOf(cd.link):cd.store,cd.price].filter(Boolean).join(' · '))}</p>`:''}
   ${admin?`<button onclick="event.stopPropagation();buyWish('${id}')" class="btn btn-dark mt-2 !py-1">구매 완료</button>`:''}</article>`};
 function renderWish(){
   const el=$('wishList');if(!el)return;
@@ -1204,7 +1246,7 @@ function renderWish(){
 async function buyWish(id){
   if(!admin)return;const i=cds.findIndex(c=>c.id===id);if(i<0)return;
   const n=new Date(),ym=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
-  const{wish,price,store,priority,...rest}=cds[i];cds[i]={...rest,purchaseDate:ym};
+  const{wish,priority,...rest}=cds[i];cds[i]={...rest,purchaseDate:ym};
   await save();closeDetail();refresh();toast('컬렉션으로 이동했습니다. 별점/리뷰/태그는 [수정]에서 입력하세요.');await push({silent:true});
 }
 function wishDetailFix(cd){
@@ -1213,7 +1255,8 @@ function wishDetailFix(cd){
   el.innerHTML=`<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 font-bold" style="color:#d99b26">WISH</span>
   <h3 class="text-xl sm:text-2xl font-bold leading-snug mt-2">${esc(cd.title)}</h3>
   <p class="text-sm text-muted mt-1">${esc(cd.artist)} · ${esc(cd.releaseDate||'발매일 미상')}</p>
-  <div class="mt-4 space-y-1 text-sm"><p>우선순위: ${['','낮음','보통','높음'][p]}</p>${cd.price?`<p>가격 메모: ${esc(cd.price)}</p>`:''}${cd.store?`<p>구매처: ${esc(cd.store)}</p>`:''}</div>
+  <div class="mt-4 text-sm"><p>우선순위: ${['','낮음','보통','높음'][p]}</p></div>
+  ${extraHtml(cd)}
   ${priceChart(cd.id)}
   ${admin?`<button onclick="buyWish('${esc(cd.id)}')" class="btn btn-dark mt-4">구매 완료 → 컬렉션으로</button>`:''}`;
 }
