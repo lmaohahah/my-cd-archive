@@ -183,6 +183,7 @@ body{word-break:keep-all;letter-spacing:-.01em;min-height:100vh;overflow-x:hidde
       <div id="fLinkPrev"></div>
       <input id="fPrice" class="inp" placeholder="가격 (예: 약 3.5만원)">
       <textarea id="fMemo" rows="3" class="inp" placeholder="더보기 (메모) — 비워두면 화면에 표시되지 않습니다"></textarea>
+      <label id="fEbayWrap" class="hidden flex items-center gap-1.5 text-xs text-muted"><input id="fEbay" type="checkbox" checked> eBay 가격 추이 표시 (끄면 뷰어에 보이지 않음)</label>
     </div>
     <div class="p-3 bg-white rounded-2xl border border-hairline space-y-2">
       <div class="flex flex-wrap justify-between items-center gap-2">
@@ -839,7 +840,7 @@ async function saveForm(e){
   const d={title:$('fTitle').value.trim(),artist:$('fArtist').value.trim(),releaseDate:$('fRelease').value,purchaseDate:$('fPurchase').value,rating:parseFloat($('fRating').value)||0,review:$('fReview').value.trim(),tags:parseTags($('fTags').value),
    link,linkMeta:(link&&linkMeta&&linkMeta.url===link)?linkMeta:null,price:$('fPrice').value.trim(),memo:$('fMemo').value.trim(),
    tracks:tracksState.filter(t=>t.title&&t.title.trim()).map((t,i)=>({number:normNo(t.number,i),title:t.title.trim(),duration:(t.duration||'').trim(),rating:+t.rating||0,isFavorite:!!t.isFavorite,trackId:t.trackId,previewUrl:t.previewUrl,cc:t.cc}))};
-  if(formWish)Object.assign(d,{wish:true,priority:+$('fPriority').value||2,purchaseDate:'',rating:0,review:'',tags:[]});
+  if(formWish)Object.assign(d,{wish:true,priority:+$('fPriority').value||2,ebay:$('fEbay').checked,purchaseDate:'',rating:0,review:'',tags:[]});
   if(id){const i=cds.findIndex(c=>c.id===id);if(i<0)return;let img=cds[i].image;if(url){img=url;delete imgCache[id]}else if(prev.startsWith('data:image/'))img=prev;cds[i]={...cds[i],...d,image:img};toast('CD 정보가 수정되었습니다.')}
   else{cds.unshift({id:`cd-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,...d,image:url||prev});toast('새 CD가 컬렉션에 추가되었습니다.')}
   await save();closeModal('formModal');refresh();await push({silent:true});
@@ -1209,9 +1210,10 @@ async function fetchLinkMeta(){
 /* 상세 화면용: 가격 / 링크 / 카드 / 더보기 (비어 있으면 표시 안 함) */
 function extraHtml(cd){
   const url=normUrl(cd.link);
-  const price=cd.price?`<p class="text-sm mt-3"><span class="text-xs text-muted mr-1">가격</span><b>${esc(cd.price)}</b></p>`:'';
+  const buy=(cd.wish&&admin)?`<button onclick="buyWish('${esc(cd.id)}')" class="btn btn-dark shrink-0">구매 완료</button>`:'';
+  const price=(cd.price||buy)?`<div class="flex items-center justify-between gap-3 mt-3"><p class="text-sm min-w-0">${cd.price?`<span class="text-xs text-muted mr-1">가격</span><b>${esc(cd.price)}</b>`:''}</p>${buy}</div>`:'';
   const store=(!url&&cd.store)?`<p class="text-sm mt-1"><span class="text-xs text-muted mr-1">구매처</span>${esc(cd.store)}</p>`:'';
-  const link=url?`<p class="mt-3 text-sm"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 break-all">${esc(url)}</a></p>${linkCardHtml(url,cd.linkMeta)}`:'';
+  const link=url?`<p class="mt-3 text-sm"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 break-words">${esc((cd.linkMeta&&cd.linkMeta.title)||hostOf(url))}</a></p>${linkCardHtml(url,cd.linkMeta)}`:'';
   const memo=(cd.memo&&cd.memo.trim())?`<h4 class="text-xs font-bold text-muted mt-4 mb-1.5">더보기</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.memo)}</p>`:'';
   return price+store+link+memo;
 }
@@ -1226,6 +1228,7 @@ function applyFormMode(cd){
   $('formTitle').textContent=w?(cd?'위시 정보 수정':'새 위시 추가'):(cd?'CD 정보 및 추천곡 수정':'새 CD 등록');
   $('fPrice').value=(cd&&cd.price)||'';$('fPriority').value=String((cd&&cd.priority)||2);
   $('fLink').value=(cd&&cd.link)||'';$('fMemo').value=(cd&&cd.memo)||'';linkMeta=(cd&&cd.linkMeta)||null;renderLinkPrev();
+  $('fEbayWrap').classList.toggle('hidden',!w);$('fEbay').checked=!(cd&&cd.ebay===false);
   if(w&&!cd)tracksState=[];
 }
 function showWish(){view='wish';$('homeView').classList.add('hidden');$('listView').classList.add('hidden');setNav();renderWish();scrollTo(0,0)}
@@ -1246,7 +1249,7 @@ function renderWish(){
 async function buyWish(id){
   if(!admin)return;const i=cds.findIndex(c=>c.id===id);if(i<0)return;
   const n=new Date(),ym=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
-  const{wish,priority,...rest}=cds[i];cds[i]={...rest,purchaseDate:ym};
+  const{wish,priority,ebay,...rest}=cds[i];cds[i]={...rest,purchaseDate:ym};
   await save();closeDetail();refresh();toast('컬렉션으로 이동했습니다. 별점/리뷰/태그는 [수정]에서 입력하세요.');await push({silent:true});
 }
 function wishDetailFix(cd){
@@ -1257,8 +1260,7 @@ function wishDetailFix(cd){
   <p class="text-sm text-muted mt-1">${esc(cd.artist)} · ${esc(cd.releaseDate||'발매일 미상')}</p>
   <div class="mt-4 text-sm"><p>우선순위: ${['','낮음','보통','높음'][p]}</p></div>
   ${extraHtml(cd)}
-  ${priceChart(cd.id)}
-  ${admin?`<button onclick="buyWish('${esc(cd.id)}')" class="btn btn-dark mt-4">구매 완료 → 컬렉션으로</button>`:''}`;
+  ${cd.ebay===false?'':priceChart(cd.id)}`;
 }
 /* ===== eBay 가격 추이 ===== */
 let prices={};
