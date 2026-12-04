@@ -2,8 +2,83 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-03T07:58:46.506Z",
+  "updatedAt": "2026-12-04T08:16:53.307Z",
   "cds": [
+    {
+      "id": "cd-1796372210178-7oto",
+      "title": "Sweet Boy",
+      "artist": "Malcolm Todd",
+      "releaseDate": "2024-04-05",
+      "purchaseDate": "",
+      "rating": 0,
+      "review": "",
+      "tags": [],
+      "link": "https://www.imusic.co.kr/import/detail.php?code=I1590650",
+      "linkMeta": {
+        "url": "https://www.imusic.co.kr/import/detail.php?code=I1590650",
+        "site": "imusic.co.kr",
+        "title": "국내 최대 음반전문 쇼핑몰! 뮤직랜드 [CD/DVD/해외구매] :::",
+        "desc": "국내최대 음반전문 쇼핑몰,해외구매,클래식,가요,인디,팝,락,재즈,월드,OST,DVD,중고음반,이어폰,헤드폰 판매.",
+        "image": "https://image2.imusic.co.kr/display/content/2007/118237/logo3_spring.gif"
+      },
+      "price": "6.0만원",
+      "memo": "",
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Earrings",
+          "duration": "2:32",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1738257931,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/97/06/d4970622-b87b-9af3-b375-21af92396852/mzaf_1443470814230920096.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "2",
+          "title": "Roommates",
+          "duration": "3:35",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1738258101,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/28/93/832893ec-2977-b98e-3f39-5ba163df3508/mzaf_2525217399935561635.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "6",
+          "title": "Sweet Boy",
+          "duration": "3:00",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1738258373,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/82/2e/d0822e13-ca65-5354-fdc3-752f9e436d24/mzaf_13310718639918742988.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "8",
+          "title": "4Me 4Me",
+          "duration": "3:30",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1738258386,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/8e/06/718e0624-12d0-da02-8c49-0a79b2105731/mzaf_9346290874676462860.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "16",
+          "title": "Mr. Incorrect",
+          "duration": "2:51",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1738259102,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8f/5d/f7/8f5df74c-0146-4545-7562-385c57e2105d/mzaf_16083327782730378174.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
+      "wish": true,
+      "priority": 2,
+      "image": "./images/cd-1796372210178-7oto-ce68f01bd638.webp"
+    },
     {
       "id": "cd-1796124673459-vn6s",
       "title": "Who the Fuck Are Arctic Monkeys?",
@@ -347,7 +422,28 @@
       "tags": [
         "uk"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1-9",
+          "title": "Deep Blue Day",
+          "duration": "3:59",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1462266185,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/15/7b/3d157bc0-be5f-ba51-c54b-44a7700a9b0d/mzaf_11348858820260291610.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "1-11",
+          "title": "Always Returning",
+          "duration": "4:05",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1462266191,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/e6/66/cbe6663e-4866-82e8-0a45-b6e0c698194a/mzaf_4311389947390712373.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796122045849-eker-80b401dbca30.webp"
     },
     {
@@ -416,7 +512,18 @@
       "tags": [
         "kor"
       ],
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "1",
+          "title": "산꼭대기 올라가",
+          "duration": "3:02",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1744291702,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/92/eb/b192eb8b-7180-c03f-98ab-295f71285b32/mzaf_14137968377552013861.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "image": "./images/cd-1796121858348-86qk-4db2b49843b3.webp"
     },
     {
@@ -566,7 +673,28 @@
       "rating": 2.5,
       "review": "",
       "image": "./images/cd-1796104054192-yaxf-f50e70bd258b.webp",
-      "tracks": [],
+      "tracks": [
+        {
+          "number": "7",
+          "title": "The World of Silence",
+          "duration": "3:44",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 896426654,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/b6/e6/a2/b6e6a2d3-8ceb-963d-3b87-9befc0e10906/mzaf_3955079182164485454.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "9",
+          "title": "Cast in the Brine",
+          "duration": "5:31",
+          "rating": 3,
+          "isFavorite": false,
+          "trackId": 896426656,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/f8/58/52/f8585232-eaec-b44e-ac64-ffb8f4cebe81/mzaf_6101749063968720390.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
       "tags": [
         "us"
       ]
@@ -1527,18 +1655,54 @@
       "image": "./images/cd-1795969785266-vqkf-ba188595df26.webp",
       "tracks": [
         {
+          "number": "1",
+          "title": "Music For a Sushi Restaurant",
+          "duration": "3:14",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1615585001,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/30/2b/db302b37-7cfd-947d-b168-2288df0594d9/mzaf_4879334278137199118.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "2",
+          "title": "Late Night Talking",
+          "duration": "2:58",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1615585006,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/a2/04/e3a204b5-c3f6-f49d-a97c-4472f8b045d7/mzaf_18322387550227682410.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "3",
+          "title": "Grapejuice",
+          "duration": "3:12",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1615585007,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/e9/fa/91e9faf4-c012-2b83-f2e3-9204635561d9/mzaf_1722014334768721753.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
           "number": "8",
           "title": "Cinema",
-          "duration": "",
-          "rating": 4,
-          "isFavorite": false
+          "duration": "4:04",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1615585091,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/18/ee/bf18eeb8-c712-4a31-4b52-1cded82e35f2/mzaf_4883013230396399083.plus.aac.p.m4a",
+          "cc": "us"
         },
         {
           "number": "9",
           "title": "Daydreaming",
-          "duration": "",
+          "duration": "3:07",
           "rating": 4,
-          "isFavorite": false
+          "isFavorite": false,
+          "trackId": 1615585098,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/ef/d6/2befd692-42ec-4df3-ea6b-9240c891d4c7/mzaf_7374496274959221835.plus.aac.p.m4a",
+          "cc": "us"
         }
       ],
       "tags": [
