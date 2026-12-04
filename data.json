@@ -2,8 +2,54 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-04T08:31:23.807Z",
+  "updatedAt": "2026-12-04T08:51:07.760Z",
   "cds": [
+    {
+      "id": "cd-1796374264791-m74h",
+      "title": "Come to Daddy",
+      "artist": "Aphex Twin",
+      "releaseDate": "1997-10-06",
+      "purchaseDate": "",
+      "rating": 0,
+      "review": "",
+      "tags": [],
+      "links": [
+        {
+          "url": "https://www.amazon.com/Come-Daddy-APHEX-TWIN/dp/B000026FGG/ref=sr_1_1?crid=EAH1Q2GOWYTM&dib=eyJ2IjoiMSJ9.QGVwFirBIYq8pYIdOdmRXN-eLunYaXY5ROuokZQpJiGPHnpE1KpiE7tgbF0xjk2SoAFJ4iu0WZwf0eC6fv6H3BrdLiVzahpSEKOSbD8w0Mg3VUEbMo3o8wnviIrRd09aSTcjSD_BYCht8NRtslFvSPM8238WaPCjUaSn5--4lg3Zhse4-Rvc5l38D0B6zer2Uw3-aCBSueHnQTwfHLpB5AsIbejiUdOZybB7xsjBIrU.deScAaUNxYcy3k3BxJCH8gafAGKz2c4oGfc2WrtqAhY&dib_tag=se&keywords=come+to+daddy+cd&qid=1796374140&sprefix=come+to+daddy+%2Caps%2C311&sr=8-1&currency=USD",
+          "title": "Come To Daddy"
+        }
+      ],
+      "link": "",
+      "linkMeta": null,
+      "price": "$30.65",
+      "memo": "배송비 포함",
+      "tracks": [
+        {
+          "number": "2",
+          "title": "Flim",
+          "duration": "2:57",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 282478754,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/ab/95/44ab9515-2a3a-4236-d30a-75dcc5aeba08/mzaf_14831567727848989994.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "8",
+          "title": "Iz - Us",
+          "duration": "2:57",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 282478837,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/9c/26/629c264b-9f22-130a-1de8-1d7f4459f369/mzaf_2782854573104274352.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
+      "wish": true,
+      "priority": 1,
+      "ebay": false,
+      "image": "./images/cd-1796374264791-m74h-a6605fd24800.webp"
+    },
     {
       "id": "cd-1796372210178-7oto",
       "title": "Sweet Boy",
