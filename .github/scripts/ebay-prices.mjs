@@ -7,7 +7,7 @@ if (!ID || !SECRET) { console.error('EBAY_CLIENT_ID / EBAY_CLIENT_SECRET 시크�
 const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // KST 날짜
 const CD_CATEGORY = '176984';            // eBay: Music > CDs
 const INCLUDE_SHIPPING = true;           // false면 물품가만 비교
-const BAD = /\b(lp|vinyl|cassette|tape|mp3|digital|box ?set lot|lot of)\b/i;
+const BAD = /\b(lp|vinyl|cassette|tape|mp3)\b/i;
 
 const norm = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const clean = s => String(s || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').trim();
@@ -26,32 +26,50 @@ async function getToken() {
   return (await r.json()).access_token;
 }
 
-async function lowest(token, album, artist) {
-  const q = `${clean(artist)} ${clean(album)}`.trim();
-  const url = 'https://api.ebay.com/buy/browse/v1/item_summary/search?' + new URLSearchParams({
-    q, category_ids: CD_CATEGORY, limit: '50', sort: 'price',
-    filter: 'buyingOptions:{FIXED_PRICE},deliveryCountry:KR,priceCurrency:USD',
-  });
-  const r = await fetch(url, {
+async function fetchItems(token, q, { cat, ship }) {
+  const filter = ['buyingOptions:{FIXED_PRICE}', ship ? 'deliveryCountry:KR' : ''].filter(Boolean).join(',');
+  const p = new URLSearchParams({ q, limit: '200', filter });
+  if (cat) p.set('category_ids', cat);
+  const r = await fetch('https://api.ebay.com/buy/browse/v1/item_summary/search?' + p, {
     headers: {
       Authorization: `Bearer ${token}`,
       'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US',
       'X-EBAY-C-ENDUSERCTX': 'contextualLocation=country%3DKR',
     },
   });
-  if (!r.ok) throw new Error(`검색 실패 ${r.status} (${q})`);
-  const items = (await r.json()).itemSummaries || [];
-  const key = norm(clean(album));
-  let best = null;
+  if (!r.ok) throw new Error(`검색 실패 ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return (await r.json()).itemSummaries || [];
+}
+
+function pick(items, key) {
+  let best = null; const st = { bad: 0, key: 0, cur: 0 };
   for (const it of items) {
-    if (BAD.test(it.title || '')) continue;
-    if (key.length >= 3 && !norm(it.title).includes(key)) continue;   // 엉뚱한 매물 제외
-    if (it.price?.currency !== 'USD') continue;
+    if (BAD.test(it.title || '')) { st.bad++; continue; }
+    if (key.length >= 3 && !norm(it.title).includes(key)) { st.key++; continue; }
+    if (it.price?.currency !== 'USD') { st.cur++; continue; }
     const ship = INCLUDE_SHIPPING ? parseFloat(it.shippingOptions?.[0]?.shippingCost?.value || 0) : 0;
     const p = Math.round((parseFloat(it.price.value) + ship) * 100) / 100;
     if (!best || p < best.p) best = { p, url: it.itemWebUrl, title: it.title };
   }
-  return best;
+  return { best, st };
+}
+
+async function lowest(token, album, artist) {
+  const q = `${clean(artist)} ${clean(album)}`.trim(), key = norm(clean(album));
+  console.log(`검색어: "${q}"`);
+  const tries = [
+    { cat: CD_CATEGORY, ship: true },
+    { cat: CD_CATEGORY, ship: false },
+    { cat: '', ship: false },
+  ];
+  for (const t of tries) {
+    const items = await fetchItems(token, q, t);
+    const { best, st } = pick(items, key);
+    console.log(`  [카테고리:${t.cat || '전체'} / KR배송필터:${t.ship}] 검색 ${items.length}건, 제외(LP등 ${st.bad}, 제목불일치 ${st.key}, 통화 ${st.cur})`);
+    if (!best && items.length) console.log('  예시 제목:', items.slice(0, 3).map(i => i.title).join(' | '));
+    if (best) return best;
+  }
+  return null;
 }
 
 const data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
