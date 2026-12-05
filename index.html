@@ -856,7 +856,8 @@ async function saveForm(e){
   e.preventDefault();if(!admin)return;
   if(!formWish&&!$('fPurchase').value){toast('구매 년/월을 입력해 주세요.','err');return}
   const links=[];
-  for(const l of linksState){const u=normUrl(l.url);if(!u||links.some(x=>x.url===u))continue;links.push({url:u,title:l.title||await fetchSiteTitle(u)})}
+  for(const l of linksState){const u=normUrl(l.url);if(!u||links.some(x=>x.url===u))continue;
+    links.push({url:u,title:(l.title||'').trim()||await fetchSiteTitle(u),note:(l.note||'').trim(),manual:!!l.manual})}
   const id=$('fId').value,url=$('fUrl').value.trim(),prev=$('fImg').src;
   const d={title:$('fTitle').value.trim(),artist:$('fArtist').value.trim(),releaseDate:$('fRelease').value,purchaseDate:$('fPurchase').value,rating:parseFloat($('fRating').value)||0,review:$('fReview').value.trim(),tags:parseTags($('fTags').value),
    links,link:'',linkMeta:null,price:$('fPrice').value.trim(),memo:$('fMemo').value.trim(),
@@ -1212,7 +1213,7 @@ let linksState=[];
 const normUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).href}catch{return''}};
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
 const linksOf=cd=>{
-  if(Array.isArray(cd.links)&&cd.links.length)return cd.links.filter(l=>l&&normUrl(l.url));
+  if(Array.isArray(cd.links)&&cd.links.length)return cd.links.filter(l=>l&&normUrl(l.url)).map(l=>({url:l.url,title:l.title||'',note:l.note||'',manual:!!l.manual}));
   const u=normUrl(cd.link);return u?[{url:u,title:(cd.linkMeta&&cd.linkMeta.title)||''}]:[];
 };
 async function fetchSiteTitle(url){
@@ -1221,16 +1222,23 @@ async function fetchSiteTitle(url){
   return'';
 }
 function renderLinkRows(){
-  $('fLinks').innerHTML=linksState.map((l,i)=>`<div class="space-y-0.5"><div class="flex gap-1.5"><input value="${esc(l.url)}" placeholder="https://..." oninput="linkEdit(${i},this.value)" onblur="linkTitle(${i})" class="inp"><button type="button" onclick="linksState.splice(${i},1);renderLinkRows()" class="w-7 text-xs text-red-500 shrink-0">✕</button></div><p id="lt${i}" class="text-[11px] text-muted px-1 truncate">${esc(l.title||'')}</p></div>`).join('');
+  $('fLinks').innerHTML=linksState.map((l,i)=>`<div class="p-2 rounded-xl bg-paper border border-hairline space-y-1">
+<div class="flex gap-1.5"><input value="${esc(l.url)}" placeholder="https://..." oninput="linkEdit(${i},this.value)" onblur="linkTitle(${i})" class="inp"><button type="button" onclick="linksState.splice(${i},1);renderLinkRows()" class="w-7 text-xs text-red-500 shrink-0">✕</button></div>
+<div class="flex gap-1.5">
+<input id="ltn${i}" value="${esc(l.title)}" placeholder="하이퍼링크 이름 (자동 입력, 직접 수정 가능)" oninput="linksState[${i}].title=this.value;linksState[${i}].manual=true" class="inp !text-xs">
+<input value="${esc(l.note||'')}" placeholder="더보기 (짧은 메모)" oninput="linksState[${i}].note=this.value" class="inp !text-xs">
+</div>
+<p id="lt${i}" class="text-[11px] text-muted px-1 truncate"></p></div>`).join('');
 }
-function addLink(){linksState.push({url:'',title:'',fetched:''});renderLinkRows();const a=document.querySelectorAll('#fLinks input');if(a.length)a[a.length-1].focus()}
-function linkEdit(i,v){const l=linksState[i];if(!l)return;l.url=v;l.title='';l.fetched='';const p=$('lt'+i);if(p)p.textContent=''}
+function addLink(){linksState.push({url:'',title:'',note:'',fetched:'',manual:false});renderLinkRows();const a=document.querySelectorAll('#fLinks > div > div:first-child > input');if(a.length)a[a.length-1].focus()}
+function linkEdit(i,v){const l=linksState[i];if(!l)return;if(normUrl(l.url)!==normUrl(v)){l.fetched='';l.manual=false;if(!l.manual){l.title='';const n=$('ltn'+i);if(n)n.value=''}}l.url=v;const p=$('lt'+i);if(p)p.textContent=''}
 async function linkTitle(i){
-  const l=linksState[i];if(!l)return;const url=normUrl(l.url);if(!url||(l.fetched===url&&l.title))return;
+  const l=linksState[i];if(!l)return;const url=normUrl(l.url);if(!url||l.manual||l.fetched===url)return;
   const p=$('lt'+i);if(p)p.textContent='사이트 이름을 불러오는 중...';
   const t=await fetchSiteTitle(url);
-  const c=linksState[i];if(!c||normUrl(c.url)!==url)return;
-  c.title=t;c.fetched=url;const q=$('lt'+i);if(q)q.textContent=t||'(이름을 가져오지 못해 도메인으로 표시됩니다)';
+  const c=linksState[i];if(!c||normUrl(c.url)!==url||c.manual)return;
+  c.title=t;c.fetched=url;const n=$('ltn'+i);if(n)n.value=t;
+  const q=$('lt'+i);if(q)q.textContent=t?'':'(이름을 가져오지 못했습니다. 직접 입력하거나 비워두면 도메인으로 표시됩니다)';
 }
 /* 상세 화면용: 가격 / 링크 목록 / 더보기 (비어 있으면 표시 안 함) */
 function extraHtml(cd){
@@ -1238,7 +1246,7 @@ function extraHtml(cd){
   const buy=(cd.wish&&admin)?`<button onclick="buyWish('${esc(cd.id)}')" class="btn btn-dark shrink-0">구매 완료</button>`:'';
   const price=(cd.price||buy)?`<div class="flex items-center justify-between gap-3 mt-3"><p class="text-sm min-w-0">${cd.price?`<span class="text-xs text-muted mr-1">가격</span><b>${esc(cd.price)}</b>`:''}</p>${buy}</div>`:'';
   const store=(!lk.length&&cd.store)?`<p class="text-sm mt-1"><span class="text-xs text-muted mr-1">구매처</span>${esc(cd.store)}</p>`:'';
-  const link=lk.length?`<ul class="mt-3 space-y-1 text-sm">${lk.map(l=>`<li><a href="${esc(normUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 break-words">${esc(l.title||hostOf(l.url))}</a></li>`).join('')}</ul>`:'';
+  const link=lk.length?`<ul class="mt-3 space-y-1 text-sm">${lk.map(l=>`<li class="flex flex-wrap items-baseline gap-x-2"><a href="${esc(normUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 break-words">${esc(l.title||hostOf(l.url))}</a>${l.note?`<span class="text-xs text-muted">${esc(l.note)}</span>`:''}</li>`).join('')}</ul>`:'';
   const memo=(cd.memo&&cd.memo.trim())?`<h4 class="text-xs font-bold text-muted mt-4 mb-1.5">더보기</h4><p class="p-4 rounded-2xl bg-paper border border-hairline text-sm whitespace-pre-line leading-relaxed">${esc(cd.memo)}</p>`:'';
   return price+store+link+memo;
 }
@@ -1253,8 +1261,8 @@ function applyFormMode(cd){
   $('formTitle').textContent=w?(cd?'위시 정보 수정':'새 위시 추가'):(cd?'CD 정보 및 추천곡 수정':'새 CD 등록');
   $('fPrice').value=(cd&&cd.price)||'';$('fPriority').value=String((cd&&cd.priority)||2);
   $('fMemo').value=(cd&&cd.memo)||'';
-  linksState=cd?linksOf(cd).map(l=>({url:l.url,title:l.title||'',fetched:l.title?normUrl(l.url):''})):[];
-  if(!linksState.length)linksState=[{url:'',title:'',fetched:''}];
+  linksState=cd?linksOf(cd).map(l=>({url:l.url,title:l.title||'',note:l.note||'',manual:!!l.manual,fetched:l.title?normUrl(l.url):''})):[];
+  if(!linksState.length)linksState=[{url:'',title:'',note:'',fetched:'',manual:false}];
   renderLinkRows();
   $('fEbayWrap').classList.toggle('hidden',!w);$('fEbay').checked=!(cd&&cd.ebay===false);
   if(w&&!cd)tracksState=[];
@@ -1368,7 +1376,7 @@ function priceChart(id){
   <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto mt-2"><polyline points="${pts}" fill="none" stroke="#d99b26" stroke-width="2" stroke-linejoin="round"/>${h.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.p).toFixed(1)}" r="2.5" fill="#d99b26"/>`).join('')}
   <text x="${P}" y="10" font-size="9" fill="#8e8e93">$${mx.toFixed(2)}</text><text x="${P}" y="${H-1}" font-size="9" fill="#8e8e93">$${mn.toFixed(2)}</text>
   <text x="${W-P}" y="${H-1}" text-anchor="end" font-size="9" fill="#8e8e93">${esc(h[0].d)} ~ ${esc(l.d)}</text></svg>
-  ${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener" class="btn mt-2 inline-block">최저가 매물 보기 (eBay)</a>`:''}</div>`;
+ ${l.url?`<div class="text-right mt-2"><a href="${esc(l.url)}" target="_blank" rel="noopener" class="btn inline-block">최저가 매물 보기 (eBay)</a></div>`:''}</div>`;
 }
 loadPrices();
 const _rd=renderDetail;
