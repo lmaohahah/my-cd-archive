@@ -34,7 +34,6 @@ async function fetchItems(token, q, { cat, ship }) {
     headers: {
       Authorization: `Bearer ${token}`,
       'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US',
-      'X-EBAY-C-ENDUSERCTX': 'contextualLocation=country%3DKR',
     },
   });
   if (!r.ok) throw new Error(`검색 실패 ${r.status} ${(await r.text()).slice(0, 200)}`);
@@ -65,6 +64,7 @@ async function lowest(token, album, artist) {
   for (const t of tries) {
     const items = await fetchItems(token, q, t);
     const { best, st } = pick(items, key);
+    console.log('  통화 목록:', [...new Set(items.map(i => i.price?.currency))].join(','));
     console.log(`  [카테고리:${t.cat || '전체'} / KR배송필터:${t.ship}] 검색 ${items.length}건, 제외(LP등 ${st.bad}, 제목불일치 ${st.key}, 통화 ${st.cur})`);
     if (!best && items.length) console.log('  예시 제목:', items.slice(0, 3).map(i => i.title).join(' | '));
     if (best) return best;
