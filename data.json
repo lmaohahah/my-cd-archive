@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-04T08:51:17.996Z",
+  "updatedAt": "2026-12-05T08:43:49.078Z",
   "cds": [
     {
       "id": "cd-1796374264791-m74h",
@@ -59,14 +59,8 @@
       "rating": 0,
       "review": "",
       "tags": [],
-      "link": "https://www.imusic.co.kr/import/detail.php?code=I1590650",
-      "linkMeta": {
-        "url": "https://www.imusic.co.kr/import/detail.php?code=I1590650",
-        "site": "imusic.co.kr",
-        "title": "국내 최대 음반전문 쇼핑몰! 뮤직랜드 [CD/DVD/해외구매] :::",
-        "desc": "국내최대 음반전문 쇼핑몰,해외구매,클래식,가요,인디,팝,락,재즈,월드,OST,DVD,중고음반,이어폰,헤드폰 판매.",
-        "image": "https://image2.imusic.co.kr/display/content/2007/118237/logo3_spring.gif"
-      },
+      "link": "",
+      "linkMeta": null,
       "price": "6.0만원",
       "memo": "",
       "tracks": [
@@ -124,7 +118,13 @@
       "wish": true,
       "priority": 3,
       "image": "./images/cd-1796372210178-7oto-ce68f01bd638.webp",
-      "ebay": false
+      "ebay": true,
+      "links": [
+        {
+          "url": "https://www.imusic.co.kr/import/detail.php?code=I1590650",
+          "title": "국내 최대 음반전문 쇼핑몰! 뮤직랜드 [CD/DVD/해외구매] :::"
+        }
+      ]
     },
     {
       "id": "cd-1796124673459-vn6s",
