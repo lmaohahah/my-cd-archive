@@ -1363,7 +1363,8 @@ function priceChart(id){
   const X=i=>P+(h.length>1?i*(W-2*P)/(h.length-1):(W-2*P)/2),Y=p=>P+14+(1-(p-mn)/rg)*(H-2*P-14);
   const pts=h.map((x,i)=>`${X(i).toFixed(1)},${Y(x.p).toFixed(1)}`).join(' '),l=h[h.length-1],lo=h.reduce((a,b)=>b.p<a.p?b:a);
   return`<div class="mt-5 p-3 rounded-2xl bg-paper border border-hairline"><div class="flex justify-between items-baseline text-xs"><b>eBay 최저가 추이</b><span class="text-muted">${esc(l.d)} 기준</span></div>
-  <p class="mt-1 text-lg font-bold tabular-nums">$${l.p.toFixed(2)} ${krwTag(l.p)}<span class="text-xs font-normal text-muted">역대 최저 $${lo.p.toFixed(2)} (${esc(lo.d)})</span></p>
+  <p class="mt-1 text-lg font-bold tabular-nums">$${l.p.toFixed(2)}${krwTag(l.p)}</p>
+  <p class="text-xs text-muted mt-0.5">역대 최저 $${lo.p.toFixed(2)} (${esc(lo.d)})</p>
   <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto mt-2"><polyline points="${pts}" fill="none" stroke="#d99b26" stroke-width="2" stroke-linejoin="round"/>${h.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.p).toFixed(1)}" r="2.5" fill="#d99b26"/>`).join('')}
   <text x="${P}" y="10" font-size="9" fill="#8e8e93">$${mx.toFixed(2)}</text><text x="${P}" y="${H-1}" font-size="9" fill="#8e8e93">$${mn.toFixed(2)}</text>
   <text x="${W-P}" y="${H-1}" text-anchor="end" font-size="9" fill="#8e8e93">${esc(h[0].d)} ~ ${esc(l.d)}</text></svg>
