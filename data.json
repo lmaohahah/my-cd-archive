@@ -2,8 +2,56 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-05T09:21:54.239Z",
+  "updatedAt": "2026-12-11T07:07:30.942Z",
   "cds": [
+    {
+      "id": "cd-1796972847140-yxse",
+      "title": "순간을 믿어요",
+      "artist": "언니네 이발관",
+      "releaseDate": "2004-07-12",
+      "purchaseDate": "2026-12",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "links": [],
+      "link": "",
+      "linkMeta": null,
+      "price": "",
+      "memo": "",
+      "tracks": [
+        {
+          "number": "4",
+          "title": "Pop Song of the Dream",
+          "duration": "6:22",
+          "rating": 3.5,
+          "isFavorite": false,
+          "trackId": 1339963663,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/17/f3/45/17f34515-f605-ca00-f17a-d61d8325b41a/mzaf_5652594844235215500.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "6",
+          "title": "With Sorrows That Never Disappear, I Become",
+          "duration": "5:24",
+          "rating": 4,
+          "isFavorite": false,
+          "trackId": 1339963665,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2f/7d/7b/2f7d7b1d-7b30-17e8-79ae-eaee7cbb4d37/mzaf_15198307922831071329.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "11",
+          "title": "Days in Heaven",
+          "duration": "5:16",
+          "rating": 4.5,
+          "isFavorite": false,
+          "trackId": 1339963670,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/99/c4/ff/99c4ffcd-deff-dfe8-7e2c-d58037ca6b76/mzaf_1619574278881754190.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
+      "image": "./images/cd-1796972847140-yxse-6d0448b2f16d.png"
+    },
     {
       "id": "cd-1796374264791-m74h",
       "title": "Come to Daddy",
