@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-11T07:07:30.942Z",
+  "updatedAt": "2026-12-11T07:07:49.509Z",
   "cds": [
     {
       "id": "cd-1796972847140-yxse",
@@ -12,7 +12,9 @@
       "purchaseDate": "2026-12",
       "rating": 4,
       "review": "",
-      "tags": [],
+      "tags": [
+        "kor"
+      ],
       "links": [],
       "link": "",
       "linkMeta": null,
