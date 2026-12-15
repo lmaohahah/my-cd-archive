@@ -2,8 +2,96 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-11T07:58:34.000Z",
+  "updatedAt": "2026-12-15T04:56:02.301Z",
   "cds": [
+    {
+      "id": "cd-1797310558805-vd32",
+      "title": "Hands All Over (Deluxe Edition)",
+      "artist": "Maroon 5",
+      "releaseDate": "2010-09-15",
+      "purchaseDate": "2026-12",
+      "rating": 4.5,
+      "review": "",
+      "tags": [],
+      "links": [],
+      "link": "",
+      "linkMeta": null,
+      "price": "",
+      "memo": "",
+      "tracks": [
+        {
+          "number": "1",
+          "title": "Misery",
+          "duration": "3:36",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440858833,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/cb/f7/52cbf7c9-89e5-2fe3-2200-6e7c4b07d5ab/mzaf_1301139492663861814.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "2",
+          "title": "Give a Little More",
+          "duration": "3:00",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440858846,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/53/62/315362a9-25c1-f15e-fc15-d3b42fd1825e/mzaf_7741485983316223899.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "5",
+          "title": "Never Gonna Leave This Bed",
+          "duration": "3:17",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440859102,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/6e/6d/7a6e6d60-f612-27fd-f7de-85514e3bbc06/mzaf_8971820798218344350.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "8",
+          "title": "How",
+          "duration": "3:37",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440859120,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/4d/5d/fe4d5d78-430e-f505-1729-804d307fc25f/mzaf_17214605394086766650.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "11",
+          "title": "Runaway",
+          "duration": "3:01",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440859493,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/cb/ca/0acbca51-849b-380a-e856-1563bb8655fe/mzaf_13190047794618248165.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "13",
+          "title": "Moves Like Jagger (feat. Christina Aguilera)",
+          "duration": "3:21",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440859510,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/e8/be/1ae8bea8-8962-8168-80d5-65bf3b1478ba/mzaf_471500839444486606.plus.aac.p.m4a",
+          "cc": "us"
+        },
+        {
+          "number": "17",
+          "title": "Misery (Acoustic)",
+          "duration": "3:47",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440859624,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/f1/d0/a6f1d023-97e2-a402-6b3a-ece85def3529/mzaf_2737372150796911487.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
+      "image": "./images/cd-1797310558805-vd32-bbbfc930e1f2.png"
+    },
     {
       "id": "cd-1796972847140-yxse",
       "title": "순간을 믿어요",
