@@ -2,8 +2,56 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-15T04:56:02.301Z",
+  "updatedAt": "2026-12-15T14:29:06.673Z",
   "cds": [
+    {
+      "id": "cd-1797344943973-oid9",
+      "title": "Melodie D’ Amour",
+      "artist": "Sung Si Kyung",
+      "releaseDate": "2002-07-19",
+      "purchaseDate": "2026-12",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "links": [],
+      "link": "",
+      "linkMeta": null,
+      "price": "",
+      "memo": "",
+      "tracks": [
+        {
+          "number": "1",
+          "title": "넌 감동이었어",
+          "duration": "4:22",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1585948560,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/09/29/200929f6-2211-fce0-8452-0eee287dd077/mzaf_17360289115859318018.plus.aac.p.m4a",
+          "cc": "gb"
+        },
+        {
+          "number": "5",
+          "title": "우린 제법 잘 어울려요",
+          "duration": "3:34",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1585948721,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/84/32/9b/84329bb9-c307-e21a-8970-a73e40b3386f/mzaf_10155384472249421352.plus.aac.p.m4a",
+          "cc": "gb"
+        },
+        {
+          "number": "9",
+          "title": "좋을텐데",
+          "duration": "4:09",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1585948727,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/6c/40/406c402b-1a16-7116-985a-2de9c998da40/mzaf_8788717452993380170.plus.aac.p.m4a",
+          "cc": "gb"
+        }
+      ],
+      "image": "./images/cd-1797344943973-oid9-669e6e83a03e.webp"
+    },
     {
       "id": "cd-1797310558805-vd32",
       "title": "Hands All Over (Deluxe Edition)",
