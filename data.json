@@ -2,7 +2,7 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-15T14:33:46.932Z",
+  "updatedAt": "2026-12-15T14:33:53.760Z",
   "cds": [
     {
       "id": "cd-1797345112610-vo6d",
@@ -23,7 +23,7 @@
           "number": "2",
           "title": "Cherry Blossom Girl",
           "duration": "3:40",
-          "rating": 0,
+          "rating": 4,
           "isFavorite": false,
           "trackId": 696641762,
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/5a/be/e35abe1f-f0c3-3716-3a17-528e19431a8a/mzaf_1396440483432292565.plus.aac.p.m4a",
@@ -33,7 +33,7 @@
           "number": "10",
           "title": "Alone In Kyoto",
           "duration": "4:51",
-          "rating": 0,
+          "rating": 4.5,
           "isFavorite": false,
           "trackId": 696641795,
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/97/69/a89769da-3156-c86e-871d-2ef115fb572c/mzaf_14500546142109279478.plus.aac.p.m4a",
