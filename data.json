@@ -2,8 +2,36 @@
   "archiveTitle": "WOO's CD Archive",
   "passwordHash": "29a9026a3b59881d6406b5f5814479c690679277f5c36e7b14023c4a22b2df30",
   "wheelImage": "./images/wheel-cd-deb500f773e4.png",
-  "updatedAt": "2026-12-15T14:29:06.673Z",
+  "updatedAt": "2026-12-15T14:30:50.564Z",
   "cds": [
+    {
+      "id": "cd-1797345047819-gtrv",
+      "title": "You Gotta Go There to Come Back",
+      "artist": "Stereophonics",
+      "releaseDate": "2003-01-01",
+      "purchaseDate": "2026-12",
+      "rating": 4,
+      "review": "",
+      "tags": [],
+      "links": [],
+      "link": "",
+      "linkMeta": null,
+      "price": "",
+      "memo": "",
+      "tracks": [
+        {
+          "number": "2",
+          "title": "Maybe Tomorrow",
+          "duration": "4:33",
+          "rating": 0,
+          "isFavorite": false,
+          "trackId": 1440953513,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/c7/cc/7cc7cca7-d5b9-c49e-9966-3e208d4d4885/mzaf_14616937900070224637.plus.aac.p.m4a",
+          "cc": "us"
+        }
+      ],
+      "image": "./images/cd-1797345047819-gtrv-f6aab7f89fa6.webp"
+    },
     {
       "id": "cd-1797344943973-oid9",
       "title": "Melodie D’ Amour",
